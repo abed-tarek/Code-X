@@ -31,7 +31,7 @@ function toAccount(user: User): Account {
 export function createSupabaseService(url: string, key: string, hasGoogle: boolean): AccountService {
   const client = createClient(url, key);
   // Links in emails and Google both come back to this page.
-  const welcome = (next = '') => `${window.location.origin}/welcome${next}`;
+  const welcome = (next = '') => `${window.location.origin}${import.meta.env.BASE_URL}welcome${next}`;
 
   return {
     hasGoogle,
