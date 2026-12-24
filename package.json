@@ -15,6 +15,7 @@
     "@fontsource-variable/alexandria": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/readex-pro": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

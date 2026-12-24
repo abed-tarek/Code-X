@@ -16,6 +16,7 @@
   --accent-ink: #2b0c04;
   --accent-text: #ff9a7f;
   --aqua: #4cd9c5;
+  --logo-accent: #ff7d5c;
   --good: #6fe3b4;
   --bad: #ffb199;
   --code-bg: #04161d;
@@ -192,7 +193,9 @@ svg { display: block; }
 /* Header and footer */
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-block-end: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 68px; }
-.logo { display: inline-flex; align-items: center; gap: 5px; font: 800 1.4rem/1 var(--title); }
+.logo { display: inline-flex; align-items: baseline; gap: 0.1em; font: 800 1.5rem/1 var(--title); }
+/* As tall as a capital letter, so the X sits on the same line as the word. */
+.logo svg { height: 0.7em; }
 .logo-link { text-decoration: none; }
 .site-header nav { display: flex; gap: 4px; margin-inline-start: 20px; }
 .site-header nav a { padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 500; }
