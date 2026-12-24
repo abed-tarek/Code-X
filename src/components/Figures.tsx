@@ -4,6 +4,7 @@ import { Landmark } from '../art/landmarks';
 import { useI18n } from '../i18n';
 import type { StringKey } from '../i18n/strings';
 import { Icon, type IconName } from './Icon';
+import { Journey } from './Journey';
 import { moved, OrderList } from './OrderList';
 
 // ---------- The robot and its program ----------
@@ -131,44 +132,97 @@ const requestSteps: { text: StringKey; at: keyof typeof spots }[] = [
 
 export function RequestFigure() {
   const { t } = useI18n();
-  const [step, setStep] = useState(0);
-  const { at, text } = requestSteps[step];
-  const [x, y] = spots[at];
   return (
-    <figure className="figure request">
-      <svg viewBox="0 0 660 290" role="img" aria-label={t(text)}>
-        <g fill="none" stroke="var(--route)" strokeWidth={5} strokeLinecap="round" strokeDasharray="1 14">
-          <path className={step === 1 || step === 2 ? 'lit' : undefined} d="M150 160L290 85" />
-          <path className={step >= 3 ? 'lit' : undefined} d="M180 215H480" />
-        </g>
-        <g transform={`translate(${spots.you[0]} ${spots.you[1]}) scale(.95)`}><Landmark name="monitor" /></g>
-        <g transform={`translate(${spots.dns[0]} ${spots.dns[1]})`}>
-          <Box at={[-24, -20]} size={[48, 36, 12]} tone="pink" />
-          <Box at={[-24, -20, 12]} size={[48, 36, 12]} tone="sun" />
-          <Box at={[-24, -20, 24]} size={[48, 36, 12]} tone="sky" />
-        </g>
-        <g transform={`translate(${spots.server[0]} ${spots.server[1]}) scale(.95)`}><Landmark name="servers" /></g>
-        <g className="figure-labels" textAnchor="middle">
-          <text x={spots.you[0]} y={276}>{t('requestYou')}</text>
-          <text x={spots.dns[0]} y={148}>DNS</text>
-          <text x={spots.server[0]} y={276}>{t('requestServer')}</text>
-        </g>
-        <g className="packet" style={{ transform: `translate(${x}px, ${y - (at === 'dns' ? 52 : 98)}px)` }}>
-          <rect x={-19} y={-13} width={38} height={26} rx={4} fill="#ff7d5c" stroke="#fff" strokeWidth={3} />
-          <path d="M-17-10L0 3 17-10" fill="none" stroke="#fff" strokeWidth={3} />
-        </g>
-      </svg>
-      <p role="status">{t(text)}</p>
-      <div className="actions between">
-        <button type="button" className="button quiet" disabled={step === 0} onClick={() => setStep(step - 1)}>
-          <Icon name="back" /> {t('back')}
-        </button>
-        <span className="small">{t('robotRunning', { n: step + 1, total: requestSteps.length })}</span>
-        <button type="button" className="button" disabled={step === requestSteps.length - 1} onClick={() => setStep(step + 1)}>
-          {t('next')} <Icon name="forward" />
-        </button>
-      </div>
-    </figure>
+    <Journey viewBox="0 0 660 290" steps={requestSteps.map((step) => step.text)}>
+      {(step) => {
+        const { at } = requestSteps[step];
+        const [x, y] = spots[at];
+        return (
+          <>
+            <g fill="none" stroke="var(--route)" strokeWidth={5} strokeLinecap="round" strokeDasharray="1 14">
+              <path className={step === 1 || step === 2 ? 'lit' : undefined} d="M150 160L290 85" />
+              <path className={step >= 3 ? 'lit' : undefined} d="M180 215H480" />
+            </g>
+            <g transform={`translate(${spots.you[0]} ${spots.you[1]}) scale(.95)`}><Landmark name="monitor" /></g>
+            <g transform={`translate(${spots.dns[0]} ${spots.dns[1]})`}>
+              <Box at={[-24, -20]} size={[48, 36, 12]} tone="pink" />
+              <Box at={[-24, -20, 12]} size={[48, 36, 12]} tone="sun" />
+              <Box at={[-24, -20, 24]} size={[48, 36, 12]} tone="sky" />
+            </g>
+            <g transform={`translate(${spots.server[0]} ${spots.server[1]}) scale(.95)`}><Landmark name="servers" /></g>
+            <g className="figure-labels" textAnchor="middle">
+              <text x={spots.you[0]} y={276}>{t('requestYou')}</text>
+              <text x={spots.dns[0]} y={148}>DNS</text>
+              <text x={spots.server[0]} y={276}>{t('requestServer')}</text>
+            </g>
+            <g className="packet" style={{ transform: `translate(${x}px, ${y - (at === 'dns' ? 52 : 98)}px)` }}>
+              <rect x={-19} y={-13} width={38} height={26} rx={4} fill="#ff7d5c" stroke="#fff" strokeWidth={3} />
+              <path d="M-17-10L0 3 17-10" fill="none" stroke="#fff" strokeWidth={3} />
+            </g>
+          </>
+        );
+      }}
+    </Journey>
+  );
+}
+
+// ---------- Opening a photo inside the computer ----------
+
+const parts = { storage: [105, 205], memory: [330, 205], processor: [555, 205] } as const;
+const photoSteps: { text: StringKey; at: (keyof typeof parts)[] }[] = [
+  { text: 'photo1', at: ['storage'] },
+  { text: 'photo2', at: ['storage', 'memory'] },
+  { text: 'photo3', at: ['memory', 'processor'] },
+  { text: 'photo4', at: ['processor'] },
+  { text: 'photo5', at: ['storage'] },
+];
+
+export function PhotoFigure() {
+  const { t } = useI18n();
+  return (
+    <Journey viewBox="0 0 660 290" steps={photoSteps.map((step) => step.text)}>
+      {(step) => {
+        const { at } = photoSteps[step];
+        return (
+          <>
+            <g fill="none" stroke="var(--route)" strokeWidth={5} strokeLinecap="round" strokeDasharray="1 14">
+              <path className={step === 1 ? 'lit' : undefined} d="M170 205H262" />
+              <path className={step === 2 ? 'lit' : undefined} d="M398 205H480" />
+            </g>
+            <g transform={`translate(${parts.storage[0]} ${parts.storage[1]})`}>
+              {(['wood', 'sun', 'wood'] as const).map((tone, i) => (
+                <Box
+                  key={i}
+                  at={[-34, -28, i * 27]}
+                  size={[68, 52, 26]}
+                  tone={tone}
+                  left={<><rect x={5} y={4} width={58} height={18} rx={2} fill="none" stroke="#5c3519" strokeWidth={2} /><rect x={26} y={10} width={16} height={4} rx={2} fill="#5c3519" /></>}
+                />
+              ))}
+            </g>
+            <g transform={`translate(${parts.memory[0]} ${parts.memory[1]})`}>
+              <Box at={[-52, -36]} size={[104, 70, 8]} tone="sky" />
+              {[-42, -10, 22].map((a) => <Box key={a} at={[a, -26, 8]} size={[22, 48, 5]} tone="white" />)}
+            </g>
+            <g transform={`translate(${parts.processor[0]} ${parts.processor[1]})`}><Landmark name="chip" /></g>
+            <g className="figure-labels" textAnchor="middle">
+              <text x={parts.storage[0]} y={276}>{t('partStorage')}</text>
+              <text x={parts.memory[0]} y={276}>{t('partMemory')}</text>
+              <text x={parts.processor[0]} y={276}>{t('partProcessor')}</text>
+            </g>
+            {/* The storage copy never leaves: loading makes another one. */}
+            {(['storage', 'memory', 'processor'] as const).map((part) => (
+              <g key={part} className="photo" opacity={at.includes(part) ? 1 : 0} transform={`translate(${parts[part][0]} ${part === 'storage' ? 76 : 128})`}>
+                <rect x={-27} y={-21} width={54} height={42} rx={4} fill="#fff" />
+                <rect x={-22} y={-16} width={44} height={32} fill="#73b6f5" />
+                <circle cx={11} cy={-7} r={5} fill="#ffd04d" />
+                <path d="M-22 16V8L-9-4 2 7 8 2 22 13V16Z" fill="#4fb872" />
+              </g>
+            ))}
+          </>
+        );
+      }}
+    </Journey>
   );
 }
 

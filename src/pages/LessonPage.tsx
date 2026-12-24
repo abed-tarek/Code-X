@@ -3,10 +3,12 @@ import { Link, useParams } from 'react-router';
 import { IslandPicture } from '../art/Island';
 import { CodeBlock } from '../components/CodeBlock';
 import { HtmlTask, OrderTask, QuizQuestion } from '../components/Exercises';
-import { RequestFigure, RobotFigure, TagFigure } from '../components/Figures';
+import { BitsTask, ByteFigure } from '../components/Bits';
+import { PhotoFigure, RequestFigure, RobotFigure, TagFigure } from '../components/Figures';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { SaveNote } from '../components/SaveNote';
+import { TeamFigure } from '../components/TeamFigure';
 import { RichText } from '../components/RichText';
 import { findLesson, isWritten, type LessonPlace } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
@@ -125,11 +127,7 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
       <section className="practice" aria-labelledby="exercise-title">
         <h2 id="exercise-title">{t('exercise')}</h2>
         <p>{l(lesson.exercise.task)}</p>
-        {lesson.exercise.type === 'order' ? (
-          <OrderTask exercise={lesson.exercise} onDone={() => setExerciseDone(true)} />
-        ) : (
-          <HtmlTask exercise={lesson.exercise} onDone={() => setExerciseDone(true)} />
-        )}
+        <ExerciseView exercise={lesson.exercise} onDone={() => setExerciseDone(true)} />
       </section>
 
       <section aria-labelledby="quiz-title">
@@ -198,7 +196,18 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
   );
 }
 
-const figures = { robot: RobotFigure, request: RequestFigure, tag: TagFigure };
+function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDone: () => void }) {
+  switch (exercise.type) {
+    case 'order':
+      return <OrderTask exercise={exercise} onDone={onDone} />;
+    case 'html':
+      return <HtmlTask exercise={exercise} onDone={onDone} />;
+    case 'bits':
+      return <BitsTask exercise={exercise} onDone={onDone} />;
+  }
+}
+
+const figures = { robot: RobotFigure, request: RequestFigure, tag: TagFigure, photo: PhotoFigure, byte: ByteFigure, team: TeamFigure };
 
 function BlockView({ block }: { block: Block }) {
   const { l } = useI18n();
