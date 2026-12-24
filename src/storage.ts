@@ -17,3 +17,11 @@ export function writeSaved(key: string, value: string): void {
     // Nothing to do: the value simply isn't remembered.
   }
 }
+
+export function removeSaved(key: string): void {
+  try {
+    localStorage.removeItem(PREFIX + key);
+  } catch {
+    // Nothing was stored, so there is nothing to remove.
+  }
+}

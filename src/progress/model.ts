@@ -79,3 +79,20 @@ export function streak(progress: Progress, now = new Date()): number {
 export function nextLessonId(progress: Progress, orderedIds: string[]): string | undefined {
   return orderedIds.find((id) => !progress.lessons[id]);
 }
+
+/** Combines two records of the same student. No lesson is lost, and where a
+ *  choice differs the second one wins. */
+export function mergeProgress(older: Progress, newer: Progress): Progress {
+  const lessons = { ...older.lessons };
+  for (const [id, record] of Object.entries(newer.lessons)) {
+    const other = lessons[id];
+    lessons[id] = other
+      ? {
+          ...record,
+          completedAt: Date.parse(other.completedAt) < Date.parse(record.completedAt) ? other.completedAt : record.completedAt,
+          correct: Math.max(other.correct, record.correct),
+        }
+      : record;
+  }
+  return { version: 1, career: newer.career ?? older.career, answers: newer.answers ?? older.answers, lessons };
+}

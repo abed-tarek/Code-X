@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { useAccount } from '../account/context';
 import { useI18n } from '../i18n';
 import { useTheme } from '../theme';
 import { Icon } from './Icon';
@@ -7,9 +8,9 @@ import { Icon } from './Icon';
 export const Logo = () => (
   <span className="logo" dir="ltr">
     Code
-    <svg viewBox="0 0 34 30" width="30" height="27" aria-hidden="true">
-      <path d="M6 24C12 22 14 18 17 15S23 7 28 6" fill="none" stroke="var(--accent)" strokeWidth={5} strokeLinecap="round" />
-      <path d="M6 6C12 8 14 12 17 15S23 23 28 24" fill="none" stroke="var(--aqua)" strokeWidth={5} strokeLinecap="round" />
+    <svg viewBox="0 0 27 24" aria-hidden="true">
+      <path fill="currentColor" d="M0 0H8L27 24H19Z" />
+      <path fill="var(--logo-accent)" d="M19 0H27L17.4 12.1 13.4 7.05ZM9.6 11.9 13.6 16.95 8 24H0Z" />
     </svg>
     <span className="sr-only">-X</span>
   </span>
@@ -20,6 +21,7 @@ function Header() {
   const [theme, toggleTheme] = useTheme();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { service, account } = useAccount();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -35,6 +37,11 @@ function Header() {
           <NavLink to="/careers">{t('navCareers')}</NavLink>
           <NavLink to="/quiz">{t('navQuiz')}</NavLink>
           <NavLink to="/dashboard">{t('navDashboard')}</NavLink>
+          {service && (
+            <NavLink to={account ? '/account' : '/sign-in'} className="account-link">
+              {t(account ? 'myAccount' : 'signIn')}
+            </NavLink>
+          )}
         </nav>
         <div className="header-tools">
           <button type="button" className="tool" lang={other} onClick={() => setLang(other)}>

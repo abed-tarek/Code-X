@@ -7,15 +7,20 @@ import './styles/lesson.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, createMemoryRouter, RouterProvider, type RouteObject } from 'react-router';
+import { createBrowserRouter, createMemoryRouter, Outlet, RouterProvider, type RouteObject } from 'react-router';
+import { AccountProvider, useAccount } from './account/context';
 import { Layout } from './components/Layout';
 import { I18nProvider } from './i18n';
+import { AccountPage, ResetPassword, SignIn, Welcome } from './pages/AccountPages';
 import { CareerPage } from './pages/CareerPage';
 import { Dashboard } from './pages/Dashboard';
 import { Careers, Home, NotFound } from './pages/Home';
 import { LessonPage } from './pages/LessonPage';
 import { Quiz } from './pages/Quiz';
 import { ProgressProvider } from './progress/context';
+
+/** Without an account service these addresses don't exist. */
+const AccountRoutes = () => (useAccount().service ? <Outlet /> : <NotFound />);
 
 const routes: RouteObject[] = [
   {
@@ -27,6 +32,16 @@ const routes: RouteObject[] = [
       { path: 'careers/:id', element: <CareerPage /> },
       { path: 'learn/:id', element: <LessonPage /> },
       { path: 'dashboard', element: <Dashboard /> },
+      {
+        element: <AccountRoutes />,
+        children: [
+          { path: 'sign-in', element: <SignIn key="in" /> },
+          { path: 'sign-up', element: <SignIn key="up" isNew /> },
+          { path: 'reset-password', element: <ResetPassword /> },
+          { path: 'welcome', element: <Welcome /> },
+          { path: 'account', element: <AccountPage /> },
+        ],
+      },
       { path: '*', element: <NotFound /> },
     ],
   },
@@ -38,9 +53,11 @@ const router = import.meta.env.MODE === 'preview' ? createMemoryRouter(routes) :
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
-      <ProgressProvider>
-        <RouterProvider router={router} />
-      </ProgressProvider>
+      <AccountProvider>
+        <ProgressProvider>
+          <RouterProvider router={router} />
+        </ProgressProvider>
+      </AccountProvider>
     </I18nProvider>
   </StrictMode>,
 );

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { IslandPicture } from '../art/Island';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
+import { SaveNote } from '../components/SaveNote';
 import { careerIds, careers } from '../data/careers';
 import { findLesson, openLessonIds } from '../data/curriculum';
 import { useI18n } from '../i18n';
@@ -96,7 +97,7 @@ export function Dashboard() {
           </div>
         </section>
 
-        <p className="small">{t('dashSaved')}</p>
+        <SaveNote />
         {import.meta.env.MODE === 'preview' && <PreviewTools />}
       </div>
     </div>

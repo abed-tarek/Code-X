@@ -6,6 +6,7 @@ import { HtmlTask, OrderTask, QuizQuestion } from '../components/Exercises';
 import { RequestFigure, RobotFigure, TagFigure } from '../components/Figures';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
+import { SaveNote } from '../components/SaveNote';
 import { RichText } from '../components/RichText';
 import { findLesson, isWritten, type LessonPlace } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
@@ -147,6 +148,7 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
         <section className="finished">
           <h2 ref={result} tabIndex={-1}>{t('lessonFinished')}</h2>
           <p>{t('lessonScore', { correct, total, xp: totalXp(progress) })}</p>
+          <SaveNote />
           <div className="actions">
             {nextPlace ? (
               <Link to={`/learn/${nextPlace.outline.id}`} className="button dark">
