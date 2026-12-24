@@ -13,6 +13,9 @@ npm run build          # production build in dist/
 npm run build:preview  # one self-contained HTML file in dist-preview/
 ```
 
+Every change to `main` is tested and put online by `.github/workflows/site.yml`,
+using GitHub Pages: <https://abed-tarek.github.io/Code-X/>.
+
 The production build uses normal addresses such as `/careers/frontend`, so the
 host must serve `index.html` for paths it doesn't know.
 
@@ -37,18 +40,19 @@ It opens on the map by itself. Every text needs `en` and `ar`; `npm test` checks
 
 ## Accounts
 
-Accounts use [Supabase](https://supabase.com). Without the settings below, the
+Accounts use [Supabase](https://supabase.com). Without a project URL and key, the
 app runs without accounts and saves progress in the browser only.
 
 1. Create a Supabase project.
 2. In its SQL editor, run the file in `supabase/migrations`. It creates the
    tables and the rules that let students reach only their own rows.
-3. Copy `.env.example` to `.env.local` and add the project URL and the
-   publishable key. Never use a secret key.
+3. Production builds read `.env.production`, which already points to the Code-X
+   project. To use accounts while developing, copy `.env.example` to
+   `.env.local` and fill it in. Never use a secret key in either file.
 4. Under Authentication > URL Configuration, set the site's address and add
    `<address>/welcome**` to the redirect URLs.
 5. For Google, turn on the provider in Supabase, then set
-   `VITE_GOOGLE_SIGN_IN=true`.
+   `VITE_GOOGLE_SIGN_IN=true` in the same file.
 6. Before real students join, add your own email service (custom SMTP).
    Supabase's built-in one only writes to members of your team.
 

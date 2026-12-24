@@ -48,7 +48,7 @@ const routes: RouteObject[] = [
 ];
 
 // The single-file preview has no server behind it, so its addresses stay in memory.
-const router = import.meta.env.MODE === 'preview' ? createMemoryRouter(routes) : createBrowserRouter(routes);
+const router = import.meta.env.MODE === 'preview' ? createMemoryRouter(routes) : createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
