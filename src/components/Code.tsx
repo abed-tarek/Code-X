@@ -11,12 +11,20 @@ import { GuessGame } from './GuessGame';
 import { RichText } from './RichText';
 
 const kinds: [RegExp, StringKey][] = [
+  [/(provide|resolve).* (export|import)|import.*not found/i, 'errorExport'],
+  [/module specifier/i, 'errorPath'],
+  [/^SyntaxError.*JSON/, 'errorJson'],
   [/^SyntaxError/, 'errorSyntax'],
   [/^ReferenceError/, 'errorReference'],
   [/^TypeError.*(constant|const|read-?only)/i, 'errorConstant'],
+  [/^TypeError.*(failed to fetch|networkerror|load failed)/i, 'errorNetwork'],
+  [/^TypeError.*\bnull\b/i, 'errorNull'],
   [/^TypeError/, 'errorType'],
   [/^RangeError/, 'errorRange'],
 ];
+
+/** The kind of help that fits a message of the browser. */
+export const helpFor = (message: string): StringKey => kinds.find(([pattern]) => pattern.test(message))?.[1] ?? 'errorOther';
 
 /** Runs code and remembers what came out. Only the newest run counts. */
 function useRunner() {
@@ -49,7 +57,7 @@ function Output({ result }: { result: CodeRun | null }) {
         <>
           <p className="output-error" dir="ltr">{problem.message}</p>
           <p>
-            {t('codeErrorLine', { n: problem.line })} {t(kinds.find(([pattern]) => pattern.test(problem.message))?.[1] ?? 'errorOther')}
+            {t('codeErrorLine', { n: problem.line })} {t(helpFor(problem.message))}
           </p>
         </>
       )}

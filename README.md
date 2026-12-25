@@ -26,6 +26,7 @@ host must serve `index.html` for paths it doesn't know.
 | `src/data` | Careers, the path-finder quiz, the curriculum and the lessons |
 | `src/html` | The page shown next to the student’s HTML, its pictures, and what a screen reader says about it |
 | `src/css` | Measures a page styled by the student: sizes, colors, contrast and rules |
+| `src/live` | Runs the student’s JavaScript in a page of its own, with a pretend server and memory, and lets the checks use that page |
 | `src/runner` | Runs the student’s JavaScript in a separate worker, so an endless loop can’t freeze the page |
 | `src/terminal` | The pretend computer behind the practice terminal and the path exercise |
 | `src/i18n` | Interface text in both languages, and plural rules |

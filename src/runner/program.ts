@@ -13,23 +13,27 @@ export interface Probe {
 
 export type Report = { type: 'start' } | { type: 'line'; text: string } | { type: 'flood' } | { type: 'done'; probes: (Probe | null)[] };
 
-/** Runs first inside the worker. It is sent there as text, so it can't use
- *  anything from outside its own body. */
-function boot(scope: any, maxLines: number) {
-  const show = (value: any, inside: any[]): string => {
-    if (typeof value === 'string') return inside.length ? JSON.stringify(value) : value;
-    if (typeof value === 'function') return `function ${value.name}`.trim();
-    if (typeof value === 'bigint') return `${value}n`;
-    if (typeof value !== 'object' || value === null) return Object.is(value, -0) ? '0' : String(value);
-    if (inside.includes(value)) return '(itself)';
-    const path = [...inside, value];
-    if (Array.isArray(value)) return `[${Array.from(value, (item) => show(item, path)).join(', ')}]`;
-    if (value instanceof Error) return `${value.name}: ${value.message}`;
-    if (value instanceof Date) return value.toString();
-    const parts = Object.keys(value).map((key) => `${key}: ${show(value[key], path)}`);
-    return parts.length ? `{ ${parts.join(', ')} }` : '{}';
-  };
+/** A value as the console shows it. This is also sent into frames as text, so it
+ *  can't use anything from outside its own body. */
+export function show(value: any, inside: any[]): string {
+  if (typeof value === 'string') return inside.length ? JSON.stringify(value) : value;
+  if (typeof value === 'function') return `function ${value.name}`.trim();
+  if (typeof value === 'bigint') return `${value}n`;
+  if (typeof value !== 'object' || value === null) return Object.is(value, -0) ? '0' : String(value);
+  if (inside.includes(value)) return '(itself)';
+  const path = [...inside, value];
+  if (Array.isArray(value)) return `[${Array.from(value, (item) => show(item, path)).join(', ')}]`;
+  if (value instanceof Error) return `${value.name}: ${value.message}`;
+  if (value instanceof Date) return value.toString();
+  if (value instanceof Promise) return 'Promise';
+  // An element of a page, as its opening tag.
+  if (value.nodeType === 1) return value.cloneNode(false).outerHTML.replace(/<\/[^>]*>$/, '');
+  const parts = Object.keys(value).map((key) => `${key}: ${show(value[key], path)}`);
+  return parts.length ? `{ ${parts.join(', ')} }` : '{}';
+}
 
+/** Runs first inside the worker. It is sent there as text too. */
+function boot(scope: any, maxLines: number, show: (value: any, inside: any[]) => string) {
   let lines = 0;
   let quiet = false;
   const log = (...values: any[]) => {
@@ -57,7 +61,7 @@ function boot(scope: any, maxLines: number) {
 }
 
 // Strict mode turns silent mistakes, such as a forgotten "let", into errors.
-const prelude = `'use strict';\n(${boot})(globalThis, ${MAX_LINES});\n`;
+const prelude = `'use strict';\n(${boot})(globalThis, ${MAX_LINES}, ${show});\n`;
 const linesBefore = prelude.split('\n').length - 1;
 
 /** The probes are JavaScript expressions that may use the names in the code. */
