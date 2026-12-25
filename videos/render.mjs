@@ -22,7 +22,7 @@ const browser = await chromium.launch();
 await Promise.all(Array.from({ length: WORKERS }, async (_, i) => {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', (error) => { throw error; });
-  await page.goto('http://localhost:5174/videos/index.html');
+  await page.goto(`http://localhost:5174/videos/index.html?video=${name}`);
   await page.waitForFunction(() => window.setTimeline);
   const { sounds } = await page.evaluate(([lang, timeline]) => window.setTimeline(lang, timeline), [lang, timeline]);
   if (i === 0) writeFileSync(join(folder, `sounds-${lang}.json`), JSON.stringify(sounds));

@@ -1,24 +1,23 @@
-import type { ReactNode } from 'react';
 import { Island } from '../../src/art/Island';
 import { Box, project, Round } from '../../src/art/iso';
 import { Icon, type IconName } from '../../src/components/Icon';
-import { Logo } from '../../src/components/Layout';
 import type { Localized } from '../../src/i18n';
-import { ease, glide, mix, Show, type Moment, type Version } from '../kit';
+import { ease, glide, mix, Show, type Moment, type SceneList, type Sound, type Version } from '../kit';
+import { summaryScene, titleScene } from '../parts';
 
-export interface Sound {
-  t: number;
-  kind: 'pop' | 'step' | 'good' | 'bad';
-}
+const points: Localized[] = [
+  { en: 'A program is a list of instructions', ar: 'البرنامج قائمة من التعليمات' },
+  { en: 'Order matters', ar: 'الترتيب مهم' },
+  { en: 'The computer does exactly what you write', ar: 'الحاسوب ينفّذ ما تكتبه بالضبط' },
+];
 
-/** Each scene slides in just before its first line. */
-export const scenes: { from?: string; Scene: (m: Moment) => ReactNode }[] = [
+export const scenes: SceneList = [
   { Scene: Apps },
-  { from: 'title', Scene: Title },
+  { from: 'title', Scene: titleScene({ en: 'What is a program?', ar: 'ما هو البرنامج؟' }, 'monitor', 3) },
   { from: 'tea', Scene: Tea },
   { from: 'robot', Scene: Robot },
   { from: 'language', Scene: Code },
-  { from: 'sum', Scene: Summary },
+  { from: 'sum', Scene: summaryScene(points, 'blocks', 5) },
 ];
 
 export const sounds = (m: Version): Sound[] => [
@@ -75,19 +74,6 @@ function Apps(m: Moment) {
           </div>
         );
       })}
-    </div>
-  );
-}
-
-function Title(m: Moment) {
-  const title: Localized = { en: 'What is a program?', ar: 'ما هو البرنامج؟' };
-  const at = m.start('title') - 0.5;
-  return (
-    <div className="title">
-      <svg viewBox="0 0 260 230" width={800} overflow="visible">
-        <g transform={`translate(130 ${140 + Math.sin(m.t * 1.4) * 2})`}><Island landmark="monitor" seed={3} /></g>
-      </svg>
-      <Show t={m.t} at={at + 0.3}><h1>{title[m.lang]}</h1></Show>
     </div>
   );
 }
@@ -365,40 +351,5 @@ function Bug({ t, at, leave }: { t: number; at: number; leave: number }) {
       <circle cx={-34} cy={-7} r={4} fill="#fff" /><circle cx={-34} cy={7} r={4} fill="#fff" />
       <g fill="#a93614"><circle cx={6} cy={-12} r={5} /><circle cx={22} cy={-9} r={4} /><circle cx={6} cy={12} r={5} /><circle cx={22} cy={9} r={4} /></g>
     </svg>
-  );
-}
-
-// ---------- What to remember ----------
-
-const points: Localized[] = [
-  { en: 'A program is a list of instructions', ar: 'البرنامج قائمة من التعليمات' },
-  { en: 'Order matters', ar: 'الترتيب مهم' },
-  { en: 'The computer does exactly what you write', ar: 'الحاسوب ينفّذ ما تكتبه بالضبط' },
-];
-
-function Summary(m: Moment) {
-  const leave = m.start('turn') - 0.35;
-  const remember: Localized = { en: 'Remember', ar: 'تذكّر' };
-  const turn: Localized = { en: 'Your turn', ar: 'دورك الآن' };
-  return (
-    <>
-      <div className="points-scene">
-        <Show t={m.t} at={m.start('sum')} until={leave}><h2>{remember[m.lang]}</h2></Show>
-        {points.map((point, i) => (
-          <div key={i}><Show t={m.t} at={m.start(`sum${i + 1}`)} until={leave}>
-            <p><b style={{ background: ['#ff7d5c', '#ffd04d', '#4cd9c5'][i] }}>{i + 1}</b> {point[m.lang]}</p>
-          </Show></div>
-        ))}
-      </div>
-      {m.t > leave && (
-        <div className="closing">
-          <Show t={m.t} at={leave + 0.3}>
-            <svg viewBox="0 0 260 215" width={640} overflow="visible"><g transform="translate(130 125)"><Island landmark="blocks" seed={5} /></g></svg>
-            <h1>{turn[m.lang]}</h1>
-            <Logo />
-          </Show>
-        </div>
-      )}
-    </>
   );
 }

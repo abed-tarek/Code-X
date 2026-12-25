@@ -8,16 +8,19 @@ import { createRoot } from 'react-dom/client';
 import { Boat } from '../src/art/Island';
 import { Logo } from '../src/components/Layout';
 import type { Lang } from '../src/i18n';
-import { glide, type Moment, type Timeline, type Version } from './kit';
-import * as video from './what-is-a-program/scenes';
+import { glide, type Moment, type SceneList, type Sound, type Timeline, type Version } from './kit';
 
 declare global {
   interface Window {
     /** Draw the frame at this second. */
     seek: (t: number) => void;
-    setTimeline: (lang: Lang, timeline: Timeline) => Promise<{ length: number; sounds: video.Sound[] }>;
+    setTimeline: (lang: Lang, timeline: Timeline) => Promise<{ length: number; sounds: Sound[] }>;
   }
 }
+
+// The address says which video to show: index.html?video=what-is-a-program
+const files = import.meta.glob<{ scenes: SceneList; sounds: (m: Version) => Sound[] }>('./*/scenes.tsx');
+const video = await files[`./${new URLSearchParams(location.search).get('video')}/scenes.tsx`]();
 
 const WIDTH = 1920;
 const root = createRoot(document.getElementById('root')!);

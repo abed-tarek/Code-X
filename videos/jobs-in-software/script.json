@@ -1,0 +1,37 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0, "ar": 0.98 },
+  "cues": [
+    { "id": "button", "before": 0.8, "after": 0.4, "en": "Look at this small button. It saves a recipe for later.", "ar": "انظر إلى هذا الزر الصغير. إنه يحفظ الوصفة لوقت لاحق." },
+    { "id": "ten", "after": 0.6, "en": "It sounds like ten minutes of work. But many people help to make it.", "ar": "يبدو كأنه عمل عشر دقائق، لكن أشخاصًا كثيرين يشاركون في صنعه." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "So, who does what in a software team?", "ar": "إذن، من يفعل ماذا في فريق البرمجيات؟" },
+
+    { "id": "follow", "before": 0.9, "after": 0.8, "en": "Let’s follow the button through the team.", "ar": "لنتبع الزر داخل الفريق." },
+    { "id": "product", "after": 0.8, "en": "The product manager asks: do people really need this?", "ar": "مدير المنتج يسأل: هل يحتاج الناس إلى هذا فعلًا؟" },
+    { "id": "design", "after": 0.8, "en": "The designer asks: where will people look for it?", "ar": "والمصمّم يسأل: أين سيبحث الناس عنه؟" },
+    { "id": "frontend", "after": 0.8, "en": "The frontend developer builds the button that you see and press.", "ar": "ومطوّر الواجهات الأمامية يبني الزر الذي تراه وتضغط عليه." },
+    { "id": "backend", "after": 0.8, "en": "The backend developer makes the server remember your recipes.", "ar": "ومطوّر الخلفية يجعل الخادم يتذكّر وصفاتك." },
+    { "id": "tester", "after": 0.8, "en": "The tester asks: what happens if I press it ten times?", "ar": "ومختبر البرمجيات يسأل: ماذا يحدث إذا ضغطته عشر مرات؟" },
+    { "id": "devops", "after": 0.8, "en": "And the DevOps engineer brings it safely to every user.", "ar": "ومهندس DevOps يوصله بأمان إلى كل المستخدمين.", "sayEn": "And the dev ops engineer brings it safely to every user.", "sayAr": "ومهندس ديف أوبس يوصله بأمان إلى كل المستخدمين." },
+    { "id": "equal", "after": 0.9, "en": "Nobody here is more important than the others. If one question is forgotten, users feel it.", "ar": "لا أحد هنا أهم من غيره. وإذا نسي الفريق سؤالًا واحدًا، سيشعر المستخدمون بذلك." },
+
+    { "id": "small", "before": 0.9, "after": 0.5, "en": "In a small company, one person often does several of these jobs.", "ar": "في الشركة الصغيرة، يقوم شخص واحد غالبًا بعدة أدوار." },
+    { "id": "full", "after": 0.6, "en": "Someone who does both frontend and backend is called a full-stack developer.", "ar": "ومن يعمل على الواجهة والخلفية معًا، اسمه المطوّر الشامل (full-stack).", "sayAr": "ومن يعمل على الواجهة والخلفية معًا، اسمه المطوّر الشامل." },
+    { "id": "large", "after": 0.9, "en": "In a large company, there are more people, and each one has a smaller part.", "ar": "وفي الشركة الكبيرة، يوجد أشخاص أكثر، ولكل واحد منهم جزء أصغر." },
+
+    { "id": "day", "before": 0.9, "after": 0.4, "en": "So what does a developer do all day? In films, they type at great speed.", "ar": "ماذا يفعل المطوّر طوال اليوم؟ في الأفلام، يكتب بسرعة خارقة." },
+    { "id": "real", "after": 0.7, "en": "In real life, there is a lot of reading, thinking and talking.", "ar": "أمّا في الواقع، ففيه الكثير من القراءة والتفكير والحديث." },
+    { "id": "review", "after": 0.4, "en": "And before a change is released, a teammate usually reads it. This is called code review.", "ar": "وقبل إطلاق أي تغيير، يقرؤه زميل في العادة. هذا اسمه مراجعة الشيفرة." },
+    { "id": "exam", "after": 1.0, "en": "It’s not an exam. It’s how a team catches mistakes early, and learns together.", "ar": "إنها ليست امتحانًا. بها يكتشف الفريق الأخطاء مبكرًا، ويتعلّم معًا." },
+
+    { "id": "you", "before": 0.9, "after": 0.4, "en": "And where do you fit in? You don’t have to decide today.", "ar": "وأين مكانك أنت؟ لست مضطرًا إلى أن تقرّر اليوم." },
+    { "id": "shared", "after": 0.5, "en": "The first stages are the same for every career.", "ar": "المراحل الأولى واحدة لكل المسارات." },
+    { "id": "hint", "after": 1.0, "en": "Just remember which question interested you most. It’s a good hint.", "ar": "تذكّر فقط أي سؤال أثار اهتمامك أكثر، فهو تلميح جيد." },
+
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things.", "ar": "إذن، تذكّر ثلاثة أشياء." },
+    { "id": "sum1", "after": 0.25, "en": "Software is made by a team.", "ar": "البرامج يصنعها فريق." },
+    { "id": "sum2", "after": 0.25, "en": "Every role asks a different question.", "ar": "كل دور يطرح سؤالًا مختلفًا." },
+    { "id": "sum3", "after": 0.7, "en": "And you have time to find yours.", "ar": "ولديك وقت لتجد دورك." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and follow the button from an idea to a finished feature.", "ar": "والآن دورك. افتح التمرين، وتتبّع الزر من فكرة إلى ميزة يستخدمها الناس." }
+  ]
+}

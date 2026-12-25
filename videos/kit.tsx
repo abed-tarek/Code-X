@@ -28,6 +28,14 @@ export interface Moment extends Version {
   t: number;
 }
 
+export interface Sound {
+  t: number;
+  kind: 'pop' | 'step' | 'good' | 'bad';
+}
+
+/** Each scene slides in just before the line called `from`. */
+export type SceneList = { from?: string; Scene: (m: Moment) => ReactNode }[];
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /** From 0 to 1, slowing down at the end. */
@@ -50,3 +58,5 @@ export function Show({ t, at, until, rise = 36, style, children }: { t: number; 
     </div>
   );
 }
+
+export const pops = (m: Version, ...ids: string[]) => ids.map((id): Sound => ({ t: m.start(id), kind: 'pop' }));

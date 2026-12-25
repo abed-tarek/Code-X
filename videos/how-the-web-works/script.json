@@ -1,0 +1,43 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0, "ar": 0.98 },
+  "cues": [
+    { "id": "type", "before": 0.8, "after": 0.3, "en": "You type an address, press Enter, and a page appears.", "ar": "تكتب عنوانًا، وتضغط Enter، فتظهر الصفحة.", "sayAr": "تكتب عنوانًا، وتضغط زر الإدخال، فتظهر الصفحة." },
+    { "id": "far", "after": 0.5, "en": "But that page was on another computer, maybe in another country.", "ar": "لكن هذه الصفحة كانت على حاسوب آخر، ربما في بلد آخر." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "So, how does the web work?", "ar": "إذن، كيف يعمل الويب؟" },
+
+    { "id": "two", "before": 0.9, "en": "The web is a conversation between two computers.", "ar": "الويب محادثة بين حاسوبين." },
+    { "id": "client", "after": 0.4, "en": "This one is the client. It’s your phone or laptop, with a browser on it.", "ar": "هذا هو العميل: هاتفك أو حاسوبك، وعليه متصفّح." },
+    { "id": "server", "after": 0.6, "en": "And this one is the server. It keeps the website, and waits for questions.", "ar": "وهذا هو الخادم. يحتفظ بالموقع، وينتظر الأسئلة." },
+    { "id": "request", "after": 1.3, "en": "The client sends a request: please give me this page.", "ar": "يرسل العميل طلبًا: أعطني هذه الصفحة من فضلك." },
+    { "id": "response", "after": 1.4, "en": "The server answers with a response: the page itself.", "ar": "ويردّ الخادم باستجابة، وهي الصفحة نفسها." },
+    { "id": "find", "en": "But how does the browser find the right server?", "ar": "لكن كيف يجد المتصفّح الخادم الصحيح؟" },
+    { "id": "numbers", "after": 0.4, "en": "Computers find each other by numbers, not by names.", "ar": "الحواسيب تجد بعضها بالأرقام، وليس بالأسماء." },
+    { "id": "dns", "after": 0.6, "en": "So first, the browser asks a service called DNS. It’s like a phone book for the internet.", "ar": "لذلك يسأل المتصفّح أولًا خدمة اسمها DNS، وهي مثل دليل الهاتف للإنترنت.", "sayEn": "So first, the browser asks a service called D N S. It’s like a phone book for the internet.", "sayAr": "لذلك يسأل المتصفّح أولًا خدمة اسمها دي إن إس، وهي مثل دليل الهاتف للإنترنت." },
+    { "id": "number", "after": 0.7, "en": "It gives the name, and gets back a number.", "ar": "يعطيها الاسم، فتعيد إليه الرقم." },
+    { "id": "whole", "after": 1.2, "en": "Now the request can sail to the right server, and the page comes back.", "ar": "الآن يصل الطلب إلى الخادم الصحيح، وتعود الصفحة." },
+    { "id": "fast", "after": 0.8, "en": "All of this usually takes less than a second.", "ar": "كل هذا يحدث عادة في أقل من ثانية." },
+
+    { "id": "url", "before": 0.9, "after": 0.4, "en": "Now look at the address. It’s called a URL.", "ar": "والآن انظر إلى العنوان. اسمه URL.", "sayEn": "Now look at the address. It’s called a U R L.", "sayAr": "والآن انظر إلى العنوان. اسمه يو آر إل." },
+    { "id": "https", "after": 0.4, "en": "The first part says how to talk. The s means the conversation is encrypted, so others can’t read it on the way.", "ar": "الجزء الأول يحدد طريقة التحدّث. وحرف s يعني أن المحادثة مشفّرة، فلا يقرؤها أحد في الطريق.", "sayEn": "The first part says how to talk. The letter S means the conversation is encrypted, so others can’t read it on the way.", "sayAr": "الجزء الأول يحدد طريقة التحدّث. وحرف إس يعني أن المحادثة مشفّرة، فلا يقرؤها أحد في الطريق." },
+    { "id": "domain", "after": 0.4, "en": "Next is the domain name. It says who to talk to.", "ar": "ثم اسم النطاق، وهو يحدد مع من نتحدّث." },
+    { "id": "path", "after": 0.8, "en": "And the path says which page you want.", "ar": "ثم المسار، وهو يحدد الصفحة التي تريدها." },
+
+    { "id": "files", "before": 0.9, "after": 0.3, "en": "The server usually sends three kinds of files.", "ar": "يرسل الخادم عادة ثلاثة أنواع من الملفات." },
+    { "id": "html", "after": 0.5, "en": "HTML is the content: headings, text and pictures.", "ar": "HTML هو المحتوى: العناوين والنصوص والصور.", "sayEn": "H T M L is the content: headings, text and pictures.", "sayAr": "إتش تي إم إل هو المحتوى: العناوين والنصوص والصور." },
+    { "id": "css", "after": 0.6, "en": "CSS is the look: colors, fonts and layout.", "ar": "CSS هو الشكل: الألوان والخطوط والتخطيط.", "sayEn": "C S S is the look: colors, fonts and layout.", "sayAr": "سي إس إس هو الشكل: الألوان والخطوط والتخطيط." },
+    { "id": "js", "after": 1.4, "en": "And JavaScript is the behavior: what happens when you click.", "ar": "وJavaScript هو السلوك: ما يحدث عندما تضغط.", "sayAr": "وجافا سْكْرِيبْت هو السلوك: ما يحدث عندما تضغط." },
+    { "id": "join", "after": 0.8, "en": "The browser puts them together, and there is your page.", "ar": "يجمعها المتصفّح معًا، فتظهر لك الصفحة." },
+
+    { "id": "code", "before": 0.9, "after": 0.3, "en": "Every response also carries a number.", "ar": "وكل استجابة تحمل رقمًا أيضًا." },
+    { "id": "ok", "after": 0.4, "en": "200 means everything went well.", "ar": "200 يعني أن كل شيء تمّ بنجاح.", "sayEn": "Two hundred means everything went well.", "sayAr": "مئتان، يعني أن كل شيء تمّ بنجاح." },
+    { "id": "missing", "after": 0.4, "en": "404 means the server has no such page.", "ar": "404 يعني أن الصفحة غير موجودة.", "sayEn": "Four oh four means the server has no such page.", "sayAr": "أربعمئة وأربعة، يعني أن الصفحة غير موجودة." },
+    { "id": "broken", "after": 0.9, "en": "And 500 means the server itself had a problem.", "ar": "و500 يعني أن المشكلة في الخادم نفسه.", "sayEn": "And five hundred means the server itself had a problem.", "sayAr": "وخمسمئة، يعني أن المشكلة في الخادم نفسه." },
+
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things.", "ar": "إذن، تذكّر ثلاثة أشياء." },
+    { "id": "sum1", "after": 0.25, "en": "The client asks, and the server answers.", "ar": "العميل يسأل، والخادم يجيب." },
+    { "id": "sum2", "after": 0.25, "en": "DNS turns a name into a number.", "ar": "DNS يحوّل الاسم إلى رقم.", "sayEn": "D N S turns a name into a number.", "sayAr": "دي إن إس يحوّل الاسم إلى رقم." },
+    { "id": "sum3", "after": 0.7, "en": "And the browser builds the page from HTML, CSS and JavaScript.", "ar": "والمتصفّح يبني الصفحة من HTML وCSS وJavaScript.", "sayEn": "And the browser builds the page from H T M L, C S S and JavaScript.", "sayAr": "والمتصفّح يبني الصفحة من ثلاثة أنواع من الملفات." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and put the journey of a page in order.", "ar": "والآن دورك. افتح التمرين، ورتّب رحلة الصفحة من البداية إلى النهاية." }
+  ]
+}
