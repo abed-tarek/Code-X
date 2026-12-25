@@ -65,6 +65,8 @@ interface Setup {
   server: Reply[];
   trouble: Trouble;
   stored: Record<string, string>;
+  /** The page starts with React, which puts the first file on it. */
+  react: boolean;
   /** Sent back with every message, so that answers of an older page are not mixed up. */
   run: string;
 }
@@ -78,12 +80,16 @@ function boot(setup: Setup, show: (value: any, inside: any[]) => string, load: (
 
   // The console
   const lines: string[] = [];
-  const log = (...values: any[]) => {
+  const log = (...all: any[]) => {
+    // "%s" stands for the next value.
+    const rest = all.slice(1);
+    const values = typeof all[0] === 'string' && /%[sdo]/.test(all[0]) ? [all[0].replace(/%[sdo]/g, () => show(rest.shift() ?? '', [])), ...rest] : all;
     if (lines.length > setup.maxLines) return;
     lines.push(values.map((value) => show(value, [])).join(' '));
     post(lines.length > setup.maxLines ? { type: 'problem', problem: { kind: 'endless' } } : { type: 'line', text: lines.at(-1)! });
   };
-  scope.console = { log, info: log, warn: log, error: log, debug: log, table: log };
+  // The rest stays, because React uses some of it.
+  scope.console = { ...scope.console, log, info: log, warn: log, error: log, debug: log, table: log };
 
   // Files. Each gets an address of its own, so that errors name the right line.
   const names = new Map<string, string>();
@@ -92,12 +98,21 @@ function boot(setup: Setup, show: (value: any, inside: any[]) => string, load: (
     imports[place] = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     names.set(imports[place], name);
   }
+  if (setup.react) {
+    const modules: Record<string, Record<string, unknown>> = scope.codexModules;
+    for (const [name, content] of Object.entries(modules)) {
+      const names = Object.keys(content).filter((key) => /^[A-Za-z_$][\w$]*$/.test(key) && key !== 'default');
+      const code = `const all = codexModules[${JSON.stringify(name)}];\nexport default all.default ?? all;\n${names.map((key) => `export const ${key} = all.${key};`).join('\n')}`;
+      imports[name] = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    }
+  }
   const map = document.createElement('script');
   map.type = 'importmap';
   map.textContent = JSON.stringify({ imports });
   document.head.append(map);
 
   // Errors
+  const placeIn = (error: any) => [...String(error?.stack ?? '').matchAll(/(blob:[^\s)]+?):(\d+)(?::\d+)?/g)].find(([, address]) => names.has(address));
   let broken = false;
   const report = (message: string, address?: string, line?: number) => {
     if (broken) return;
@@ -108,10 +123,13 @@ function boot(setup: Setup, show: (value: any, inside: any[]) => string, load: (
   };
   addEventListener('error', (event) => {
     // A picture that is missing has no message.
-    if (event.message) report(event.error ? show(event.error, []) : event.message, event.filename, event.lineno);
+    if (!event.message) return;
+    // React reports errors itself, so the place is only in the error.
+    const place = names.has(event.filename) ? null : placeIn(event.error);
+    report(event.error ? show(event.error, []) : event.message, place?.[1] ?? event.filename, place ? Number(place[2]) : event.lineno);
   });
   addEventListener('unhandledrejection', ({ reason }) => {
-    const place = /(blob:[^\s)]+?):(\d+)(?::\d+)?/.exec(reason?.stack ?? '');
+    const place = placeIn(reason);
     report(show(reason, []), place?.[1], place ? Number(place[2]) : undefined);
   });
 
@@ -211,7 +229,8 @@ function boot(setup: Setup, show: (value: any, inside: any[]) => string, load: (
     click: (selector) => must(selector).click(),
     type: (selector, value) => {
       const field = must(selector);
-      field.value = value;
+      // Writes past React, which otherwise thinks that nothing has changed.
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), 'value')!.set!.call(field, value);
       field.dispatchEvent(new Event('input', { bubbles: true }));
       field.dispatchEvent(new Event('change', { bubbles: true }));
     },
@@ -230,7 +249,7 @@ function boot(setup: Setup, show: (value: any, inside: any[]) => string, load: (
     let ready = false;
     const main = document.createElement('script');
     main.type = 'module';
-    main.src = imports[setup.files[0].place];
+    main.src = imports[setup.files.at(setup.react ? -1 : 0)!.place];
     main.onload = main.onerror = () => (ready = true);
     document.body.append(main);
     if (!test) return;
@@ -256,13 +275,18 @@ const safe = (text: string) => text.replace(/<(?=\/script|!--)/gi, '\\u003c');
 const policy = "default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data:; form-action 'none'";
 
 const look =
-  "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#07313d;background:#fff}img{max-width:100%;height:auto}button,input,select,textarea{font:inherit}button{padding:8px 16px;border:0;border-radius:8px;background:#07313d;color:#fff;cursor:pointer}button:disabled{opacity:.5}input,select{max-width:100%;padding:8px 12px;border:2px solid #a9c6cb;border-radius:8px}[hidden]{display:none!important}";
+  "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#07313d;background:#fff}img{max-width:100%;height:auto}button,input,select,textarea{font:inherit}button{padding:8px 16px;border:0;border-radius:8px;background:#07313d;color:#fff;cursor:pointer}button:disabled{opacity:.5}input,select{max-width:100%;padding:8px 12px;border:2px solid #a9c6cb;border-radius:8px}[hidden]{display:none!important}.codex-address{margin:-16px -16px 16px;padding:8px 16px;background:#dfeef0}.codex-address input{box-sizing:border-box;width:100%;padding:4px 12px;border:0;border-radius:99px;font-family:monospace}";
+
+/** What Vite calls main.tsx. */
+const starter = (first: string) => `import { createRoot } from 'react-dom/client';\nimport { jsx } from 'react/jsx-runtime';\nimport App from '${placeOf(first)}';\ncreateRoot(document.querySelector('#root')).render(jsx(App, {}));`;
 
 export interface LiveSource {
   html: string;
   css?: string;
   files: SourceFile[];
   lang: string;
+  /** The script of React, for files that need it. The first file exports the app. */
+  react?: string;
 }
 
 function buildDocument({ html, css = '', lang }: LiveSource, first: string): Document {
@@ -280,7 +304,11 @@ const write = (doc: Document) => `<!DOCTYPE html>${doc.documentElement.outerHTML
 export function buildLive(source: LiveSource, options: { run: string; server?: Reply[]; trouble?: Trouble; stored?: Record<string, string>; test?: LiveTest }): string {
   const names = source.files.map(({ name }) => name);
   const setup: Setup = {
-    files: source.files.map(({ name, code }) => ({ name, place: placeOf(name), code: guardLoops(linkFiles(code, names)) })),
+    files: [
+      ...source.files.map(({ name, code }) => ({ name, place: placeOf(name), code: guardLoops(linkFiles(code, names)) })),
+      ...(source.react ? [{ name: 'main.tsx', place: placeOf('main.tsx'), code: starter(names[0]) }] : []),
+    ],
+    react: Boolean(source.react),
     code: withoutComments(source.files.map(({ code }) => code).join('\n')),
     maxLines: MAX_LINES,
     server: options.server ?? [],
@@ -289,7 +317,7 @@ export function buildLive(source: LiveSource, options: { run: string; server?: R
     run: options.run,
   };
   const start = `(${boot})(${JSON.stringify(setup)}, ${show}, (place) => import(place)${options.test ? `, ${options.test}` : ''})`;
-  return write(buildDocument(source, `<meta http-equiv="Content-Security-Policy" content="${policy}"><script>${safe(start)}</script>`));
+  return write(buildDocument(source, `<meta http-equiv="Content-Security-Policy" content="${policy}">${source.react ? `<script>${safe(source.react)}</script>` : ''}<script>${safe(start)}</script>`));
 }
 
 /** The finished page as one file that works on its own. */

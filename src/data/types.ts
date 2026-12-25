@@ -11,7 +11,7 @@ export type Block =
   | { type: 'heading'; text: Localized }
   | { type: 'text'; text: Localized }
   | { type: 'list'; items: Localized<string[]> }
-  | { type: 'code'; language: 'markup' | 'css' | 'javascript' | 'typescript' | 'text'; code: string; caption?: Localized }
+  | { type: 'code'; language: 'markup' | 'css' | 'javascript' | 'typescript' | 'tsx' | 'text'; code: string; caption?: Localized }
   /** JavaScript the student can change and run. */
   | { type: 'play'; code: string; caption?: Localized }
   /** TypeScript the student can change, with what the compiler says about it. */
@@ -33,6 +33,8 @@ export type Block =
 export interface LiveSetting {
   html: Localized;
   css?: string;
+  /** The files are React components in TypeScript. The first one exports the app. */
+  react?: true;
   /** A pretend server answers `fetch`, and the student can make it fail. */
   server?: Reply[];
   /** Show what the browser remembers, with a button that loads the page again. */

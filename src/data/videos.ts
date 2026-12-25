@@ -245,4 +245,34 @@ export const videos: Record<string, Record<Lang, Video>> = {
     en: video('WQBMQazSMqA', 33, 'Jess Chadwick', 'Converting JavaScript to TypeScript: Migrating Existing JavaScript Applications'),
     ar: video('_TzQlSv1nhA', 22, 'كورسات في البرمجة - Korsat X Parmaga', 'Typescript tutorial - Learn Typescript In Arabic | تعلم تايب سكريبت من خلال عمل مشروع عملي'),
   },
+
+  // React
+  components: {
+    en: video('QqiByoW1eik', 10, 'Deeecode', '#2 Components, JSX and Props - React Concepts Simplified'),
+    ar: video('9ny_sqEwdlM', 6, 'Algorithm Academy', 'Modern React.js Course In Arabic - Components'),
+  },
+  'props-and-state': {
+    en: video('O6P86uwfdR0', 16, 'Web Dev Simplified', 'Learn useState In 15 Minutes - React Hooks Explained'),
+    ar: video('mjRt5_J9Vvg', 14, 'Bashir Shallah بشير شلّاح', 'React Hooks + شرح useState بالعربي'),
+  },
+  'react-lists-forms': {
+    en: video('Rh3tobg7hEo', 43, 'Web Dev Simplified', 'Learn React With This One Project'),
+    ar: video('bjLpW4oTDg0', 10, 'Coder Shiyar (كودر شيار)', 'شرح React Forms + كيفية العمل مع النماذج 🌟 كورس تعلم React JS - الدرس 13'),
+  },
+  effects: {
+    en: video('vpPkUr86IG8', 10, 'Lukas | Web Development & Design', 'useEffect React Hook Tutorial (2024) - What YOU need to know'),
+    ar: video('fzxdwl1Ju-U', 4, 'Coder Shiyar (كودر شيار)', 'شرح ما هو React useEffect و كيفية استخدامه مع امثلة 🌟 كورس تعلم React JS - الدرس 7'),
+  },
+  'react-data': {
+    en: video('00lxm_doFYw', 29, 'Cosden Solutions', 'Fetching Data in React - Complete Tutorial'),
+    ar: video('NIvXKbInZM4', 7, 'new system technology', 'كورس MERN Stack  شرح اتصل react مع Express server و ما هي usestate , useeffect'),
+  },
+  routing: {
+    en: video('oTIJunBa6MA', 24, 'Cosden Solutions', 'React Router - Complete Tutorial'),
+    ar: video('vbJ5vwIVh4U', 7, 'Coder Shiyar (كودر شيار)', 'شرح React router + كيفية إنشاء موقع متعدد صفحات 🌟 كورس تعلم React JS - الدرس 14'),
+  },
+  'project-store': {
+    en: video('lATafp15HWA', 62, 'Web Dev Simplified', 'How To Create An Advanced Shopping Cart With React and TypeScript'),
+    ar: video('e2cwbIn4R78', 36, 'Khalid Elshafie', '3- React + Strapi e-commerce - Shopping Cart [بالعربي]'),
+  },
 };

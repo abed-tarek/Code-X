@@ -83,13 +83,19 @@ function requests(pieces: Piece[]) {
 /** The name by which the browser finds a file of the project. */
 export const placeOf = (name: string) => `codex/${name}`;
 
+/** The file that a path means. In TypeScript, the ending may be left out. */
+const fileAt = (path: string, names: string[]) => {
+  const name = path.replace(/^\.\//, '');
+  return path.startsWith('./') ? names.find((item) => item === name || item.replace(/\.tsx?$/, '') === name) : undefined;
+};
+
 /** Points "./prices.js" to our copy of that file. */
 export function linkFiles(code: string, names: string[]): string {
   const pieces = piecesOf(code);
   const out = pieces.map(({ text }) => text);
   for (const { piece, path } of requests(pieces)) {
-    const name = path.replace(/^\.\//, '');
-    if (path.startsWith('./') && names.includes(name)) out[piece] = `'${placeOf(name)}'`;
+    const name = fileAt(path, names);
+    if (name) out[piece] = `'${placeOf(name)}'`;
   }
   return out.join('');
 }
@@ -106,7 +112,7 @@ export function missingFile(files: SourceFile[]): Missing | undefined {
   const names = files.map(({ name }) => name);
   for (const file of files) {
     for (const { path, line } of requests(piecesOf(file.code))) {
-      if (path.startsWith('./') && !names.includes(path.slice(2))) return { path, file: file.name, line };
+      if (path.startsWith('./') && !fileAt(path, names)) return { path, file: file.name, line };
     }
   }
 }
