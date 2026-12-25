@@ -232,6 +232,18 @@ export const strings = {
   errorOffline: s('No connection. Check your internet and try again.', 'لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.'),
   errorUnknown: s('Something went wrong. Please try again.', 'حدث خطأ ما. حاول مرة أخرى.'),
 
+  // Privacy and terms
+  footerPrivacy: s('Privacy', 'الخصوصية'),
+  footerTerms: s('Terms', 'الشروط'),
+  policyUpdated: s('Last updated: {date}', 'آخر تحديث: {date}'),
+  policyContact: s('Contact', 'التواصل'),
+  policyContactText: s('Questions or requests go to the maker of Code-X:', 'للأسئلة والطلبات تواصل مع صانع Code-X:'),
+  policyContactLink: s('open a request on GitHub', 'افتح طلبًا على GitHub'),
+  agreeBefore: s('By continuing, you agree to the', 'بالمتابعة فإنك توافق على'),
+  agreeData: s('How your data is handled is on the', 'وتجد كيفية التعامل مع بياناتك في'),
+  termsLink: s('terms of use', 'شروط الاستخدام'),
+  privacyLink: s('privacy page', 'صفحة الخصوصية'),
+
   // Page not found
   notFoundTitle: s('This page is off the map', 'هذه الصفحة خارج الخريطة'),
   notFoundText: s('The address may be wrong, or the page has moved.', 'قد يكون العنوان خاطئًا أو نُقلت الصفحة.'),

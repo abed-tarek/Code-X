@@ -158,6 +158,9 @@ export function SignIn({ isNew = false }: { isNew?: boolean }) {
         <EmailField />
         <PasswordField label={t('password')} isNew={isNew} />
       </Form>
+      <p className="small agree">
+        {t('agreeBefore')} <Link to="/terms">{t('termsLink')}</Link>. {t('agreeData')} <Link to="/privacy">{t('privacyLink')}</Link>.
+      </p>
       {!isNew && <p><Link to="/reset-password">{t('forgotPassword')}</Link></p>}
       <p>
         {t(isNew ? 'haveAccount' : 'noAccount')} <Link to={isNew ? '/sign-in' : '/sign-up'}>{t(isNew ? 'signIn' : 'signUp')}</Link>
