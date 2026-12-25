@@ -11,9 +11,11 @@ export type Block =
   | { type: 'heading'; text: Localized }
   | { type: 'text'; text: Localized }
   | { type: 'list'; items: Localized<string[]> }
-  | { type: 'code'; language: 'markup' | 'css' | 'javascript' | 'text'; code: string; caption?: Localized }
+  | { type: 'code'; language: 'markup' | 'css' | 'javascript' | 'typescript' | 'text'; code: string; caption?: Localized }
   /** JavaScript the student can change and run. */
   | { type: 'play'; code: string; caption?: Localized }
+  /** TypeScript the student can change, with what the compiler says about it. */
+  | { type: 'typed'; code: string; caption?: Localized; /** The codes of what the compiler says at first. The tests compare them. */ complaints?: number[] }
   /** JavaScript shown one step at a time. */
   | { type: 'trace'; code: string; steps: TraceStep[] }
   /** HTML the student can change, with the page it makes. */
@@ -175,6 +177,22 @@ export interface CodeExercise {
   game?: true;
 }
 
+/** Code that the student's types must let through, and code that they must stop. */
+export interface TypeCheck {
+  allows: string[];
+  refuses?: string[];
+}
+
+/** Write TypeScript that passes every check, and about which the compiler has nothing to say. */
+export interface TypedExercise {
+  type: 'typed';
+  task: Localized;
+  steps?: Localized<string[]>;
+  starter: string;
+  solution: string;
+  checks: ({ label: Localized; probe?: string; test?: CodeCheck['test'] } & Partial<TypeCheck>)[];
+}
+
 /** Write CSS for a page that is given. The checks look at the finished page. */
 export interface StyleExercise {
   type: 'style';
@@ -199,11 +217,13 @@ export interface LiveExercise extends LiveSetting {
   /** One right answer, with the same files. */
   solution: SourceFile[];
   checks: ({ label: Localized } & LiveCheck)[];
+  /** Only for TypeScript files. */
+  types?: ({ label: Localized } & TypeCheck)[];
   /** Offer the finished page as a file. Only for a single JavaScript file. */
   save?: true;
 }
 
-export type Exercise = GitExercise | LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
+export type Exercise = TypedExercise | GitExercise | LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
 
 export interface Lesson {
   minutes: number;
