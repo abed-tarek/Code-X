@@ -11,6 +11,8 @@ const paths = {
   clock: 'M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
   left: 'M9 20V10a5 5 0 0 1 5-5h4M5 14l4-4 4 4',
   right: 'M15 20V10a5 5 0 0 0-5-5H6M11 14l4-4 4 4',
+  folder: 'M3 6.500h6l2 2.500h10v10H3Z',
+  file: 'M6 3h8l4 4v14H6ZM14 3v4h4',
   external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
 } as const;
 
