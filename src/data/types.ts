@@ -7,8 +7,22 @@ export type Block =
   | { type: 'text'; text: Localized }
   | { type: 'list'; items: Localized<string[]> }
   | { type: 'code'; language: 'markup' | 'css' | 'javascript' | 'text'; code: string; caption?: Localized }
+  /** JavaScript the student can change and run. */
+  | { type: 'play'; code: string; caption?: Localized }
+  /** JavaScript shown one step at a time. */
+  | { type: 'trace'; code: string; steps: TraceStep[] }
   | { type: 'note'; text: Localized }
   | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' };
+
+export interface TraceStep {
+  /** The line being run, counted from 1. */
+  line: number;
+  /** Names that get a value in this step. null makes a name disappear. */
+  set?: Record<string, string | null>;
+  /** What this step prints. */
+  out?: string[];
+  note: Localized;
+}
 
 export interface Question {
   text: Localized;
@@ -77,7 +91,41 @@ export interface SortExercise {
   items: { text: Localized; group: 0 | 1; why: Localized }[];
 }
 
-export type Exercise = OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
+export interface CheckedRun {
+  /** What the probe gave, or undefined if it failed. */
+  value: unknown;
+  /** What the program printed. */
+  lines: string[];
+  /** The student's code without its comments. */
+  code: string;
+  /** What it printed with each of the exercise's other inputs. */
+  others: string[][];
+}
+
+export interface CodeCheck {
+  label: Localized;
+  /** A JavaScript expression, worked out after the student's code has run. */
+  probe?: string;
+  test: (run: CheckedRun) => boolean;
+}
+
+/** Write JavaScript that passes every check. */
+export interface CodeExercise {
+  type: 'code';
+  task: Localized;
+  /** What to do at the comments `// 1`, `// 2` and so on in the starter. */
+  steps?: Localized<string[]>;
+  starter: string;
+  /** Run the program again with other values for one name, to see if it always works. */
+  vary?: { name: string; values: number[] };
+  /** One right answer, offered after a few tries. The tests make sure it passes. */
+  solution: string;
+  checks: CodeCheck[];
+  /** Play the guessing game with the finished code. */
+  game?: true;
+}
+
+export type Exercise = CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
 
 export interface Lesson {
   minutes: number;

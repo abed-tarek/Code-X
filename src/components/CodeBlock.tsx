@@ -1,6 +1,6 @@
 import { Highlight, type PrismTheme } from 'prism-react-renderer';
 
-const theme: PrismTheme = {
+export const codeTheme: PrismTheme = {
   plain: { color: 'var(--code-ink)' },
   styles: [
     { types: ['tag', 'keyword', 'selector'], style: { color: 'var(--code-coral)' } },
@@ -14,7 +14,7 @@ const theme: PrismTheme = {
 export function CodeBlock({ code, language, caption }: { code: string; language: string; caption?: string }) {
   return (
     <figure className="code">
-      <Highlight code={code} language={language} theme={theme}>
+      <Highlight code={code} language={language} theme={codeTheme}>
         {({ tokens, getLineProps, getTokenProps }) => (
           <pre dir="ltr" tabIndex={0}>
             {tokens.map((line, i) => (
