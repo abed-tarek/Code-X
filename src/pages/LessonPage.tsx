@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { IslandPicture } from '../art/Island';
 import { AskFigure, SortTask } from '../components/Asking';
+import { CodeTask, Playground } from '../components/Code';
 import { CodeBlock } from '../components/CodeBlock';
 import { EditorFigure } from '../components/EditorFigure';
 import { HtmlTask, OrderTask, QuizQuestion } from '../components/Exercises';
@@ -14,6 +15,7 @@ import { PathsTask, TreeFigure } from '../components/Paths';
 import { SaveNote } from '../components/SaveNote';
 import { TeamFigure } from '../components/TeamFigure';
 import { TerminalFigure, TerminalTask } from '../components/Terminal';
+import { Trace } from '../components/Trace';
 import { RichText } from '../components/RichText';
 import { findLesson, isWritten, type LessonPlace } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
@@ -123,7 +125,7 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
           </span>
         )}
       </p>
-      <p className="lead">{l(lesson.intro)}</p>
+      <p className="lead"><RichText text={l(lesson.intro)} /></p>
 
       {lesson.blocks.map((block, i) => (
         <BlockView key={i} block={block} />
@@ -215,6 +217,8 @@ function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDo
       return <PathsTask exercise={exercise} onDone={onDone} />;
     case 'mistake':
       return <MistakeTask exercise={exercise} onDone={onDone} />;
+    case 'code':
+      return <CodeTask exercise={exercise} onDone={onDone} />;
     case 'sort':
       return <SortTask exercise={exercise} onDone={onDone} />;
   }
@@ -253,6 +257,10 @@ function BlockView({ block }: { block: Block }) {
       );
     case 'code':
       return <CodeBlock code={block.code} language={block.language} caption={block.caption && l(block.caption)} />;
+    case 'play':
+      return <Playground code={block.code} caption={block.caption && l(block.caption)} />;
+    case 'trace':
+      return <Trace code={block.code} steps={block.steps} />;
     case 'figure': {
       const Figure = figures[block.figure];
       return <Figure />;
