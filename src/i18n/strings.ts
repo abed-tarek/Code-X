@@ -98,6 +98,12 @@ export const strings = {
   // Lesson
   backToMap: s('Back to the map', 'العودة إلى الخريطة'),
   lessonsInStage: s('Lessons in this stage', 'دروس هذه المرحلة'),
+  videoTitle: s('Watch the video', 'شاهد الفيديو'),
+  videoPlay: s('Play the video: {title}', 'شغّل الفيديو: {title}'),
+  videoBy: s('By', 'من قناة'),
+  videoOnYouTube: s('Watch on YouTube', 'شاهده على YouTube'),
+  videoOtherLanguage: s('Show the Arabic video', 'اعرض الفيديو الإنجليزي'),
+  videoThisLanguage: s('Show the English video', 'اعرض الفيديو العربي'),
   exercise: s('Your turn', 'دورك الآن'),
   check: s('Check', 'تحقق'),
   moveUp: s('Move up: {step}', 'حرّك لأعلى: {step}'),
