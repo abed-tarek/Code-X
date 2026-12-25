@@ -77,6 +77,8 @@ function Footer() {
           <Link to="/careers">{t('navCareers')}</Link>
           <Link to="/quiz">{t('navQuiz')}</Link>
           <Link to="/dashboard">{t('navDashboard')}</Link>
+          <Link to="/privacy">{t('footerPrivacy')}</Link>
+          <Link to="/terms">{t('footerTerms')}</Link>
         </nav>
       </div>
     </footer>

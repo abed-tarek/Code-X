@@ -238,3 +238,11 @@
 .account-card .preview-note { margin-block-start: 20px; }
 @media (max-width: 859px) { .account-page { padding-block: 24px 48px; } .account-page .result-island { width: 170px; } .account-page .split { gap: 16px; } }
 .message-page .actions { justify-content: center; }
+
+/* Privacy and terms */
+.policy { padding-block: 48px 80px; }
+.policy > * { max-width: 760px; }
+.policy section { margin-block-start: 40px; }
+.policy h2 { font-size: 1.45rem; }
+.policy > .lead { margin-block-start: 20px; }
+.account-card .agree { margin-block: 16px; }

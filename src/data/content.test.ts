@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { careerIds, careers } from './careers';
 import { findLesson, foundationStages, frontendStages, openLessonIds } from './curriculum';
 import { loadLesson, writtenLessonIds } from './lessons';
+import { privacy, terms } from './policies';
 import { quizQuestions, scoreQuiz } from './quiz';
 
 /** Paths of every { en, ar } pair where one language is missing or empty. */
@@ -18,7 +19,7 @@ function missingTranslations(value: unknown, path: string): string[] {
 
 describe('content', () => {
   it('exists in both languages', () => {
-    expect(missingTranslations({ careers, frontendStages, quizQuestions }, 'data')).toEqual([]);
+    expect(missingTranslations({ careers, frontendStages, quizQuestions, privacy, terms }, 'data')).toEqual([]);
   });
 
   it('uses each lesson id once', () => {

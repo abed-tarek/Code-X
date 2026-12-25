@@ -25,6 +25,8 @@ jobs:
       # Pages serves 404.html for addresses it doesn't know. Making it the app
       # lets links such as /careers/frontend open directly.
       - run: cp dist/index.html dist/404.html
+      # Google checks these two addresses, so they must not answer "404".
+      - run: cp dist/index.html dist/privacy.html && cp dist/index.html dist/terms.html
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

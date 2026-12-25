@@ -7,7 +7,7 @@ export type Block =
   | { type: 'list'; items: Localized<string[]> }
   | { type: 'code'; language: 'markup' | 'css' | 'javascript'; code: string; caption?: Localized }
   | { type: 'note'; text: Localized }
-  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' };
+  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' };
 
 export interface Question {
   text: Localized;
@@ -31,11 +31,18 @@ export interface HtmlExercise {
   checks: HtmlCheck[];
 }
 
+/** Turn eight switches on and off until every goal has been reached once. */
+export interface BitsExercise {
+  type: 'bits';
+  task: Localized;
+  goals: { label: Localized; value: number }[];
+}
+
 export interface Lesson {
   minutes: number;
   intro: Localized;
   blocks: Block[];
-  exercise: OrderExercise | HtmlExercise;
+  exercise: OrderExercise | HtmlExercise | BitsExercise;
   quiz: Question[];
   /** Free resources outside the app. */
   reading: { title: string; source: string; url: string; note: Localized }[];

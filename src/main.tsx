@@ -16,7 +16,9 @@ import { CareerPage } from './pages/CareerPage';
 import { Dashboard } from './pages/Dashboard';
 import { Careers, Home, NotFound } from './pages/Home';
 import { LessonPage } from './pages/LessonPage';
+import { PolicyPage } from './pages/PolicyPage';
 import { Quiz } from './pages/Quiz';
+import { privacy, terms } from './data/policies';
 import { ProgressProvider } from './progress/context';
 
 /** Without an account service these addresses don't exist. */
@@ -32,6 +34,8 @@ const routes: RouteObject[] = [
       { path: 'careers/:id', element: <CareerPage /> },
       { path: 'learn/:id', element: <LessonPage /> },
       { path: 'dashboard', element: <Dashboard /> },
+      { path: 'privacy', element: <PolicyPage key="privacy" policy={privacy} other={{ to: '/terms', policy: terms }} /> },
+      { path: 'terms', element: <PolicyPage key="terms" policy={terms} other={{ to: '/privacy', policy: privacy }} /> },
       {
         element: <AccountRoutes />,
         children: [
