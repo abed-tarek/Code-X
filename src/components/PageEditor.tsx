@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { HtmlExercise, PageView } from '../data/types';
-import { buildPage, isWhole, parsePage, readAloud, type FormMessage, type Spoken } from '../html/page';
+import { buildPage, isWhole, newNonce, parsePage, readAloud, type FormMessage, type Spoken } from '../html/page';
 import { useI18n } from '../i18n';
 import type { StringKey } from '../i18n/strings';
 import { CodeBlock } from './CodeBlock';
@@ -12,7 +12,7 @@ import { RichText } from './RichText';
 /** The code on one side and the page it makes on the other. */
 function PageEditor({ code, onChange, form, reader }: { code: string; onChange: (code: string) => void } & PageView) {
   const { t, lang } = useI18n();
-  const [nonce] = useState(() => [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, '0')).join(''));
+  const [nonce] = useState(newNonce);
   const doc = useMemo(() => parsePage(code), [code]);
   return (
     <>
@@ -116,7 +116,7 @@ export function PagePlayground({ code, caption, ...view }: { code: string; capti
   );
 }
 
-function save(code: string) {
+export function savePage(code: string) {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([code], { type: 'text/html' }));
   link.download = 'index.html';
@@ -152,7 +152,7 @@ export function HtmlTask({ exercise, onDone }: { exercise: HtmlExercise; onDone:
       <Goals goals={exercise.checks.map((check, i) => ({ label: l(check.label), done: results[i] }))} />
       <p role="status" className="good">{solved && t('htmlRight')}</p>
       <div className="actions">
-        {exercise.save && solved && <button type="button" className="button" onClick={() => save(code)}>{t('pageSave')}</button>}
+        {exercise.save && solved && <button type="button" className="button" onClick={() => savePage(code)}>{t('pageSave')}</button>}
         {typed !== null && (
           <>
             <button type="button" className="button quiet" onClick={() => setTyped(null)}>{t('codeReset')}</button>

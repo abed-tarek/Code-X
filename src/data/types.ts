@@ -1,3 +1,4 @@
+import type { Seen } from '../css/styled';
 import type { Localized } from '../i18n';
 import type { Folder, Shell } from '../terminal/shell';
 
@@ -13,8 +14,10 @@ export type Block =
   | { type: 'trace'; code: string; steps: TraceStep[] }
   /** HTML the student can change, with the page it makes. */
   | ({ type: 'page'; code: Localized; caption?: Localized } & PageView)
+  /** CSS the student can change, for a page that is given. */
+  | { type: 'style'; html: Localized; css: string; caption?: Localized; sizes?: true }
   | { type: 'note'; text: Localized }
-  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' | 'regions' };
+  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' | 'regions' | 'selectors' | 'box' | 'contrast' | 'flex' | 'grid' };
 
 /** What is shown next to the page itself. */
 export interface PageView {
@@ -139,7 +142,22 @@ export interface CodeExercise {
   game?: true;
 }
 
-export type Exercise = CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
+/** Write CSS for a page that is given. The checks look at the finished page. */
+export interface StyleExercise {
+  type: 'style';
+  task: Localized;
+  steps?: Localized<string[]>;
+  html: Localized;
+  starter: string;
+  /** Widths in pixels at which the page is checked, when it has to fit several screens. */
+  widths?: number[];
+  checks: { label: Localized; test: (seen: Seen) => boolean }[];
+  solution: string;
+  /** Offer the finished page as a file. */
+  save?: true;
+}
+
+export type Exercise = StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
 
 export interface Lesson {
   minutes: number;

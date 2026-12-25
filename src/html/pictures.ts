@@ -11,6 +11,15 @@ export const pictures: Record<string, string> = {
   'images/koshari.jpg': draw(
     '<path fill="#ffe7b8" d="M0 0h320v200H0z"/><ellipse cx="160" cy="96" rx="96" ry="34" fill="#8a5a2b"/><path fill="#c4382c" d="M88 92q72-54 144 0-72 32-144 0z"/><g fill="#6b3a14"><circle cx="130" cy="84" r="6"/><circle cx="160" cy="74" r="6"/><circle cx="192" cy="86" r="6"/><circle cx="150" cy="96" r="6"/></g><g fill="#ffd04d"><circle cx="112" cy="90" r="7"/><circle cx="176" cy="98" r="7"/><circle cx="212" cy="90" r="7"/></g><path fill="#1f8a9c" d="M60 96h200q-8 76-70 82h-60q-62-6-70-82z"/>',
   ),
+  'images/bag.jpg': draw(
+    '<path fill="#ffd9cc" d="M0 0h320v200H0z"/><path fill="none" stroke="#8a3a22" stroke-width="9" d="M126 84q0-52 34-52t34 52"/><path fill="#ff7d5c" d="M92 78h136l14 96H78z"/><path fill="#8a3a22" d="M92 78h136l3 22H89z"/><circle cx="160" cy="112" r="9" fill="#ffd04d"/>',
+  ),
+  'images/lamp.jpg': draw(
+    '<path fill="#d5ece9" d="M0 0h320v200H0z"/><path fill="#ffd04d" d="M126 34h68l28 66H98z"/><path fill="#17505e" d="M155 100h10v62h-10zm-29 62h68v12h-68z"/><path fill="#fff3c4" opacity=".7" d="M98 100h124l34 74H64z"/>',
+  ),
+  'images/cup.jpg': draw(
+    '<path fill="#ffe7b8" d="M0 0h320v200H0z"/><path fill="none" stroke="#178073" stroke-width="12" d="M206 84h16q22 0 22 24t-30 26h-14"/><path fill="#4cd9c5" d="M104 68h106v66q0 34-34 34h-38q-34 0-34-34z"/><path fill="#6b3a14" d="M104 68h106v14H104z"/><path fill="none" stroke="#c98d45" stroke-width="5" stroke-linecap="round" d="M136 52q-10-12 0-24m24 24q-10-12 0-24m24 24q-10-12 0-24"/>',
+  ),
   'images/me.jpg': draw(
     '<path fill="#4cd9c5" d="M0 0h320v200H0z"/><path fill="#ff7d5c" d="M86 200q4-62 74-62t74 62z"/><path fill="#d99a6c" d="M144 118h32v32q-16 14-32 0z"/><circle cx="160" cy="88" r="42" fill="#e8ae80"/><path fill="#2b1c10" d="M116 92q-6-56 44-56t44 56q-12-30-44-30t-44 30z"/><g fill="#07313d"><circle cx="146" cy="92" r="4"/><circle cx="174" cy="92" r="4"/></g><path fill="none" stroke="#07313d" stroke-width="4" stroke-linecap="round" d="M146 108q14 12 28 0"/>',
   ),

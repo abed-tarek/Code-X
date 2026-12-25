@@ -5,6 +5,17 @@ export const isWhole = (code: string): boolean => /<html[\s>]/i.test(code);
 
 export const parsePage = (code: string): Document => new DOMParser().parseFromString(code, 'text/html');
 
+/** Puts the pretend folder's pictures in place of their paths. */
+export function placePictures(doc: Document): void {
+  for (const image of doc.querySelectorAll('img[src]')) {
+    const src = image.getAttribute('src')!.trim();
+    if (!/^(https?|data):/i.test(src)) image.setAttribute('src', pictures[src.replace(/^\.\//, '')] ?? 'data:,');
+  }
+}
+
+/** A code for one frame, so that only our own script may run in it. */
+export const newNonce = (): string => [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
 /** What the page inside the frame sends when its form is submitted. */
 export interface FormMessage {
   codexForm: [name: string, value: string][];
@@ -30,10 +41,7 @@ export function buildPage(code: string, lang: string, nonce?: string): string {
     doc.documentElement.lang = lang;
     doc.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }
-  for (const image of doc.querySelectorAll('img[src]')) {
-    const src = image.getAttribute('src')!.trim();
-    if (!/^(https?|data):/i.test(src)) image.setAttribute('src', pictures[src.replace(/^\.\//, '')] ?? 'data:,');
-  }
+  placePictures(doc);
   const head: string[] = [];
   if (nonce) head.push(`<meta http-equiv="Content-Security-Policy" content="script-src 'nonce-${nonce}'"><script nonce="${nonce}">${sendForm}</script>`);
   // Links would otherwise replace the page in the small frame.
