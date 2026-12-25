@@ -1,0 +1,42 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0, "ar": 1.1 },
+  "cues": [
+    { "id": "three", "before": 0.8, "after": 0.3, "en": "A phone, a laptop and a big server look very different.", "ar": "الهاتف والحاسوب المحمول والخادم الكبير تبدو مختلفة جدًا.", "sayAr": "الهَاتِفُ وَالحَاسُوبُ المَحْمُولُ وَالخَادِمُ الكَبِيرُ تَبْدُو مُخْتَلِفَةً جِدًّا." },
+    { "id": "same", "after": 0.5, "en": "But inside, they share the same three main parts.", "ar": "لكنها في الداخل تشترك في ثلاثة أجزاء رئيسية.", "sayAr": "لَكِنَّهَا فِي الدَّاخِلِ تَشْتَرِكُ فِي ثَلَاثَةِ أَجْزَاءٍ رَئِيسِيَّة." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "So, what is inside a computer?", "ar": "إذن، ماذا يوجد داخل الحاسوب؟", "sayAr": "إِذَنْ، مَاذَا يُوجَدُ دَاخِلَ الحَاسُوب؟" },
+
+    { "id": "kitchen", "before": 0.9, "en": "Imagine a kitchen.", "ar": "تخيل مطبخًا.", "sayAr": "تَخَيَّلْ مَطْبَخًا." },
+    { "id": "cupboard", "en": "There is a cupboard, full of food.", "ar": "فيه خزانة مليئة بالطعام.", "sayAr": "فِيهِ خِزَانَةٌ مَلِيئَةٌ بِالطَّعَام." },
+    { "id": "table", "en": "There is a table to work on.", "ar": "وفيه طاولة للعمل.", "sayAr": "وَفِيهِ طَاوِلَةٌ لِلْعَمَل." },
+    { "id": "cook", "after": 0.7, "en": "And there is a cook, who does the work.", "ar": "وفيه طباخ يقوم بالعمل.", "sayAr": "وَفِيهِ طَبَّاخٌ يَقُومُ بِالعَمَل." },
+    { "id": "storage", "after": 0.5, "en": "In a computer, the cupboard is the storage. Your photos, apps and files stay there for years.", "ar": "في الحاسوب، الخزانة هي التخزين. فيه تبقى صورك وتطبيقاتك وملفاتك سنوات.", "sayAr": "فِي الحَاسُوب، الخِزَانَةُ هِيَ التَّخْزِين. فِيهِ تَبْقَى صُوَرُكَ وَتَطْبِيقَاتُكَ وَمَلَفَّاتُكَ سَنَوَات." },
+    { "id": "memory", "after": 0.5, "en": "The table is the memory. It’s much smaller, but everything on it is within reach.", "ar": "والطاولة هي الذاكرة. مساحتها أصغر بكثير، لكن كل ما عليها قريب من يدك.", "sayAr": "وَالطَّاوِلَةُ هِيَ الذَّاكِرَة. مِسَاحَتُهَا أَصْغَرُ بِكَثِير، لَكِنَّ كُلَّ مَا عَلَيْهَا قَرِيبٌ مِنْ يَدِك." },
+    { "id": "processor", "after": 0.8, "en": "And the cook is the processor. It follows instructions, one small step after another, very quickly.", "ar": "والطباخ هو المعالج. ينفذ التعليمات خطوة بعد خطوة، وبسرعة كبيرة.", "sayAr": "وَالطَّبَّاخُ هُوَ المُعَالِج. يُنَفِّذُ التَّعْلِيمَاتِ خُطْوَةً بَعْدَ خُطْوَة، وَبِسُرْعَةٍ كَبِيرَة." },
+
+    { "id": "photo", "before": 0.9, "en": "Now let’s open a photo, and follow it.", "ar": "والآن لنفتح صورة، ونتتبعها.", "sayAr": "وَالآنَ لِنَفْتَحْ صُورَة، وَنَتَتَبَّعْهَا." },
+    { "id": "photo1", "after": 0.4, "en": "The photo is waiting in storage.", "ar": "الصورة موجودة في التخزين.", "sayAr": "الصُّورَةُ مَوْجُودَةٌ فِي التَّخْزِين." },
+    { "id": "photo2", "after": 0.9, "en": "The computer copies it into memory.", "ar": "ينسخها الحاسوب إلى الذاكرة.", "sayAr": "يَنْسَخُهَا الحَاسُوبُ إِلَى الذَّاكِرَة." },
+    { "id": "photo3", "after": 1.2, "en": "The processor reads it from there, and works out the color of every dot on the screen.", "ar": "ثم يقرؤها المعالج من الذاكرة، ويحسب لون كل نقطة على الشاشة.", "sayAr": "ثُمَّ يَقْرَؤُهَا المُعَالِجُ مِنَ الذَّاكِرَة، وَيَحْسُبُ لَوْنَ كُلِّ نُقْطَةٍ عَلَى الشَّاشَة." },
+    { "id": "photo4", "after": 0.9, "en": "When you close it, the copy in memory goes away. The original is still in storage.", "ar": "وعندما تغلقها، تختفي النسخة من الذاكرة، ويبقى الأصل في التخزين.", "sayAr": "وَعِنْدَمَا تُغْلِقُهَا، تَخْتَفِي النُّسْخَةُ مِنَ الذَّاكِرَة، وَيَبْقَى الأَصْلُ فِي التَّخْزِين." },
+
+    { "id": "why", "before": 0.9, "en": "But why do we need two places?", "ar": "لكن لماذا نحتاج إلى مكانين؟", "sayAr": "لَكِنْ لِمَاذَا نَحْتَاجُ إِلَى مَكَانَيْن؟" },
+    { "id": "slow", "after": 0.4, "en": "Storage remembers everything, but it’s slow.", "ar": "التخزين يتذكر كل شيء، لكنه بطيء.", "sayAr": "التَّخْزِينُ يَتَذَكَّرُ كُلَّ شَيْء، لَكِنَّهُ بَطِيء." },
+    { "id": "quick", "after": 0.7, "en": "Memory is far faster, but it forgets everything when the power goes off.", "ar": "والذاكرة أسرع بكثير، لكنها تنسى كل شيء إذا انقطعت الكهرباء.", "sayAr": "وَالذَّاكِرَةُ أَسْرَعُ بِكَثِير، لَكِنَّهَا تَنْسَى كُلَّ شَيْءٍ إِذَا انْقَطَعَتِ الكَهْرَبَاء." },
+    { "id": "write", "after": 0.5, "en": "While you type, your words are only in memory.", "ar": "عندما تكتب، تكون كلماتك في الذاكرة فقط.", "sayAr": "عِنْدَمَا تَكْتُب، تَكُونُ كَلِمَاتُكَ فِي الذَّاكِرَةِ فَقَطْ." },
+    { "id": "lost", "after": 1.2, "en": "If the power goes off now, they’re gone.", "ar": "وإذا انقطعت الكهرباء الآن، ضاعت كلماتك.", "sayAr": "وَإِذَا انْقَطَعَتِ الكَهْرَبَاءُ الآن، ضَاعَتْ كَلِمَاتُك." },
+    { "id": "save", "after": 0.6, "en": "Saving copies them into storage.", "ar": "أما الحفظ، فينسخها إلى التخزين.", "sayAr": "أَمَّا الحِفْظ، فَيَنْسَخُهَا إِلَى التَّخْزِين." },
+    { "id": "safe", "after": 1.0, "en": "Now the power can go off, and your work is safe.", "ar": "والآن، حتى لو انقطعت الكهرباء، يبقى عملك محفوظًا.", "sayAr": "وَالآن، حَتَّى لَوِ انْقَطَعَتِ الكَهْرَبَاء، يَبْقَى عَمَلُكَ مَحْفُوظًا." },
+
+    { "id": "shop", "before": 0.9, "after": 0.4, "en": "Now you can read the numbers in a computer shop.", "ar": "الآن تستطيع قراءة الأرقام في متجر الحواسيب.", "sayAr": "الآنَ تَسْتَطِيعُ قِرَاءَةَ الأَرْقَامِ فِي مَتْجَرِ الحَوَاسِيب." },
+    { "id": "cores", "after": 0.4, "en": "8 cores means eight cooks, who can work at the same time.", "ar": "ثمانية أنوية (⁦8 cores⁩) تعني ثمانية طباخين يعملون في الوقت نفسه.", "sayEn": "Eight cores means eight cooks, who can work at the same time.", "sayAr": "ثَمَانِيَةُ أَنْوِيَة، تَعْنِي ثَمَانِيَةَ طَبَّاخِينَ يَعْمَلُونَ فِي الوَقْتِ نَفْسِه." },
+    { "id": "ram", "after": 0.4, "en": "16 GB of RAM is the size of the table.", "ar": "⁦16 GB RAM⁩ هو حجم الطاولة، أي الذاكرة.", "sayEn": "Sixteen gigabytes of ram is the size of the table.", "sayAr": "سِتَّةَ عَشَرَ جِيجَابَايْتْ رَامْ، هُوَ حَجْمُ الطَّاوِلَة، أَيِ الذَّاكِرَة." },
+    { "id": "ssd", "after": 0.9, "en": "And a 512 GB SSD is the size of the cupboard.", "ar": "و⁦512 GB⁩ هو حجم الخزانة، أي التخزين.", "sayEn": "And a five hundred and twelve gigabyte S S D is the size of the cupboard.", "sayAr": "وَخَمْسُمِئَةٍ وَاثْنَا عَشَرَ جِيجَابَايْتْ، هُوَ حَجْمُ الخِزَانَة، أَيِ التَّخْزِين." },
+
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things.", "ar": "إذن، تذكر ثلاثة أشياء.", "sayAr": "إِذَنْ، تَذَكَّرْ ثَلَاثَةَ أَشْيَاء." },
+    { "id": "sum1", "after": 0.25, "en": "Storage keeps things for years.", "ar": "التخزين يحفظ الأشياء سنوات.", "sayAr": "التَّخْزِينُ يَحْفَظُ الأَشْيَاءَ سَنَوَات." },
+    { "id": "sum2", "after": 0.25, "en": "Memory holds what you are using now.", "ar": "الذاكرة تحمل ما تستخدمه الآن.", "sayAr": "الذَّاكِرَةُ تَحْمِلُ مَا تَسْتَخْدِمُهُ الآن." },
+    { "id": "sum3", "after": 0.7, "en": "And the processor does the work.", "ar": "والمعالج يقوم بالعمل.", "sayAr": "وَالمُعَالِجُ يَقُومُ بِالعَمَل." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and follow a note as you write it, save it and restart.", "ar": "والآن دورك. افتح التمرين، وتتبع ملاحظة تكتبها وتحفظها، ثم تعيد تشغيل الحاسوب.", "sayAr": "وَالآنَ دَوْرُك. اِفْتَحِ التَّمْرِين، وَتَتَبَّعْ مُلَاحَظَةً تَكْتُبُهَا وَتَحْفَظُهَا، ثُمَّ تُعِيدُ تَشْغِيلَ الحَاسُوب." }
+  ]
+}

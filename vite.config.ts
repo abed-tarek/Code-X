@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   const isPreview = mode === 'preview';
   return {
     plugins: [react(), ...(isPreview ? [viteSingleFile()] : [])],
+    // The shared file finds its videos next to itself.
+    ...(isPreview && { base: './' }),
     build: { outDir: isPreview ? 'dist-preview' : 'dist' },
   };
 });

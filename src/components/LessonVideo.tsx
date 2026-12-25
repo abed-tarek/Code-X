@@ -11,8 +11,8 @@ const canPlay = import.meta.env.MODE !== 'preview';
 // outside the component so that it runs once, and not on every render.
 const focus = (frame: HTMLIFrameElement | null) => frame?.focus();
 
-/** The lesson's video. YouTube's player loads only after the student presses play. */
-export function LessonVideo({ lessonId }: { lessonId: string }) {
+/** The lesson's YouTube video. YouTube's player loads only after the student presses play. */
+export function LessonVideo({ lessonId, second }: { lessonId: string; /** It follows a Code-X video. */ second: boolean }) {
   const { t, lang, count } = useI18n();
   const [swapped, setSwapped] = useState(false);
   const [playing, setPlaying] = useState('');
@@ -46,7 +46,7 @@ export function LessonVideo({ lessonId }: { lessonId: string }) {
 
   return (
     <section className="video" aria-labelledby="video-title">
-      <h2 id="video-title">{t('videoTitle')}</h2>
+      <h2 id="video-title">{t(second ? 'videoSecondTitle' : 'videoTitle')}</h2>
       <div className="video-screen">
         {playing === video.id ? (
           <iframe

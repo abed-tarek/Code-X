@@ -12,7 +12,19 @@ export interface Video {
 const video = (id: string, minutes: number, channel: string, title: string): Video => ({ id, minutes, channel, title });
 const elzero = (id: string, minutes: number, title: string) => video(id, minutes, 'Elzero Web School', title);
 
-/** One video for each written lesson, in each language. */
+/**
+ * The videos made for Code-X, with their minutes in each language. The files are
+ * public/videos/<lesson>-<language>.mp4 and .jpg, made by the tools in videos/.
+ */
+export const originals: Record<string, Record<Lang, number>> = {
+  'what-is-a-program': { en: 2, ar: 3 },
+  'how-the-web-works': { en: 2, ar: 3 },
+  'inside-a-computer': { en: 2, ar: 3 },
+  'bits-and-files': { en: 2, ar: 2 },
+  'jobs-in-software': { en: 2, ar: 3 },
+};
+
+/** One YouTube video for each written lesson, in each language. */
 export const videos: Record<string, Record<Lang, Video>> = {
   // First steps
   'what-is-a-program': {

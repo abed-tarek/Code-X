@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Landmark, type LandmarkName } from './landmarks';
 import { blob } from './blob';
 
@@ -9,7 +10,12 @@ const DEPTH = 26;
 export const islandSize = { width: 260, height: 260, centerX: 130, centerY: 168 };
 
 /** One island with its landmark, centered on (0,0). Use inside an <svg>. */
-export function Island({ landmark, seed }: { landmark: LandmarkName; seed: number }) {
+export const Island = ({ landmark, seed }: { landmark: LandmarkName; seed: number }) => (
+  <Land seed={seed}><Landmark name={landmark} /></Land>
+);
+
+/** An island with anything on it. */
+export function Land({ seed, children }: { seed: number; children: ReactNode }) {
   const land = blob(seed, RX, RY, DEPTH);
   const grass = blob(seed, RX * 0.88, RY * 0.87, 0);
   const shore = blob(seed, RX * 1.14, RY * 1.16, 0);
@@ -23,7 +29,7 @@ export function Island({ landmark, seed }: { landmark: LandmarkName; seed: numbe
       <path d={land.top} fill="#f4d9a0" />
       <path d={grass.top} fill="#6cc98a" />
       <path d={grass.top} fill="#8edd9b" transform="translate(-6 -4) scale(.86)" />
-      <Landmark name={landmark} />
+      {children}
     </g>
   );
 }

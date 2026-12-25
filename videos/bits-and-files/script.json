@@ -1,0 +1,41 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0, "ar": 1.1 },
+  "cues": [
+    { "id": "keep", "before": 0.8, "after": 0.3, "en": "A computer can keep a poem, a song, and a photo of your cat.", "ar": "يستطيع الحاسوب أن يحفظ قصيدة، وأغنية، وصورة قطتك.", "sayAr": "يَسْتَطِيعُ الحَاسُوبُ أَنْ يَحْفَظَ قَصِيدَة، وَأُغْنِيَة، وَصُورَةَ قِطَّتِك." },
+    { "id": "switches", "after": 0.6, "en": "But all it really has is a huge row of tiny switches.", "ar": "لكن كل ما لديه في الحقيقة صف طويل من المفاتيح الصغيرة.", "sayAr": "لَكِنَّ كُلَّ مَا لَدَيْهِ فِي الحَقِيقَةِ صَفٌّ طَوِيلٌ مِنَ المَفَاتِيحِ الصَّغِيرَة." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "So, how do computers store everything?", "ar": "إذن، كيف يخزن الحاسوب كل شيء؟", "sayAr": "إِذَنْ، كَيْفَ يُخَزِّنُ الحَاسُوبُ كُلَّ شَيْء؟" },
+
+    { "id": "bit", "before": 0.9, "after": 0.3, "en": "One switch is called a bit.", "ar": "المفتاح الواحد اسمه بت.", "sayAr": "المِفْتَاحُ الوَاحِدُ اسْمُهُ بِتْ." },
+    { "id": "onoff", "after": 0.6, "en": "It’s either off, zero, or on, one.", "ar": "قد يكون مطفأً، أي صفر، أو يعمل، أي واحد.", "sayAr": "قَدْ يَكُونُ مُطْفَأً، أَيْ صِفْر، أَوْ يَعْمَل، أَيْ وَاحِد." },
+    { "id": "byte", "after": 0.6, "en": "Eight bits together are called a byte.", "ar": "وكل ثمانية بتات معًا اسمها بايت.", "sayAr": "وَكُلُّ ثَمَانِيَةِ بِتَاتٍ مَعًا اسْمُهَا بَايْتْ." },
+    { "id": "values", "after": 0.5, "en": "Give every switch a value. Start with one, and double it every time.", "ar": "أعطِ كل مفتاح قيمة. ابدأ بواحد، ثم ضاعفه كل مرة.", "sayAr": "أَعْطِ كُلَّ مِفْتَاحٍ قِيمَة. اِبْدَأْ بِوَاحِد، ثُمَّ ضَاعِفْهُ كُلَّ مَرَّة." },
+    { "id": "add", "after": 0.5, "en": "Now turn some on, and add their values.", "ar": "والآن شغل بعضها، واجمع قيمها.", "sayAr": "وَالآنَ شَغِّلْ بَعْضَهَا، وَاجْمَعْ قِيَمَهَا." },
+    { "id": "sixty", "after": 0.5, "en": "64 plus 1 is 65.", "ar": "64 زائد 1 يساوي 65.", "sayEn": "Sixty four, plus one, is sixty five.", "sayAr": "أَرْبَعَةٌ وَسِتُّون، زَائِدْ وَاحِد، يُسَاوِي خَمْسَةً وَسِتِّين." },
+    { "id": "binary", "after": 0.9, "en": "This way of writing numbers is called binary.", "ar": "هذه الطريقة في كتابة الأعداد اسمها النظام الثنائي.", "sayAr": "هَذِهِ الطَّرِيقَةُ فِي كِتَابَةِ الأَعْدَادِ اسْمُهَا النِّظَامُ الثُّنَائِيّ." },
+
+    { "id": "mean", "before": 0.9, "after": 0.3, "en": "But what does 65 mean? The switches don’t know.", "ar": "لكن ما معنى 65؟ المفاتيح لا تعرف ذلك.", "sayEn": "But what does sixty five mean? The switches don’t know.", "sayAr": "لَكِنْ، مَا مَعْنَى خَمْسَةٍ وَسِتِّين؟ المَفَاتِيحُ لَا تَعْرِفُ ذَلِك." },
+    { "id": "price", "en": "For one program, it’s a price.", "ar": "قد يكون سعرًا في برنامج.", "sayAr": "قَدْ يَكُونُ سِعْرًا فِي بَرْنَامَج." },
+    { "id": "letter", "en": "For another, it’s the letter A.", "ar": "وفي برنامج آخر، هو الحرف A.", "sayAr": "وَفِي بَرْنَامَجٍ آخَر، هُوَ الحَرْفُ إِيهْ." },
+    { "id": "gray", "after": 0.5, "en": "And for a third, it’s a dark gray dot.", "ar": "وفي برنامج ثالث، هو نقطة رمادية داكنة.", "sayAr": "وَفِي بَرْنَامَجٍ ثَالِث، هُوَ نُقْطَةٌ رَمَادِيَّةٌ دَاكِنَة." },
+    { "id": "decides", "after": 0.9, "en": "The program that reads the switches decides what they mean.", "ar": "البرنامج الذي يقرأ المفاتيح هو الذي يحدد معناها.", "sayAr": "البَرْنَامَجُ الَّذِي يَقْرَأُ المَفَاتِيحَ هُوَ الَّذِي يُحَدِّدُ مَعْنَاهَا." },
+
+    { "id": "text", "before": 0.9, "after": 0.4, "en": "So text is easy. People agreed on a list that gives every letter a number.", "ar": "إذن النص سهل. اتفق الناس على قائمة تعطي كل حرف رقمًا.", "sayAr": "إِذَنِ النَّصُّ سَهْل. اِتَّفَقَ النَّاسُ عَلَى قَائِمَةٍ تُعْطِي كُلَّ حَرْفٍ رَقْمًا." },
+    { "id": "cab", "after": 1.6, "en": "The word CAB is three numbers.", "ar": "هذه الكلمة هي ثلاثة أرقام.", "sayEn": "The word cab is three numbers.", "sayAr": "هَذِهِ الكَلِمَةُ هِيَ ثَلَاثَةُ أَرْقَام." },
+    { "id": "unicode", "after": 1.0, "en": "Today’s list is called Unicode. It covers Arabic, Chinese, and even emoji.", "ar": "قائمة اليوم اسمها Unicode، وفيها العربية والصينية، وحتى الرموز التعبيرية.", "sayAr": "قَائِمَةُ اليَوْمِ اسْمُهَا يُونِيكُودْ، وَفِيهَا العَرَبِيَّةُ وَالصِّينِيَّة، وَحَتَّى الرُّمُوزُ التَّعْبِيرِيَّة." },
+
+    { "id": "picture", "before": 0.9, "after": 0.4, "en": "What about a picture? Let’s look closer.", "ar": "وماذا عن الصورة؟ لنقترب أكثر.", "sayAr": "وَمَاذَا عَنِ الصُّورَة؟ لِنَقْتَرِبْ أَكْثَر." },
+    { "id": "pixels", "after": 0.6, "en": "It’s a grid of small squares, called pixels.", "ar": "إنها شبكة من المربعات الصغيرة، والمربع الواحد اسمه بكسل.", "sayAr": "إِنَّهَا شَبَكَةٌ مِنَ المُرَبَّعَاتِ الصَّغِيرَة، وَالمُرَبَّعُ الوَاحِدُ اسْمُهُ بِكْسِلْ." },
+    { "id": "rgb", "after": 1.2, "en": "Each pixel is three numbers: how much red, how much green, and how much blue.", "ar": "وكل بكسل ثلاثة أرقام: مقدار الأحمر، ومقدار الأخضر، ومقدار الأزرق.", "sayAr": "وَكُلُّ بِكْسِلْ ثَلَاثَةُ أَرْقَام: مِقْدَارُ الأَحْمَر، وَمِقْدَارُ الأَخْضَر، وَمِقْدَارُ الأَزْرَق." },
+
+    { "id": "file", "before": 0.9, "after": 0.4, "en": "Put all these bytes in a row, give them a name, and you have a file.", "ar": "ضع هذه البايتات في صف، وأعطها اسمًا، فيصبح لديك ملف.", "sayAr": "ضَعْ هَذِهِ البَايْتَاتِ فِي صَفّ، وَأَعْطِهَا اسْمًا، فَيُصْبِحُ لَدَيْكَ مَلَفّ." },
+    { "id": "ending", "after": 0.5, "en": "The end of the name tells the computer which kind of program should read it.", "ar": "ونهاية الاسم تخبر الحاسوب بنوع البرنامج الذي يقرؤه.", "sayAr": "وَنِهَايَةُ الاِسْمِ تُخْبِرُ الحَاسُوبَ بِنَوْعِ البَرْنَامَجِ الَّذِي يَقْرَؤُه." },
+    { "id": "rename", "after": 1.0, "en": "Change the ending, and the bytes inside stay exactly the same.", "ar": "وإذا غيرت نهاية الاسم، تبقى البايتات في الداخل كما هي.", "sayAr": "وَإِذَا غَيَّرْتَ نِهَايَةَ الاِسْم، تَبْقَى البَايْتَاتُ فِي الدَّاخِلِ كَمَا هِيَ." },
+
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things.", "ar": "إذن، تذكر ثلاثة أشياء.", "sayAr": "إِذَنْ، تَذَكَّرْ ثَلَاثَةَ أَشْيَاء." },
+    { "id": "sum1", "after": 0.25, "en": "Everything is made of bits: off or on.", "ar": "كل شيء مصنوع من بتات: مطفأة أو تعمل.", "sayAr": "كُلُّ شَيْءٍ مَصْنُوعٌ مِنْ بِتَات: مُطْفَأَةٌ أَوْ تَعْمَل." },
+    { "id": "sum2", "after": 0.25, "en": "The program decides what the bytes mean.", "ar": "البرنامج يحدد معنى البايتات.", "sayAr": "البَرْنَامَجُ يُحَدِّدُ مَعْنَى البَايْتَات." },
+    { "id": "sum3", "after": 0.7, "en": "And a file is a row of bytes with a name.", "ar": "والملف صف من البايتات له اسم.", "sayAr": "وَالمَلَفُّ صَفٌّ مِنَ البَايْتَاتِ لَهُ اسْم." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and set the switches yourself.", "ar": "والآن دورك. افتح التمرين، وحرك المفاتيح بنفسك.", "sayAr": "وَالآنَ دَوْرُك. اِفْتَحِ التَّمْرِين، وَحَرِّكِ المَفَاتِيحَ بِنَفْسِك." }
+  ]
+}

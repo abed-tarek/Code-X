@@ -5,7 +5,7 @@ import { loadLesson, writtenLessonIds } from './lessons';
 import { privacy, terms } from './policies';
 import { site } from './site';
 import { find, run, startShell } from '../terminal/shell';
-import { videos } from './videos';
+import { originals, videos } from './videos';
 import { quizQuestions, scoreQuiz } from './quiz';
 
 /** Paths of every { en, ar } pair where one language is missing or empty. */
@@ -57,6 +57,12 @@ describe('content', () => {
 });
 
 describe('the videos', () => {
+  it('made for Code-X have a film and a picture in both languages', () => {
+    const files = Object.keys(originals).flatMap((id) => ['en', 'ar'].flatMap((lang) => [`${id}-${lang}.jpg`, `${id}-${lang}.mp4`]));
+    expect(Object.keys(originals).filter((id) => !writtenLessonIds.has(id))).toEqual([]);
+    expect(Object.keys(import.meta.glob('/public/videos/*')).map((path) => path.split('/').pop()).sort()).toEqual(files.sort());
+  });
+
   it('cover every written lesson, and nothing else', () => {
     expect(Object.keys(videos).sort()).toEqual([...writtenLessonIds].sort());
   });
