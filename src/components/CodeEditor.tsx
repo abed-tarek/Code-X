@@ -2,12 +2,13 @@ import { Highlight } from 'prism-react-renderer';
 import type { KeyboardEvent } from 'react';
 import { codeTheme } from './CodeBlock';
 
-type Language = 'javascript' | 'markup' | 'css';
+type Language = 'javascript' | 'markup' | 'css' | 'text';
 
 /** A line that ends like this has something inside it on the next line. */
 const opens: Record<Language, RegExp> = {
   javascript: /[{[(]\s*$/,
   css: /\{\s*$/,
+  text: /(?!)/,
   markup: /<(?!br\b|hr\b|img\b|input\b|link\b|meta\b)[a-z][^<>]*>\s*$/i,
 };
 

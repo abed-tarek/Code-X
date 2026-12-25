@@ -1,3 +1,6 @@
+import { git } from '../git/commands';
+import type { Hub, Repo } from '../git/repo';
+
 /** A small pretend computer for lessons: files kept in memory and a few real
  *  commands. Nothing here touches the student's own files. */
 export interface Folder {
@@ -8,7 +11,14 @@ export interface Shell {
   root: Folder;
   /** Names from the root down to the current folder. */
   cwd: string[];
+  /** There is room for one repository. */
+  repo?: Repo;
+  /** The repositories on the pretend GitHub, by address. */
+  hub?: Hub;
 }
+
+/** What a command does: change something, say something, or both. */
+export type Answer = Shell | string | { shell: Shell; output: string };
 
 export interface Result {
   shell: Shell;
@@ -40,7 +50,7 @@ export function find(root: Folder, names: string[]): Folder | string | undefined
 }
 
 /** A copy of the files with one place changed, or removed when there is no node. */
-function change(folder: Folder, [name, ...rest]: string[], node?: Folder | string): Folder {
+export function change(folder: Folder, [name, ...rest]: string[], node?: Folder | string): Folder {
   const { [name]: old, ...others } = folder;
   if (rest.length > 0) return { ...others, [name]: change(old as Folder, rest, node) };
   return node === undefined ? others : { ...others, [name]: node };
@@ -54,7 +64,7 @@ export function promptPath(cwd: string[]): string {
   return inHome ? ['~', ...cwd.slice(HOME.length)].join('/') : showPath(cwd);
 }
 
-const isFolder = (node: Folder | string | undefined): node is Folder => typeof node === 'object';
+export const isFolder = (node: Folder | string | undefined): node is Folder => typeof node === 'object';
 
 function list(folder: Folder): string {
   return Object.keys(folder).sort().map((name) => (isFolder(folder[name]) ? `${name}/` : name)).join('  ');
@@ -63,10 +73,12 @@ function list(folder: Folder): string {
 /** Splits a line at spaces, keeping "quoted names" together. */
 const words = (line: string) => [...line.matchAll(/"([^"]*)"|'([^']*)'|[^\s"']+/g)].map((match) => match[1] ?? match[2] ?? match[0]);
 
-type Command = (shell: Shell, args: string[]) => Shell | string;
+type Command = (shell: Shell, args: string[]) => Answer;
 
 const commands: Record<string, Command> = {
-  help: () => 'pwd  ls  cd  mkdir  touch  echo  cat  mv  rm  clear',
+  help: () => 'pwd  ls  cd  mkdir  touch  echo  cat  mv  rm  git  clear',
+
+  git,
 
   pwd: ({ cwd }) => showPath(cwd),
 
@@ -91,11 +103,13 @@ const commands: Record<string, Command> = {
   touch: (shell, args) => create('touch', shell, args, (old) => old ?? ''),
 
   echo(shell, args) {
-    const arrow = args.indexOf('>');
+    // One arrow replaces the file, two add a line at its end.
+    const arrow = args.findIndex((arg) => arg === '>' || arg === '>>');
     if (arrow === -1) return args.join(' ');
     const path = args[arrow + 1];
-    if (!path) return 'echo: write a file name after >';
-    return create('echo', shell, [path], (old) => (isFolder(old) ? null : args.slice(0, arrow).join(' ')));
+    if (!path) return `echo: write a file name after ${args[arrow]}`;
+    const text = args.slice(0, arrow).join(' ');
+    return create('echo', shell, [path], (old) => (isFolder(old) ? null : args[arrow] === '>>' && old ? `${old}\n${text}` : text));
   },
 
   cat({ root, cwd }, [path]) {
@@ -161,7 +175,8 @@ export function run(shell: Shell, line: string): Result {
   if (name === 'clear') return { shell, output: '', clear: true };
   if (!Object.hasOwn(commands, name)) return { shell, output: `command not found: ${name}` };
   const result = commands[name](shell, args);
-  return typeof result === 'string' ? { shell, output: result } : { shell: result, output: '' };
+  if (typeof result === 'string') return { shell, output: result };
+  return 'output' in result ? result : { shell: result, output: '' };
 }
 
 /** What the Tab key does: finishes the last name in the line, if only one name fits. */
