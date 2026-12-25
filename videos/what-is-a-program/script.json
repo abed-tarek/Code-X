@@ -1,0 +1,43 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0, "ar": 0.98 },
+  "cues": [
+    { "id": "apps", "before": 0.8, "after": 0.3, "en": "Every app on your phone is made from the same simple thing.", "ar": "كل تطبيق على هاتفك مصنوع من الشيء البسيط نفسه." },
+    { "id": "inside", "after": 0.5, "en": "Games, music, messages. Inside, they are all lists of instructions.", "ar": "الألعاب والموسيقى والرسائل، كلها في الداخل تعليمات." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "So, what is a program?", "ar": "إذن، ما هو البرنامج؟" },
+
+    { "id": "tea", "before": 0.9, "en": "Think about how you make tea.", "ar": "فكّر كيف تُعدّ كوبًا من الشاي." },
+    { "id": "tea1", "after": 0.25, "en": "Boil the water.", "ar": "اغلِ الماء." },
+    { "id": "tea2", "after": 0.25, "en": "Put the tea in the cup.", "ar": "ضع الشاي في الكوب." },
+    { "id": "tea3", "after": 0.5, "en": "Pour the hot water.", "ar": "اسكب الماء الساخن." },
+    { "id": "tea4", "after": 0.5, "en": "Wait three minutes.", "ar": "انتظر ثلاث دقائق." },
+    { "id": "same", "en": "Anyone who follows these steps, in this order, gets a cup of tea.", "ar": "كل من يتبع هذه الخطوات بهذا الترتيب يحصل على كوب شاي." },
+    { "id": "recipe", "after": 0.8, "en": "A program is a recipe for a computer: small steps, in order.", "ar": "البرنامج وصفة للحاسوب: خطوات صغيرة، ومرتّبة." },
+
+    { "id": "robot", "before": 0.9, "en": "Meet a robot. It knows only three instructions.", "ar": "هذا روبوت، ولا يعرف إلا ثلاث تعليمات." },
+    { "id": "three", "after": 0.5, "en": "Move forward, turn left, and turn right.", "ar": "تقدّم، واستدر يسارًا، واستدر يمينًا." },
+    { "id": "goal", "after": 0.6, "en": "We want it to reach the flag, so we write a program for it.", "ar": "نريده أن يصل إلى العلم، فنكتب له برنامجًا." },
+    { "id": "run", "after": 6.0, "en": "Now we run it, one line at a time, from top to bottom.", "ar": "والآن نشغّله سطرًا بعد سطر، من الأعلى إلى الأسفل." },
+    { "id": "reached", "after": 0.8, "en": "It reached the flag.", "ar": "وصل إلى العلم." },
+    { "id": "swap", "after": 5.9, "en": "Let’s swap just two lines, and run it again.", "ar": "لنبدّل سطرين فقط، ثم نشغّله من جديد." },
+    { "id": "order", "after": 0.5, "en": "The same instructions, but a different place. In a program, order matters.", "ar": "التعليمات نفسها، لكن المكان مختلف. في البرنامج، الترتيب مهم." },
+    { "id": "exact", "after": 0.8, "en": "A computer never guesses what you meant. It does exactly what you wrote.", "ar": "الحاسوب لا يخمّن أبدًا ما تقصده. إنه ينفّذ ما كتبته بالضبط." },
+
+    { "id": "language", "before": 0.9, "after": 0.5, "en": "Real programs are written in a programming language. This one is JavaScript, the language of web pages.", "ar": "تُكتب البرامج الحقيقية بلغة برمجة. هذا البرنامج مكتوب بلغة تُدعى JavaScript، وهي لغة صفحات الويب.", "sayAr": "تُكتب البرامج الحقيقية بلغة برمجة. هذا البرنامج مكتوب بلغة تُدعى جافا سْكْرِيبْت، وهي لغة صفحات الويب." },
+    { "id": "line1", "en": "Line one saves the price of a ticket: 20.", "ar": "السطر الأول يحفظ سعر التذكرة: 20.", "sayEn": "Line one saves the price of a ticket: twenty.", "sayAr": "السطر الأول يحفظ سعر التذكرة: عشرون." },
+    { "id": "line2", "en": "Line two saves how many tickets we want: 3.", "ar": "والسطر الثاني يحفظ عدد التذاكر: 3.", "sayEn": "Line two saves how many tickets we want: three.", "sayAr": "والسطر الثاني يحفظ عدد التذاكر: ثلاثة." },
+    { "id": "line3", "after": 0.6, "en": "Line three multiplies them.", "ar": "والسطر الثالث يضربهما." },
+    { "id": "line4", "after": 1.0, "en": "And line four shows the answer: 60.", "ar": "والسطر الرابع يعرض الناتج: 60.", "sayEn": "And line four shows the answer: sixty.", "sayAr": "والسطر الرابع يعرض الناتج: ستون." },
+
+    { "id": "plus", "after": 0.7, "en": "Now, what if we write plus instead of times?", "ar": "ماذا لو كتبنا علامة الجمع بدل علامة الضرب؟" },
+    { "id": "wrong", "after": 0.5, "en": "We get 23. The computer did its job. The instruction was wrong.", "ar": "يظهر 23. الحاسوب نفّذ المكتوب، لكن المكتوب كان خطأ.", "sayEn": "We get twenty three. The computer did its job. The instruction was wrong.", "sayAr": "يظهر ثلاثة وعشرون. الحاسوب نفّذ المكتوب، لكن المكتوب كان خطأ." },
+    { "id": "bug", "en": "A mistake like this is called a bug.", "ar": "هذا الخطأ اسمه bug.", "sayAr": "هذا الخطأ اسمه باغ." },
+    { "id": "everyday", "after": 0.9, "en": "Every programmer makes them. Finding them is part of the work.", "ar": "كل المبرمجين يخطئون، والبحث عن الخطأ جزء من العمل." },
+
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things.", "ar": "إذن، تذكّر ثلاثة أشياء." },
+    { "id": "sum1", "after": 0.25, "en": "A program is a list of instructions.", "ar": "البرنامج قائمة من التعليمات." },
+    { "id": "sum2", "after": 0.25, "en": "Order matters.", "ar": "الترتيب مهم." },
+    { "id": "sum3", "after": 0.7, "en": "And the computer does exactly what you write.", "ar": "والحاسوب ينفّذ ما تكتبه بالضبط." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise in this lesson, and put the steps in the right order.", "ar": "والآن دورك. افتح التمرين في هذا الدرس، وضع الخطوات بالترتيب الصحيح." }
+  ]
+}
