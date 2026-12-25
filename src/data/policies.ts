@@ -58,6 +58,7 @@ export const privacy: Policy = {
       points: [
         { en: '**Supabase** stores accounts and progress. Each student can reach only their own records.', ar: '**Supabase** تحفظ الحسابات والتقدم. ولا يصل كل طالب إلا إلى سجلاته.' },
         { en: '**GitHub Pages** delivers the site. Like any web host, GitHub and Supabase may log technical details such as your IP address.', ar: '**GitHub Pages** تستضيف الموقع. ومثل أي استضافة، قد تسجّل GitHub وSupabase بيانات تقنية مثل عنوان IP الخاص بك.' },
+        { en: '**YouTube** hosts the lesson videos. Opening a lesson loads the video’s picture from YouTube, which then sees your IP address. The player itself, in YouTube’s privacy-enhanced mode, loads only when you press play, and from then on Google’s privacy rules apply to it.', ar: '**YouTube** تستضيف فيديوهات الدروس. عند فتح الدرس تُحمَّل صورة الفيديو من YouTube، فيظهر لها عنوان IP الخاص بك. أما المشغّل نفسه، بوضع الخصوصية المعزّزة من YouTube، فلا يُحمَّل إلا عندما تضغط تشغيل، ومن بعدها تسري عليه قواعد الخصوصية لدى Google.' },
         { en: 'Some lessons link to other websites, which have their own privacy rules.', ar: 'بعض الدروس تشير إلى مواقع أخرى لها قواعد خصوصية خاصة بها.' },
       ],
     },
@@ -92,7 +93,7 @@ export const terms: Policy = {
       points: [
         { en: 'The lessons are for learning. We work to keep them correct, but they can contain mistakes, and they don’t promise a job or a certificate.', ar: 'الدروس للتعلّم. نعمل على أن تكون صحيحة، لكنها قد تحتوي على أخطاء، ولا تَعِد بوظيفة أو شهادة.' },
         { en: 'Code you write in the exercises is yours.', ar: 'الشيفرة التي تكتبها في التمارين ملك لك.' },
-        { en: 'We don’t control the other websites that lessons link to.', ar: 'لا نتحكم في المواقع الأخرى التي تشير إليها الدروس.' },
+        { en: 'We don’t control the other websites that lessons link to. The videos belong to the YouTube channels named under them.', ar: 'لا نتحكم في المواقع الأخرى التي تشير إليها الدروس. والفيديوهات ملك لقنوات YouTube المذكورة تحتها.' },
       ],
     },
     {

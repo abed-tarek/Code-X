@@ -23,7 +23,7 @@ host must serve `index.html` for paths it doesn't know.
 
 | Folder | What it holds |
 | --- | --- |
-| `src/data` | Careers, the path-finder quiz, the curriculum and the lessons |
+| `src/data` | Careers, the path-finder quiz, the curriculum, the lessons and their videos |
 | `src/html` | The page shown next to the student’s HTML, its pictures, and what a screen reader says about it |
 | `src/css` | Measures a page styled by the student: sizes, colors, contrast and rules |
 | `src/git` | The practice Git behind the terminal, with its pretend GitHub, and the drawing of the history |
@@ -41,6 +41,7 @@ host must serve `index.html` for paths it doesn't know.
 
 1. Make sure the lesson has an entry in `src/data/curriculum.ts`.
 2. Create `src/data/lessons/<lesson-id>.ts`, using an existing lesson as a model.
+3. Give it a YouTube video in each language in `src/data/videos.ts`.
 
 It opens on the map by itself. Every text needs `en` and `ar`; `npm test` checks.
 

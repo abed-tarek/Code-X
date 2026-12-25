@@ -5,6 +5,7 @@ import { loadLesson, writtenLessonIds } from './lessons';
 import { privacy, terms } from './policies';
 import { site } from './site';
 import { find, run, startShell } from '../terminal/shell';
+import { videos } from './videos';
 import { quizQuestions, scoreQuiz } from './quiz';
 
 /** Paths of every { en, ar } pair where one language is missing or empty. */
@@ -52,6 +53,21 @@ describe('content', () => {
         for (const file of [from, to]) expect(find(site, file.split('/'))).toBeTypeOf('string');
       }
     }
+  });
+});
+
+describe('the videos', () => {
+  it('cover every written lesson, and nothing else', () => {
+    expect(Object.keys(videos).sort()).toEqual([...writtenLessonIds].sort());
+  });
+
+  it('have a possible YouTube id and are used once', () => {
+    const all = Object.values(videos).flatMap(({ en, ar }) => [en, ar]);
+    for (const { id, title, channel } of all) {
+      expect(id).toMatch(/^[\w-]{11}$/);
+      expect(title && channel).toBeTruthy();
+    }
+    expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
   });
 });
 

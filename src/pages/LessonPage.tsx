@@ -12,6 +12,7 @@ import { GitPlayground, GitTask } from '../components/GitPractice';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { ErrorFigure, MistakeTask } from '../components/Mistakes';
+import { LessonVideo } from '../components/LessonVideo';
 import { LivePlayground, LiveTask } from '../components/LiveEditor';
 import { DomFigure, WaitingFigure } from '../components/LiveFigures';
 import { HtmlTask, PagePlayground } from '../components/PageEditor';
@@ -133,6 +134,8 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
         )}
       </p>
       <p className="lead"><RichText text={l(lesson.intro)} /></p>
+
+      <LessonVideo lessonId={id} />
 
       {lesson.blocks.map((block, i) => (
         <BlockView key={i} block={block} />

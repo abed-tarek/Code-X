@@ -23,6 +23,20 @@
 .line-number { display: inline-block; width: 2em; color: var(--code-dim); user-select: none; }
 .code figcaption, .tag figcaption { margin-block-start: 10px; color: var(--muted); font-size: 0.98rem; }
 
+/* Video */
+.lesson article .video { margin-block: 32px 48px; }
+.video-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 20px; background: var(--sea); }
+.video-screen > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: none; overflow: hidden; }
+.video-screen > :focus-visible { outline-offset: -5px; }
+.video-screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-play { position: absolute; inset: 0; display: grid; place-items: center; width: 76px; height: 76px; margin: auto; border-radius: 50%; background: #ff7d5c; color: #2b0c04; box-shadow: 0 0 0 8px rgb(4 22 29 / 45%); transition: scale 0.2s ease-out; }
+.video-screen :hover > .video-play { scale: 1.1; }
+@media (max-width: 520px) { .video-play { width: 60px; height: 60px; } }
+.lesson article .video-name { margin: 14px 0 2px; font-weight: 600; text-align: start; }
+.lesson article .video-from { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0; color: var(--muted); font-size: 1rem; }
+.video-from a, .video-from button { min-height: 44px; padding: 8px 0; color: var(--ink); }
+.video-from button { border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+
 /* Figures */
 .figure { margin-block: 1.8em; padding: clamp(18px, 3vw, 28px); border-radius: 20px; background: var(--sea); }
 .figure [role='status'] { min-height: 1.7em; margin: 12px 0 0; }
