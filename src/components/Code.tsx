@@ -27,7 +27,7 @@ const kinds: [RegExp, StringKey][] = [
 export const helpFor = (message: string): StringKey => kinds.find(([pattern]) => pattern.test(message))?.[1] ?? 'errorOther';
 
 /** Runs code and remembers what came out. Only the newest run counts. */
-function useRunner() {
+export function useRunner() {
   const [result, setResult] = useState<CodeRun | null>(null);
   const [running, setRunning] = useState(false);
   const newest = useRef(0);
@@ -44,7 +44,7 @@ function useRunner() {
 }
 
 /** What the program printed, and what went wrong in plain words. */
-function Output({ result }: { result: CodeRun | null }) {
+export function Output({ result }: { result: CodeRun | null }) {
   const { t } = useI18n();
   const problem = result?.problem;
   return (
@@ -67,7 +67,7 @@ function Output({ result }: { result: CodeRun | null }) {
   );
 }
 
-const lineOf = (result: CodeRun | null) => (result?.problem?.kind === 'error' ? result.problem.line : undefined);
+export const lineOf = (result: CodeRun | null) => (result?.problem?.kind === 'error' ? result.problem.line : undefined);
 
 /** An example the student can run and change. */
 export function Playground({ code: original, caption }: { code: string; caption?: string }) {

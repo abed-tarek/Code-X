@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { openLessonIds } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
-import type { CodeExercise } from '../data/types';
+import type { CodeExercise, TypedExercise } from '../data/types';
+import { createChecker } from '../typed/checker';
+import { library } from '../typed/library';
 import { buildProgram, lineInCode, MAX_LINES, withoutComments, withValue, type Probe, type Report } from './program';
 
 /** Runs a program here, as the worker would. */
@@ -18,6 +20,15 @@ function runHere(code: string, probes: string[] = []) {
     flood: reports.some((report) => report.type === 'flood'),
     probes: done?.type === 'done' ? done.probes : ([] as (Probe | null)[]),
   };
+}
+
+const checker = createChecker(library);
+const withoutTypes = (code: string) => checker.check([{ name: 'app.ts', code }]).js[0].code;
+
+/** The checks that run the program. Those of the types are tested next to the compiler. */
+function passesTyped(exercise: TypedExercise, code: string): boolean[] {
+  const { lines, probes } = runHere(withoutTypes(code), exercise.checks.map((check) => check.probe ?? 'undefined'));
+  return exercise.checks.flatMap(({ test }, i) => (test ? [test({ value: probes[i]?.value, lines, code: withoutComments(code), others: [] })] : []));
 }
 
 function passes(exercise: CodeExercise, code: string): boolean[] {
@@ -81,13 +92,14 @@ describe('code in lessons', () => {
         expect(block.steps.every((step) => step.line >= 1 && step.line <= last)).toBe(true);
       }
     }
-    if (exercise.type === 'code') {
-      expect(passes(exercise, exercise.solution)).not.toContain(false);
+    if (exercise.type === 'code' || exercise.type === 'typed') {
+      const pass = (code: string) => (exercise.type === 'code' ? passes(exercise, code) : passesTyped(exercise, code));
+      expect(pass(exercise.solution)).not.toContain(false);
       const marks = exercise.starter.match(/\/\/ \d/g) ?? [];
       expect(exercise.steps?.en.length ?? 0).toBe(marks.length);
       let done: boolean[] = [];
       try {
-        done = passes(exercise, exercise.starter);
+        done = pass(exercise.starter);
       } catch {
         // A starter may use names that the student still has to create.
       }

@@ -25,6 +25,7 @@ import { StylePlayground, StyleTask } from '../components/StyleEditor';
 import { BoxFigure, ContrastFigure, FlexFigure, GridFigure, SelectorFigure } from '../components/StyleFigures';
 import { TeamFigure } from '../components/TeamFigure';
 import { TerminalFigure, TerminalTask } from '../components/Terminal';
+import { TypedPlayground, TypedTask } from '../components/Typed';
 import { Trace } from '../components/Trace';
 import { RichText } from '../components/RichText';
 import { findLesson, isWritten, type LessonPlace } from '../data/curriculum';
@@ -255,6 +256,8 @@ function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDo
       return <MistakeTask exercise={exercise} onDone={onDone} />;
     case 'code':
       return <CodeTask exercise={exercise} onDone={onDone} />;
+    case 'typed':
+      return <TypedTask exercise={exercise} onDone={onDone} />;
     case 'style':
       return <StyleTask exercise={exercise} onDone={onDone} />;
     case 'live':
@@ -307,6 +310,8 @@ function BlockView({ block }: { block: Block }) {
       return <CodeBlock code={block.code} language={block.language} caption={block.caption && l(block.caption)} />;
     case 'play':
       return <Playground code={block.code} caption={block.caption && l(block.caption)} />;
+    case 'typed':
+      return <TypedPlayground code={block.code} caption={block.caption && l(block.caption)} />;
     case 'page':
       return <PagePlayground code={l(block.code)} caption={block.caption && l(block.caption)} form={block.form} reader={block.reader} />;
     case 'style':

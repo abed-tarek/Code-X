@@ -223,4 +223,26 @@ export const videos: Record<string, Record<Lang, Video>> = {
     en: video('R346BRBU0aI', 8, 'Tech Express', 'How to Create a Website for FREE with GitHub Pages (2026)'),
     ar: elzero('F98bkWitnik', 4, '[Arabic] HTML & CSS Template One 2021 - #14 - Upload To Github And Create Live Demo'),
   },
+
+  // TypeScript
+  'why-types': {
+    en: video('zQnBQ4tB3ZA', 2, 'Fireship', 'TypeScript in 100 Seconds'),
+    ar: elzero('yUndnE-2osg', 4, 'Learn Typescript In Arabic 2022 - #01 - Introduction And What Is TypeScript'),
+  },
+  'describe-data': {
+    en: video('N14tJfDLJig', 6, 'code.coffee.repeat', 'TypeScript Objects, Type Aliases and Interfaces | Mastering TypeScript #5'),
+    ar: elzero('qopmfZ30_TQ', 7, 'Learn Typescript In Arabic 2022 - #22 - Interface Declaration'),
+  },
+  unions: {
+    en: video('5V-y911AO5c', 11, 'Coder Foundry', 'Level Up Your TypeScript: Discriminated Unions Explained'),
+    ar: elzero('BmmTQZsKXyw', 4, 'Learn Typescript In Arabic 2022 - #14 - Data Types - Literal Types'),
+  },
+  generics: {
+    en: video('EcCTIExsqmI', 13, 'Web Dev Simplified', 'Learn TypeScript Generics In 13 Minutes'),
+    ar: elzero('BA40TsV6LxQ', 6, 'Learn Typescript In Arabic 2022 - #35 - Generics Multiple Types'),
+  },
+  'project-convert': {
+    en: video('WQBMQazSMqA', 33, 'Jess Chadwick', 'Converting JavaScript to TypeScript: Migrating Existing JavaScript Applications'),
+    ar: video('_TzQlSv1nhA', 22, 'كورسات في البرمجة - Korsat X Parmaga', 'Typescript tutorial - Learn Typescript In Arabic | تعلم تايب سكريبت من خلال عمل مشروع عملي'),
+  },
 };

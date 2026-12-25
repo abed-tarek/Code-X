@@ -4,12 +4,15 @@ import { newNonce } from '../html/page';
 import { useI18n } from '../i18n';
 import { missingFile, type SourceFile } from '../live/files';
 import { buildLive, buildSaved, checkLive, type LiveMessage, type LiveProblem, type Trouble } from '../live/page';
+import { ask } from '../typed/client';
+import { isSilenced } from '../typed/tests';
 import { helpFor } from './Code';
 import { CodeBlock } from './CodeBlock';
 import { CodeEditor } from './CodeEditor';
 import { Goals } from './Goals';
 import { savePage } from './PageEditor';
 import { RichText } from './RichText';
+import { checkTypes, Complaints, TypedEditor, useTypes } from './Typed';
 
 const troubles: Trouble[] = ['none', 'slow', 'error', 'offline'];
 
@@ -142,53 +145,72 @@ function Console({ told, several }: { told: Told; several: boolean }) {
 function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: () => void) {
   const { t, l } = useI18n();
   const [files, setFiles] = useState(original);
-  const [started, setStarted] = useState(original);
+  // Files in TypeScript lose their types before the page can use them.
+  const typed = original[0].name.endsWith('.ts');
+  const types = useTypes(files, typed);
+  const [started, setStarted] = useState<{ from: SourceFile[]; files: SourceFile[] } | null>(typed ? null : { from: original, files: original });
   const [round, setRound] = useState(0);
   const [open, setOpen] = useState(0);
   const [told, setTold] = useState(silent);
   const html = l(setting.html);
-  const stale = files !== started;
+  const stale = started !== null && files !== started.from;
   const file = files[open];
   const { problem } = told;
 
-  const start = (next = files) => {
+  // The page starts by itself as soon as the compiler is ready.
+  useEffect(() => {
+    if (!started && types.checked) setStarted({ from: types.checked.files, files: types.checked.js });
+  }, [started, types.checked]);
+
+  /** Starts the page, and gives back what it runs. */
+  const start = async (next = files) => {
     setFiles(next);
-    setStarted(next);
-    setRound(round + 1);
+    const { js, complaints } = typed ? await ask('check', next) : { js: next, complaints: [] };
+    setStarted({ from: next, files: js });
+    setRound((count) => count + 1);
+    return { js, complaints };
   };
   const change = (code: string) => {
     setFiles(files.map((item, i) => (i === open ? { ...item, code } : item)));
     onChange?.();
   };
 
-  const view = (onRun: () => void) => (
-    <div className="editor">
-      <div>
-        <details className="page-html">
-          <summary>{t('styleHtml')}</summary>
-          <CodeBlock code={html} language="markup" />
-        </details>
-        {files.length > 1 && (
-          <div className="choices files" role="group" aria-label={t('liveFiles')} dir="ltr">
-            {files.map(({ name }, i) => (
-              <button key={name} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}><code>{name}</code></button>
-            ))}
-          </div>
-        )}
-        <CodeEditor
-          value={file.code}
-          label={files.length > 1 ? `${t('yourCode')}: ${file.name}` : t('yourCode')}
-          problemLine={!stale && problem?.kind === 'error' && (problem.file ?? files[0].name) === file.name ? problem.line : undefined}
-          onRun={onRun}
-          onChange={change}
-        />
+  const view = (onRun: () => void) => {
+    const editor = {
+      label: files.length > 1 ? `${t('yourCode')}: ${file.name}` : t('yourCode'),
+      problemLine: !stale && problem?.kind === 'error' && (problem.file ?? files[0].name) === file.name ? problem.line : undefined,
+      onRun,
+      onChange: change,
+    };
+    return (
+      <div className={typed ? 'editor typed' : 'editor'}>
+        <div>
+          <details className="page-html">
+            <summary>{t('styleHtml')}</summary>
+            <CodeBlock code={html} language="markup" />
+          </details>
+          {files.length > 1 && (
+            <div className="choices files" role="group" aria-label={t('liveFiles')} dir="ltr">
+              {files.map(({ name }, i) => (
+                <button key={name} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}><code>{name}</code></button>
+              ))}
+            </div>
+          )}
+          {typed ? <TypedEditor files={files} open={open} complaints={types.complaints} {...editor} /> : <CodeEditor value={file.code} {...editor} />}
+        </div>
+        <div>
+          {started ? <LivePageView {...setting} html={html} files={started.files} round={round} stale={stale} onTold={setTold} /> : <p role="status">{t(types.failed ? 'typedFailed' : 'typedLoading')}</p>}
+        </div>
       </div>
-      <div>
-        <LivePageView {...setting} html={html} files={started} round={round} stale={stale} onTold={setTold} />
-      </div>
-    </div>
+    );
+  };
+  const output = (
+    <>
+      {typed && <Complaints checked={types.checked} failed={types.failed} several={files.length > 1} />}
+      <Console told={stale ? silent : told} several={files.length > 1} />
+    </>
   );
-  return { files, start, view, html, output: <Console told={stale ? silent : told} several={files.length > 1} /> };
+  return { files, start, view, html, output, typed };
 }
 
 /** An example page whose JavaScript can be changed. */
@@ -197,10 +219,10 @@ export function LivePlayground({ files: original, caption, ...setting }: LiveSet
   const { files, start, view, output } = useLiveEditor(setting, original);
   return (
     <figure className="play">
-      {view(() => start())}
+      {view(() => void start().catch(() => {}))}
       <div className="actions">
-        <button type="button" className="button" onClick={() => start()}>{t('codeRun')}</button>
-        {files !== original && <button type="button" className="button quiet" onClick={() => start(original)}>{t('codeReset')}</button>}
+        <button type="button" className="button" onClick={() => void start().catch(() => {})}>{t('codeRun')}</button>
+        {files !== original && <button type="button" className="button quiet" onClick={() => void start(original).catch(() => {})}>{t('codeReset')}</button>}
       </div>
       {output}
       {caption && <figcaption><RichText text={caption} /></figcaption>}
@@ -219,8 +241,8 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
   const [shown, setShown] = useState(false);
   const [solved, setSolved] = useState(false);
   const newest = useRef(0);
-  const { css, server, storage } = exercise;
-  const { files, start, view, html, output } = useLiveEditor({ html: exercise.html, css, server, storage }, exercise.files, () => {
+  const { css, server, storage, types = [] } = exercise;
+  const { files, start, view, html, output, typed } = useLiveEditor({ html: exercise.html, css, server, storage }, exercise.files, () => {
     // Answers about older code no longer count.
     newest.current += 1;
     setChecking(false);
@@ -228,10 +250,16 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
 
   const check = async () => {
     const id = ++newest.current;
-    start();
     setChecking(true);
-    const source = { html, css, files, lang };
-    const now = missingFile(files) ? [] : await Promise.all(exercise.checks.map((item) => checkLive(source, item, server)));
+    let now: boolean[] = [];
+    try {
+      const { js, complaints } = await start();
+      const source = { html, css, files: js, lang };
+      const works = missingFile(files) ? [] : await Promise.all(exercise.checks.map((item) => checkLive(source, item, server)));
+      now = typed ? [complaints.length === 0 && !files.some(({ code }) => isSilenced(code)), ...(await checkTypes(files, types)), ...works] : works;
+    } catch {
+      // The compiler stopped, and the box below the editor says so.
+    }
     if (id !== newest.current) return;
     setChecking(false);
     setReached(now);
@@ -241,6 +269,8 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
       onDone();
     }
   };
+
+  const goals = [...(typed ? [t('typedGoal')] : []), ...types.map(({ label }) => l(label)), ...exercise.checks.map(({ label }) => l(label))];
 
   return (
     <>
@@ -260,7 +290,7 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
               newest.current += 1;
               setChecking(false);
               setReached([]);
-              start(exercise.files);
+              void start(exercise.files).catch(() => {});
             }}
           >
             {t('codeReset')}
@@ -268,14 +298,14 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
         )}
       </div>
       {output}
-      <Goals goals={exercise.checks.map((item, i) => ({ label: l(item.label), done: reached[i] ?? false }))} />
+      <Goals goals={goals.map((label, i) => ({ label, done: reached[i] ?? false }))} />
       <p role="status" className="good">{solved && t('liveRight')}</p>
       <div className="actions">
         {exercise.save && solved && <button type="button" className="button" onClick={() => savePage(buildSaved({ html, css, files, lang }))}>{t('pageSave')}</button>}
         {tries >= TRIES && !solved && <button type="button" className="button quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{t('codeShow')}</button>}
       </div>
       {shown && exercise.solution.map(({ name, code }, i) => (
-        <CodeBlock key={name} code={exercise.solution.length > 1 ? `// ${name}\n${code}` : code} language="javascript" caption={i === exercise.solution.length - 1 ? t('codeShown') : undefined} />
+        <CodeBlock key={name} code={exercise.solution.length > 1 ? `// ${name}\n${code}` : code} language={typed ? 'typescript' : 'javascript'} caption={i === exercise.solution.length - 1 ? t('codeShown') : undefined} />
       ))}
     </>
   );
