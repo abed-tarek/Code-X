@@ -92,9 +92,9 @@ function Save(m: Moment) {
 
 const roles: { id: string; landmark: LandmarkName; name: Localized }[] = [
   { id: 'product', landmark: 'lighthouse', name: { en: 'Product manager', ar: 'مدير المنتج' } },
-  { id: 'design', landmark: 'workshop', name: { en: 'Designer', ar: 'المصمّم' } },
-  { id: 'frontend', landmark: 'houses', name: { en: 'Frontend developer', ar: 'مطوّر الواجهات الأمامية' } },
-  { id: 'backend', landmark: 'servers', name: { en: 'Backend developer', ar: 'مطوّر الخلفية' } },
+  { id: 'design', landmark: 'workshop', name: { en: 'Designer', ar: 'المصمم' } },
+  { id: 'frontend', landmark: 'houses', name: { en: 'Frontend developer', ar: 'مطور الواجهات الأمامية' } },
+  { id: 'backend', landmark: 'servers', name: { en: 'Backend developer', ar: 'مطور الخلفية' } },
   { id: 'tester', landmark: 'beacon', name: { en: 'Tester', ar: 'مختبر البرمجيات' } },
   { id: 'devops', landmark: 'containers', name: { en: 'DevOps engineer', ar: 'مهندس DevOps' } },
 ];

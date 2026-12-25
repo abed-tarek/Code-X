@@ -5,7 +5,7 @@ import { summaryScene, titleScene } from '../parts';
 const points: Localized[] = [
   { en: 'Everything is made of bits', ar: 'كل شيء مصنوع من بتات' },
   { en: 'The program decides what they mean', ar: 'البرنامج يحدد معناها' },
-  { en: 'A file is a row of bytes with a name', ar: 'الملف صفّ من البايتات له اسم' },
+  { en: 'A file is a row of bytes with a name', ar: 'الملف صف من البايتات له اسم' },
 ];
 
 export const scenes: SceneList = [

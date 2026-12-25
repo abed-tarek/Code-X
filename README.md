@@ -35,6 +35,7 @@ host must serve `index.html` for paths it doesn't know.
 | `src/account` | Sign-up, sign-in and the link to Supabase |
 | `src/art` | The islands and their buildings, drawn in code |
 | `src/pages`, `src/components` | The pages and the parts they share |
+| `videos` | The Code-X videos: their scripts, drawings, and the tools that make them |
 | `src/styles` | Styles. The color theme is at the top of `base.css` |
 
 ## Add a lesson
@@ -42,6 +43,9 @@ host must serve `index.html` for paths it doesn't know.
 1. Make sure the lesson has an entry in `src/data/curriculum.ts`.
 2. Create `src/data/lessons/<lesson-id>.ts`, using an existing lesson as a model.
 3. Give it a YouTube video in each language in `src/data/videos.ts`.
+4. If it has a Code-X video, put the files in `public/videos` and list it under
+   `originals` in the same file. `videos/` holds the scripts and drawings, and
+   the top of `voice.py` and `render.mjs` says how to make one.
 
 It opens on the map by itself. Every text needs `en` and `ar`; `npm test` checks.
 

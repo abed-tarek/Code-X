@@ -1,9 +1,10 @@
 """Speak a video's script and work out when each line starts.
 
-    python videos/voice.py <video> <folder of the voice model> <output folder>
+    python videos/voice.py <video> <folder of the voice model> <output folder> [en|ar]
 
 Writes voice-<lang>.wav and timeline-<lang>.json. The voice is Supertonic 3, run
-through sherpa-onnx (pip install sherpa-onnx soundfile numpy).
+through sherpa-onnx (pip install sherpa-onnx soundfile numpy). In Arabic, write
+every vowel in `sayAr`: without them the voice guesses, and says some words wrong.
 """
 import json, os, sys
 import numpy as np
@@ -11,6 +12,7 @@ import sherpa_onnx
 import soundfile as sf
 
 video, model, out = sys.argv[1:4]
+langs = sys.argv[4:] or ['en', 'ar']
 script = json.load(open(f'{os.path.dirname(__file__)}/{video}/script.json', encoding='utf8'))
 os.makedirs(out, exist_ok=True)
 
@@ -35,7 +37,7 @@ def speak(text, lang):
     return samples[max(0, loud[0] - edge): loud[-1] + 2 * edge], audio.sample_rate
 
 
-for lang in ('en', 'ar'):
+for lang in langs:
     parts, cues, now, rate = [], [], 0.0, 44100
     for cue in script['cues']:
         samples, rate = speak(cue.get(f'say{lang.title()}', cue[lang]), lang)

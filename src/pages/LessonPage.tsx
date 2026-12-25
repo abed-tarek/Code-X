@@ -4,6 +4,7 @@ import { IslandPicture } from '../art/Island';
 import { AskFigure, SortTask } from '../components/Asking';
 import { CodeTask, Playground } from '../components/Code';
 import { CodeBlock } from '../components/CodeBlock';
+import { CodexVideo } from '../components/CodexVideo';
 import { EditorFigure } from '../components/EditorFigure';
 import { OrderTask, QuizQuestion } from '../components/Exercises';
 import { BitsTask, ByteFigure } from '../components/Bits';
@@ -13,6 +14,7 @@ import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { ErrorFigure, MistakeTask } from '../components/Mistakes';
 import { LessonVideo } from '../components/LessonVideo';
+import { LessonViewPicker } from '../components/LessonViewPicker';
 import { LivePlayground, LiveTask } from '../components/LiveEditor';
 import { DomFigure, WaitingFigure } from '../components/LiveFigures';
 import { HtmlTask, PagePlayground } from '../components/PageEditor';
@@ -27,7 +29,9 @@ import { Trace } from '../components/Trace';
 import { RichText } from '../components/RichText';
 import { findLesson, isWritten, type LessonPlace } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
+import { partsOf, savedView, saveView } from '../data/lessonView';
 import type { Block, Lesson } from '../data/types';
+import { originals } from '../data/videos';
 import { useI18n } from '../i18n';
 import { useProgress } from '../progress/context';
 import { completeLesson, totalXp } from '../progress/model';
@@ -98,21 +102,25 @@ function LessonShell({ place }: { place: LessonPlace }) {
             </button>
           </div>
         )}
-        {lesson && <LessonBody id={outline.id} lesson={lesson} />}
+        {lesson && <LessonBody id={outline.id} title={l(outline.title)} lesson={lesson} />}
       </article>
     </div>
   );
 }
 
-function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
+function LessonBody({ id, title, lesson }: { id: string; title: string; lesson: Lesson }) {
   const { t, l, count } = useI18n();
   const { progress, update } = useProgress();
+  const [view, setView] = useState(savedView);
+  // In this lesson only, the student also asked for the hidden text.
+  const [textToo, setTextToo] = useState(false);
   const [exerciseDone, setExerciseDone] = useState(false);
   // For each answered question: was it right the first time?
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
   const [finished, setFinished] = useState(false);
   const result = useRef<HTMLHeadingElement>(null);
 
+  const parts = partsOf(view, id in originals);
   const total = lesson.quiz.length;
   const quizDone = Object.keys(answers).length === total;
   const correct = Object.values(answers).filter(Boolean).length;
@@ -135,11 +143,27 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
       </p>
       <p className="lead"><RichText text={l(lesson.intro)} /></p>
 
-      <LessonVideo lessonId={id} />
+      <LessonViewPicker
+        view={view}
+        onChange={(chosen) => {
+          saveView(chosen);
+          setView(chosen);
+          setTextToo(false);
+        }}
+      />
+      <p role="status" className="view-missing">{parts.missing && t('viewMissing')}</p>
 
-      {lesson.blocks.map((block, i) => (
-        <BlockView key={i} block={block} />
-      ))}
+      {parts.codex && <CodexVideo lessonId={id} title={title} />}
+      {parts.youtube && <LessonVideo lessonId={id} second={parts.codex} />}
+
+      {parts.text || textToo ? (
+        lesson.blocks.map((block, i) => <BlockView key={i} block={block} />)
+      ) : (
+        <div className="text-hidden">
+          <p>{t('viewTextHidden')}</p>
+          <button type="button" className="button quiet" onClick={() => setTextToo(true)}>{t('viewShowText')}</button>
+        </div>
+      )}
 
       <section className="practice" aria-labelledby="exercise-title">
         <h2 id="exercise-title">{t('exercise')}</h2>

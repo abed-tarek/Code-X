@@ -8,8 +8,8 @@ import { Browser, Pointer, summaryScene, titleScene, WebPage } from '../parts';
 
 const points: Localized[] = [
   { en: 'The client asks, the server answers', ar: 'العميل يسأل، والخادم يجيب' },
-  { en: 'DNS turns a name into a number', ar: 'DNS يحوّل الاسم إلى رقم' },
-  { en: 'The browser builds the page', ar: 'المتصفّح يبني الصفحة' },
+  { en: 'DNS turns a name into a number', ar: 'DNS يعطي رقمًا لكل اسم' },
+  { en: 'The browser builds the page', ar: 'المتصفح يبني الصفحة' },
 ];
 
 export const scenes: SceneList = [
@@ -161,8 +161,8 @@ function Letter({ t, trip }: { t: number; trip: ReturnType<typeof trips>[number]
 
 function Address(m: Moment) {
   const parts: { id: string; code: string; color: string; name: Localized; text: Localized }[] = [
-    { id: 'https', code: 'https://', color: 'coral', name: { en: 'How to talk', ar: 'كيف نتحدّث' }, text: { en: 'Encrypted, so others can’t read it', ar: 'محادثة مشفّرة لا يقرؤها أحد' } },
-    { id: 'domain', code: 'www.example.com', color: 'sun', name: { en: 'Who to talk to', ar: 'مع من نتحدّث' }, text: { en: 'The domain name', ar: 'اسم النطاق' } },
+    { id: 'https', code: 'https://', color: 'coral', name: { en: 'How to talk', ar: 'كيف نتحدث' }, text: { en: 'Encrypted, so others can’t read it', ar: 'محادثة مشفرة لا يقرؤها أحد' } },
+    { id: 'domain', code: 'www.example.com', color: 'sun', name: { en: 'Who to talk to', ar: 'مع من نتحدث' }, text: { en: 'The domain name', ar: 'اسم النطاق' } },
     { id: 'path', code: '/books/history', color: 'aqua', name: { en: 'Which page', ar: 'أي صفحة' }, text: { en: 'The path', ar: 'المسار' } },
   ];
   const active = parts.findLast(({ id }) => m.t >= m.start(id) - 0.1)?.id;
@@ -229,7 +229,7 @@ function Files(m: Moment) {
 
 function Codes(m: Moment) {
   const codes: { id: string; code: string; color: string; text: Localized; icon: ReactNode }[] = [
-    { id: 'ok', code: '200', color: 'aqua', text: { en: 'All good', ar: 'تمّ بنجاح' }, icon: <Icon name="check" size={110} /> },
+    { id: 'ok', code: '200', color: 'aqua', text: { en: 'All good', ar: 'تم بنجاح' }, icon: <Icon name="check" size={110} /> },
     { id: 'missing', code: '404', color: 'sun', text: { en: 'No such page', ar: 'الصفحة غير موجودة' }, icon: <b>{m.lang === 'ar' ? '؟' : '?'}</b> },
     { id: 'broken', code: '500', color: 'coral', text: { en: 'Server problem', ar: 'مشكلة في الخادم' }, icon: <b>!</b> },
   ];

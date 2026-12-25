@@ -97,7 +97,7 @@ const Table = () => (
 const kitchen: Record<Part, { name: Localized; art: ReactNode; from: string; to: string }> = {
   storage: { name: { en: 'Cupboard', ar: 'الخزانة' }, art: <Cupboard />, from: 'cupboard', to: 'storage' },
   memory: { name: { en: 'Table', ar: 'الطاولة' }, art: <Table />, from: 'table', to: 'memory' },
-  processor: { name: { en: 'Cook', ar: 'الطبّاخ' }, art: <g transform="scale(1.35)"><Person tone="aqua" cook /></g>, from: 'cook', to: 'processor' },
+  processor: { name: { en: 'Cook', ar: 'الطباخ' }, art: <g transform="scale(1.35)"><Person tone="aqua" cook /></g>, from: 'cook', to: 'processor' },
 };
 const computer: Record<Part, ReactNode> = { storage: <Drawers />, memory: <Memory />, processor: <Landmark name="chip" /> };
 const partNames = ['storage', 'memory', 'processor'] as const;
@@ -227,7 +227,7 @@ function Power(m: Moment) {
   const { t } = m;
   const text: Localized = { en: 'My story begins by the sea…', ar: 'تبدأ قصتي عند البحر…' };
   const traits: Record<'storage' | 'memory', Localized[]> = {
-    storage: [{ en: 'Remembers everything', ar: 'يتذكّر كل شيء' }, { en: 'Slow', ar: 'بطيء' }],
+    storage: [{ en: 'Remembers everything', ar: 'يتذكر كل شيء' }, { en: 'Slow', ar: 'بطيء' }],
     memory: [{ en: 'Very fast', ar: 'سريعة جدًا' }, { en: 'Forgets without power', ar: 'تنسى بلا كهرباء' }],
   };
   const dark = [off1(m), off2(m)].reduce((sum, at) => sum + ease(t, at, 0.12) - ease(t, at + DARK, 0.4), 0);

@@ -8,7 +8,7 @@ import { summaryScene, titleScene } from '../parts';
 const points: Localized[] = [
   { en: 'A program is a list of instructions', ar: 'البرنامج قائمة من التعليمات' },
   { en: 'Order matters', ar: 'الترتيب مهم' },
-  { en: 'The computer does exactly what you write', ar: 'الحاسوب ينفّذ ما تكتبه بالضبط' },
+  { en: 'The computer does exactly what you write', ar: 'الحاسوب ينفذ ما تكتبه بالضبط' },
 ];
 
 export const scenes: SceneList = [
@@ -81,9 +81,9 @@ function Apps(m: Moment) {
 // ---------- A recipe ----------
 
 const teaSteps: Localized[] = [
-  { en: 'Boil the water', ar: 'اغلِ الماء' },
+  { en: 'Boil the water', ar: 'سخّن الماء' },
   { en: 'Put the tea in the cup', ar: 'ضع الشاي في الكوب' },
-  { en: 'Pour the hot water', ar: 'اسكب الماء الساخن' },
+  { en: 'Pour the hot water', ar: 'صبّ الماء الساخن' },
   { en: 'Wait three minutes', ar: 'انتظر ثلاث دقائق' },
 ];
 
@@ -158,7 +158,7 @@ type Move = 'forward' | 'left' | 'right';
 const program: Move[] = ['forward', 'forward', 'right', 'forward', 'forward', 'left', 'forward'];
 const swapped: Move[] = ['forward', 'right', 'forward', 'forward', 'forward', 'left', 'forward'];
 const moves: Record<Move, { icon: IconName; text: Localized }> = {
-  forward: { icon: 'up', text: { en: 'Move forward', ar: 'تقدّم' } },
+  forward: { icon: 'up', text: { en: 'Move forward', ar: 'تقدم' } },
   left: { icon: 'left', text: { en: 'Turn left', ar: 'استدر يسارًا' } },
   right: { icon: 'right', text: { en: 'Turn right', ar: 'استدر يمينًا' } },
 };

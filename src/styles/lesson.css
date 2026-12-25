@@ -394,3 +394,14 @@ button.tree-row:hover { background: var(--raised); }
 .lanes span { display: block; min-width: 0; padding: 8px 10px; border-radius: 10px; background: #ffd04d; color: #2b1c00; font: 600 0.95rem/1.4 var(--mono); transition: margin-left 0.5s ease-in-out; }
 .lanes div:nth-child(2) span { background: #4cd9c5; }
 .lanes div:nth-child(3) span { background: #ff8fb8; }
+
+/* What a lesson shows */
+.view-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-block: 24px 0; }
+.view-picker label { font-weight: 600; }
+.view-picker select { max-width: 100%; min-height: 48px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.view-missing:empty { display: none; }
+.lesson article .view-missing { margin-block: 14px 0; color: var(--muted); }
+.text-hidden { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 24px; border-radius: 16px; background: var(--surface); }
+.text-hidden p { margin: 0; }
+.lesson-setting h2 { margin-block-end: 6px; }
+.lesson-setting .view-picker { margin-block-start: 14px; }

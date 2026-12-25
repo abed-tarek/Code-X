@@ -21,7 +21,7 @@ export const titleScene = (title: Localized, landmark: LandmarkName, seed: numbe
 /** Three things to remember (lines `sum` and `sum1` to `sum3`), then the exercise (line `turn`). */
 export const summaryScene = (points: Localized[], landmark: LandmarkName, seed: number) => (m: Moment) => {
   const leave = m.start('turn') - 0.35;
-  const remember: Localized = { en: 'Remember', ar: 'تذكّر' };
+  const remember: Localized = { en: 'Remember', ar: 'تذكر' };
   const turn: Localized = { en: 'Your turn', ar: 'دورك الآن' };
   return (
     <>
@@ -78,7 +78,7 @@ export const Browser = ({ address, caret = false, children }: { address: string;
 
 /** A web page, first as bare HTML and then with its CSS. */
 export function WebPage({ m, html, css, likes = 12, pressed = 0 }: { m: Moment; html: number; css: number; likes?: number; pressed?: number }) {
-  const words = { title: { en: 'History books', ar: 'كتب التاريخ' }, text: { en: 'Old cities, great travelers, and the stories they left behind.', ar: 'مدن قديمة، ورحّالة عظماء، وقصص بقيت من بعدهم.' }, like: { en: 'Like', ar: 'أعجبني' } } satisfies Record<string, Localized>;
+  const words = { title: { en: 'History books', ar: 'كتب التاريخ' }, text: { en: 'Old cities, great travelers, and the stories they left behind.', ar: 'مدن قديمة، ورحالة عظماء، وقصص بقيت من بعدهم.' }, like: { en: 'Like', ar: 'أعجبني' } } satisfies Record<string, Localized>;
   const page = (style: 'plain' | 'styled') => (
     <div className={`page ${style}`} style={{ opacity: style === 'styled' ? css : 1 }}>
       <h3 style={{ opacity: ease(html * 3, 0, 1) }}>{words.title[m.lang]}</h3>

@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { IslandPicture } from '../art/Island';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
+import { LessonViewPicker } from '../components/LessonViewPicker';
 import { SaveNote } from '../components/SaveNote';
 import { careerIds, careers } from '../data/careers';
 import { findLesson, openLessonIds } from '../data/curriculum';
+import { savedView, saveView } from '../data/lessonView';
 import { useI18n } from '../i18n';
 import { useProgress } from '../progress/context';
 import { activeDays, completeLesson, dayKey, daysBefore, emptyProgress, streak, totalXp, type Progress } from '../progress/model';
@@ -13,6 +16,7 @@ import { doneInStage, nextLesson, stagesFor } from '../progress/study';
 export function Dashboard() {
   const { t, l, lang, count } = useI18n();
   const { progress } = useProgress();
+  const [view, setView] = useState(savedView);
   usePageTitle(t('dashTitle'));
 
   const today = new Date();
@@ -95,6 +99,18 @@ export function Dashboard() {
             <p>{career ? <><strong>{l(career.name)}</strong>. {l(career.work)}</> : t('dashNoPath')}</p>
             <Link to="/quiz" className="button quiet">{t('navQuiz')}</Link>
           </div>
+        </section>
+
+        <section className="lesson-setting">
+          <h2>{t('viewSettingTitle')}</h2>
+          <p>{t('viewSettingText')}</p>
+          <LessonViewPicker
+            view={view}
+            onChange={(chosen) => {
+              saveView(chosen);
+              setView(chosen);
+            }}
+          />
         </section>
 
         <SaveNote />
