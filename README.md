@@ -24,6 +24,7 @@ host must serve `index.html` for paths it doesn't know.
 | Folder | What it holds |
 | --- | --- |
 | `src/data` | Careers, the path-finder quiz, the curriculum and the lessons |
+| `src/html` | The page shown next to the student’s HTML, its pictures, and what a screen reader says about it |
 | `src/runner` | Runs the student’s JavaScript in a separate worker, so an endless loop can’t freeze the page |
 | `src/terminal` | The pretend computer behind the practice terminal and the path exercise |
 | `src/i18n` | Interface text in both languages, and plural rules |

@@ -18,7 +18,7 @@ export default {
         ar: 'تتخذ قرارات كهذه طوال اليوم: **إذا** أمطرت خذ مظلة، **وإلا** اتركها في البيت. في JavaScript يوضع السؤال بين قوسين مستديرين، وما يجب فعله بين قوسين معقوفين.',
       },
     },
-    { type: 'play', code: 'const isRaining = true;\n\nif (isRaining) {\n  console.log("Take an umbrella");\n} else {\n  console.log("Leave it at home");\n}', caption: { en: 'Change true to false and run it again.', ar: 'غيّر true إلى false وشغّله من جديد.' } },
+    { type: 'play', code: 'const isRaining = true;\n\nif (isRaining) {\n  console.log("Take an umbrella");\n} else {\n  console.log("Leave it at home");\n}', caption: { en: 'Change `true` to `false` and run it again.', ar: 'غيّر `true` إلى `false` وشغّله من جديد.' } },
     { type: 'heading', text: { en: 'More than two ways', ar: 'أكثر من طريقين' } },
     { type: 'text', text: { en: 'With `else if` you can ask one question after another. The computer goes from top to bottom and takes the **first** one that is true. It skips the rest.', ar: 'باستخدام `else if` تطرح سؤالًا بعد آخر. يمر الحاسوب من أعلى إلى أسفل ويأخذ **أول** إجابة صحيحة، ويتجاوز البقية.' } },
     {

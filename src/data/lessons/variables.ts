@@ -50,7 +50,7 @@ export default {
         ar: ['`const` لقيمة لا تُستبدل. وإذا حاولت استبدالها يظهر خطأ، وهذا يحميك.', '`let` لقيمة ستتغير، مثل نتيجة أو عدّاد.', 'ابدأ دائمًا بـ `const`، وانتقل إلى `let` حين تجد أنك تحتاج إلى تغييرها.'],
       },
     },
-    { type: 'play', code: 'const name = "Sara";\nlet coins = 20;\n\ncoins = coins - 5;\n\nconsole.log(name);\nconsole.log(coins);', caption: { en: 'Try to break it: add the line name = "Omar"; and read the error.', ar: 'حاول إفساده: أضف السطر name = "Omar"; واقرأ الخطأ.' } },
+    { type: 'play', code: 'const name = "Sara";\nlet coins = 20;\n\ncoins = coins - 5;\n\nconsole.log(name);\nconsole.log(coins);', caption: { en: 'Try to break it: add the line `name = "Omar";` and read the error.', ar: 'حاول إفساده: أضف السطر `name = "Omar";` واقرأ الخطأ.' } },
     { type: 'heading', text: { en: 'Good names', ar: 'أسماء جيدة' } },
     {
       type: 'list',

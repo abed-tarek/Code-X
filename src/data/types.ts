@@ -11,8 +11,18 @@ export type Block =
   | { type: 'play'; code: string; caption?: Localized }
   /** JavaScript shown one step at a time. */
   | { type: 'trace'; code: string; steps: TraceStep[] }
+  /** HTML the student can change, with the page it makes. */
+  | ({ type: 'page'; code: Localized; caption?: Localized } & PageView)
   | { type: 'note'; text: Localized }
-  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' };
+  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' | 'regions' };
+
+/** What is shown next to the page itself. */
+export interface PageView {
+  /** The page's form can be sent, and what the server would receive is shown. */
+  form?: true;
+  /** What a screen reader says. */
+  reader?: true;
+}
 
 export interface TraceStep {
   /** The line being run, counted from 1. */
@@ -39,11 +49,15 @@ export interface OrderExercise {
 export type HtmlCheck = { label: Localized; test: (doc: Document) => boolean };
 
 /** Write HTML and see it at once. Every check must pass. */
-export interface HtmlExercise {
+export interface HtmlExercise extends PageView {
   type: 'html';
   task: Localized;
   starter: Localized;
   checks: HtmlCheck[];
+  /** One right answer. The tests make sure it passes. */
+  solution: Localized;
+  /** Offer the finished page as a file. */
+  save?: true;
 }
 
 /** Turn eight switches on and off until every goal has been reached once. */

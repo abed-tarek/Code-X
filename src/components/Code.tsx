@@ -94,7 +94,7 @@ export function Playground({ code: original, caption }: { code: string; caption?
         )}
       </div>
       <Output result={result} />
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption && <figcaption><RichText text={caption} /></figcaption>}
     </figure>
   );
 }

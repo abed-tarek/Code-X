@@ -9,7 +9,7 @@ export default {
   blocks: [
     { type: 'heading', text: { en: 'A list keeps things in order', ar: 'القائمة تحفظ الأشياء بالترتيب' } },
     { type: 'text', text: { en: 'A list, called an **array** in JavaScript, is written in square brackets. Every item has a number, its **index**, and counting starts at **zero**.', ar: 'تُكتب القائمة بين قوسين مربعين، وتسمى في JavaScript **مصفوفة (array)**. لكل عنصر رقم هو **الفهرس**، والعد يبدأ من **الصفر**.' } },
-    { type: 'play', code: 'const fruits = ["apple", "banana", "mango"];\n\nconsole.log(fruits[0]);\nconsole.log(fruits[2]);\nconsole.log(fruits.length);\n\nfruits.push("fig");\nconsole.log(fruits);', caption: { en: 'push adds to the end. What do you get for fruits[10]?', ar: 'تضيف push إلى النهاية. ماذا يعطيك fruits[10]؟' } },
+    { type: 'play', code: 'const fruits = ["apple", "banana", "mango"];\n\nconsole.log(fruits[0]);\nconsole.log(fruits[2]);\nconsole.log(fruits.length);\n\nfruits.push("fig");\nconsole.log(fruits);', caption: { en: '`push` adds to the end. What do you get for `fruits[10]`?', ar: 'تضيف `push` إلى النهاية. ماذا يعطيك `fruits[10]`؟' } },
     {
       type: 'note',
       text: {
@@ -36,7 +36,7 @@ export default {
     },
     { type: 'heading', text: { en: 'An object describes one thing', ar: 'الكائن يصف شيئًا واحدًا' } },
     { type: 'text', text: { en: 'A list is for many things of the same kind. An **object** is for the different facts about one thing. Each fact has a name, called a **property**, and you reach it with a dot.', ar: 'القائمة لأشياء كثيرة من النوع نفسه. أما **الكائن** فللمعلومات المختلفة عن شيء واحد. لكل معلومة اسم يسمى **خاصية**، وتصل إليها بنقطة.' } },
-    { type: 'play', code: 'const student = {\n  name: "Lina",\n  age: 19,\n  isActive: true\n};\n\nconsole.log(student.name);\nstudent.age = student.age + 1;\nstudent.city = "Alexandria";\nconsole.log(student);', caption: { en: 'const protects the name student. What is inside the object can still change.', ar: 'تحمي const الاسم student نفسه، أما ما بداخل الكائن فيمكن أن يتغير.' } },
+    { type: 'play', code: 'const student = {\n  name: "Lina",\n  age: 19,\n  isActive: true\n};\n\nconsole.log(student.name);\nstudent.age = student.age + 1;\nstudent.city = "Alexandria";\nconsole.log(student);', caption: { en: '`const` protects the name `student`. What is inside the object can still change.', ar: 'تحمي `const` الاسم `student` نفسه، أما ما بداخل الكائن فيمكن أن يتغير.' } },
     { type: 'heading', text: { en: 'Together they describe the world', ar: 'معًا يصفان العالم' } },
     { type: 'text', text: { en: 'A **list of objects** is the shape of nearly all data you will meet: products, messages, users, songs.', ar: '**قائمة من الكائنات** هي شكل معظم البيانات التي ستقابلها: منتجات ورسائل ومستخدمون وأغانٍ.' } },
     { type: 'play', code: 'const songs = [\n  { title: "Morning", minutes: 3 },\n  { title: "The sea", minutes: 5 },\n  { title: "Home", minutes: 4 }\n];\n\nfor (const song of songs) {\n  if (song.minutes > 3) {\n    console.log(`${song.title} is ${song.minutes} minutes long`);\n  }\n}\n\nconsole.log(songs[0].title);' },

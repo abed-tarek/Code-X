@@ -42,15 +42,22 @@ export default {
       },
     },
     {
-      type: 'code',
-      language: 'markup',
-      code: `<h1>Sara's Bakery</h1>
+      type: 'page',
+      code: {
+        en: `<h1>Sara's Bakery</h1>
 <p>Fresh bread, <strong>every morning</strong>.</p>
 <ul>
   <li>Sourdough</li>
   <li>Olive bread</li>
 </ul>`,
-      caption: { en: 'A heading, a paragraph and a list with two items.', ar: 'عنوان وفقرة وقائمة فيها عنصران.' },
+        ar: `<h1>مخبز سارة</h1>
+<p>خبز طازج <strong>كل صباح</strong>.</p>
+<ul>
+  <li>خبز العجين المخمر</li>
+  <li>خبز الزيتون</li>
+</ul>`,
+      },
+      caption: { en: 'Change it and watch the page. What happens when you delete a closing tag?', ar: 'غيّر الشيفرة وراقب الصفحة. ماذا يحدث حين تحذف وسم إغلاق؟' },
     },
     { type: 'heading', text: { en: 'Elements live inside each other', ar: 'العناصر تعيش داخل بعضها' } },
     {
@@ -82,9 +89,25 @@ export default {
 
 `,
     },
+    solution: {
+      en: `<h1>Hello, I am Lina</h1>
+<p>I study computer science in Alexandria.</p>
+<ul>
+  <li>Football</li>
+  <li>Old maps</li>
+  <li>Mango juice</li>
+</ul>`,
+      ar: `<h1>مرحبًا، أنا لينا</h1>
+<p>أدرس علوم الحاسوب في الإسكندرية.</p>
+<ul>
+  <li>كرة القدم</li>
+  <li>الخرائط القديمة</li>
+  <li>عصير المانجو</li>
+</ul>`,
+    },
     checks: [
       {
-        label: { en: 'One <h1> with your own text', ar: 'عنصر <h1> واحد فيه نص من كتابتك' },
+        label: { en: 'One `<h1>` with your own text', ar: 'عنصر `<h1>` واحد فيه نص من كتابتك' },
         test: (doc) => {
           const headings = doc.querySelectorAll('h1');
           const text = headings[0]?.textContent?.trim() ?? '';
@@ -92,11 +115,11 @@ export default {
         },
       },
       {
-        label: { en: 'A <p> with a sentence in it', ar: 'عنصر <p> فيه جملة' },
+        label: { en: 'A `<p>` with a sentence in it', ar: 'عنصر `<p>` فيه جملة' },
         test: (doc) => [...doc.querySelectorAll('p')].some((p) => (p.textContent?.trim().length ?? 0) >= 10),
       },
       {
-        label: { en: 'A <ul> with at least three <li> items', ar: 'عنصر <ul> فيه ثلاثة عناصر <li> على الأقل' },
+        label: { en: 'A `<ul>` with at least three `<li>` items', ar: 'عنصر `<ul>` فيه ثلاثة عناصر `<li>` على الأقل' },
         test: (doc) =>
           [...doc.querySelectorAll('ul')].some(
             (ul) => [...ul.children].filter((child) => child.tagName === 'LI' && child.textContent?.trim()).length >= 3,
