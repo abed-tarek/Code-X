@@ -1,4 +1,5 @@
 import { Highlight, type PrismTheme } from 'prism-react-renderer';
+import { RichText } from './RichText';
 
 export const codeTheme: PrismTheme = {
   plain: { color: 'var(--code-ink)' },
@@ -28,7 +29,7 @@ export function CodeBlock({ code, language, caption }: { code: string; language:
           </pre>
         )}
       </Highlight>
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption && <figcaption><RichText text={caption} /></figcaption>}
     </figure>
   );
 }

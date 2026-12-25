@@ -11,6 +11,8 @@ import { PhotoFigure, RequestFigure, RobotFigure, TagFigure } from '../component
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { ErrorFigure, MistakeTask } from '../components/Mistakes';
+import { LivePlayground, LiveTask } from '../components/LiveEditor';
+import { DomFigure, WaitingFigure } from '../components/LiveFigures';
 import { HtmlTask, PagePlayground } from '../components/PageEditor';
 import { PathsTask, TreeFigure } from '../components/Paths';
 import { RegionsFigure } from '../components/RegionsFigure';
@@ -225,6 +227,8 @@ function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDo
       return <CodeTask exercise={exercise} onDone={onDone} />;
     case 'style':
       return <StyleTask exercise={exercise} onDone={onDone} />;
+    case 'live':
+      return <LiveTask exercise={exercise} onDone={onDone} />;
     case 'sort':
       return <SortTask exercise={exercise} onDone={onDone} />;
   }
@@ -248,6 +252,8 @@ const figures = {
   contrast: ContrastFigure,
   flex: FlexFigure,
   grid: GridFigure,
+  dom: DomFigure,
+  waiting: WaitingFigure,
 };
 
 function BlockView({ block }: { block: Block }) {
@@ -275,6 +281,10 @@ function BlockView({ block }: { block: Block }) {
       return <PagePlayground code={l(block.code)} caption={block.caption && l(block.caption)} form={block.form} reader={block.reader} />;
     case 'style':
       return <StylePlayground html={l(block.html)} css={block.css} caption={block.caption && l(block.caption)} sizes={block.sizes} />;
+    case 'live': {
+      const { type, caption, ...rest } = block;
+      return <LivePlayground {...rest} caption={caption && l(caption)} />;
+    }
     case 'trace':
       return <Trace code={block.code} steps={block.steps} />;
     case 'figure': {

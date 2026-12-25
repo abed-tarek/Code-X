@@ -1,5 +1,7 @@
 import type { Seen } from '../css/styled';
 import type { Localized } from '../i18n';
+import type { SourceFile } from '../live/files';
+import type { LiveCheck, Reply } from '../live/page';
 import type { Folder, Shell } from '../terminal/shell';
 
 /** Text may use `code` and **bold**. */
@@ -16,8 +18,20 @@ export type Block =
   | ({ type: 'page'; code: Localized; caption?: Localized } & PageView)
   /** CSS the student can change, for a page that is given. */
   | { type: 'style'; html: Localized; css: string; caption?: Localized; sizes?: true }
+  /** JavaScript the student can change, for a page that is given. */
+  | ({ type: 'live'; files: SourceFile[]; caption?: Localized } & LiveSetting)
   | { type: 'note'; text: Localized }
-  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' | 'regions' | 'selectors' | 'box' | 'contrast' | 'flex' | 'grid' };
+  | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' | 'regions' | 'selectors' | 'box' | 'contrast' | 'flex' | 'grid' | 'dom' | 'waiting' };
+
+/** The page around the student's JavaScript. */
+export interface LiveSetting {
+  html: Localized;
+  css?: string;
+  /** A pretend server answers `fetch`, and the student can make it fail. */
+  server?: Reply[];
+  /** Show what the browser remembers, with a button that loads the page again. */
+  storage?: true;
+}
 
 /** What is shown next to the page itself. */
 export interface PageView {
@@ -157,7 +171,20 @@ export interface StyleExercise {
   save?: true;
 }
 
-export type Exercise = StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
+/** Write JavaScript for a page that is given. Every check uses the page like a visitor. */
+export interface LiveExercise extends LiveSetting {
+  type: 'live';
+  task: Localized;
+  steps?: Localized<string[]>;
+  files: SourceFile[];
+  /** One right answer, with the same files. */
+  solution: SourceFile[];
+  checks: ({ label: Localized } & LiveCheck)[];
+  /** Offer the finished page as a file. Only for a single JavaScript file. */
+  save?: true;
+}
+
+export type Exercise = LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
 
 export interface Lesson {
   minutes: number;

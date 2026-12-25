@@ -1,0 +1,350 @@
+import { newNonce, parsePage, placePictures } from '../html/page';
+import { MAX_LINES, show, withoutComments } from '../runner/program';
+import { guardLoops, linkFiles, placeOf, type SourceFile } from './files';
+
+/** What the pretend server says to an address that starts with `url`. */
+export interface Reply {
+  url: string;
+  /** Only if the address also has this in it, in small letters. */
+  has?: string;
+  body: unknown;
+  status?: number;
+  /** How long it takes, in milliseconds. */
+  wait?: number;
+}
+
+/** What can go wrong between the page and the server. */
+export type Trouble = 'none' | 'slow' | 'error' | 'offline';
+
+/** What a check of an exercise can do with the page, as a visitor would. */
+export interface LivePage {
+  one: <T extends HTMLElement = HTMLElement>(selector: string) => T | null;
+  all: <T extends HTMLElement = HTMLElement>(selector: string) => T[];
+  /** The text of the first element, without spaces around it. Empty if there is none. */
+  text: (selector: string) => string;
+  click: (selector: string) => void;
+  /** Writes in a field. */
+  type: (selector: string, value: string) => void;
+  /** Sends a form. */
+  send: (selector: string) => void;
+  /** Waits until something is true, but not forever. */
+  until: (test: () => unknown, limit?: number) => Promise<boolean>;
+  wait: (time: number) => Promise<void>;
+  /** The console. */
+  lines: string[];
+  /** The addresses that were asked for. */
+  asked: string[];
+  /** True once a form has reloaded the page. */
+  reloaded: () => boolean;
+  /** What the browser remembers. */
+  stored: () => Record<string, string>;
+  /** What a file of the project exports. */
+  load: (name: string) => Promise<Record<string, any>>;
+  /** All files without their comments. */
+  code: string;
+}
+
+/** Runs inside the page, where it is sent as text. So it can only use `page`. */
+export type LiveTest = (page: LivePage) => boolean | Promise<boolean>;
+
+export type LiveProblem = { kind: 'error'; message: string; file?: string; line?: number } | { kind: 'endless' };
+
+/** Everything a page can tell the lesson. */
+export type LiveMessage =
+  | { type: 'line'; text: string }
+  | { type: 'problem'; problem: LiveProblem }
+  | { type: 'stored'; stored: Record<string, string> }
+  /** A form was sent, which loads the page again. */
+  | { type: 'reload' }
+  | { type: 'checked'; passed: boolean; stored: Record<string, string> };
+
+interface Setup {
+  files: { place: string; name: string; code: string }[];
+  code: string;
+  maxLines: number;
+  server: Reply[];
+  trouble: Trouble;
+  stored: Record<string, string>;
+  /** Sent back with every message, so that answers of an older page are not mixed up. */
+  run: string;
+}
+
+/** Runs first inside the frame, where it is sent as text. */
+function boot(setup: Setup, show: (value: any, inside: any[]) => string, load: (place: string) => Promise<Record<string, any>>, test?: LiveTest) {
+  const scope = window as any;
+  const post = (message: LiveMessage) => parent.postMessage({ codexLive: setup.run, ...message }, '*');
+  const natural = { fetch: scope.fetch, setTimeout: scope.setTimeout.bind(window) };
+  const wait = (time: number) => new Promise<void>((done) => natural.setTimeout(done, time));
+
+  // The console
+  const lines: string[] = [];
+  const log = (...values: any[]) => {
+    if (lines.length > setup.maxLines) return;
+    lines.push(values.map((value) => show(value, [])).join(' '));
+    post(lines.length > setup.maxLines ? { type: 'problem', problem: { kind: 'endless' } } : { type: 'line', text: lines.at(-1)! });
+  };
+  scope.console = { log, info: log, warn: log, error: log, debug: log, table: log };
+
+  // Files. Each gets an address of its own, so that errors name the right line.
+  const names = new Map<string, string>();
+  const imports: Record<string, string> = {};
+  for (const { place, name, code } of setup.files) {
+    imports[place] = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    names.set(imports[place], name);
+  }
+  const map = document.createElement('script');
+  map.type = 'importmap';
+  map.textContent = JSON.stringify({ imports });
+  document.head.append(map);
+
+  // Errors
+  let broken = false;
+  const report = (message: string, address?: string, line?: number) => {
+    if (broken) return;
+    broken = true;
+    // A place outside the student's files would only confuse.
+    const file = names.get(address ?? '');
+    post({ type: 'problem', problem: { kind: 'error', message: message.replace(/^Uncaught (\(in promise\) )?/, ''), file, line: file && line ? line : undefined } });
+  };
+  addEventListener('error', (event) => {
+    // A picture that is missing has no message.
+    if (event.message) report(event.error ? show(event.error, []) : event.message, event.filename, event.lineno);
+  });
+  addEventListener('unhandledrejection', ({ reason }) => {
+    const place = /(blob:[^\s)]+?):(\d+)(?::\d+)?/.exec(reason?.stack ?? '');
+    report(show(reason, []), place?.[1], place ? Number(place[2]) : undefined);
+  });
+
+  // Loops
+  let started = 0;
+  let stopped = false;
+  scope.codexTick = () => {
+    const now = performance.now();
+    if (!started) {
+      started = now;
+      natural.setTimeout(() => (started = 0), 0);
+    }
+    if (now - started > 1000) stopped = true;
+    if (stopped) {
+      if (!broken) post({ type: 'problem', problem: { kind: 'endless' } });
+      broken = true;
+      throw new Error('Stopped');
+    }
+    return true;
+  };
+
+  // The server
+  const asked: string[] = [];
+  scope.fetch = async (address: any, options?: RequestInit) => {
+    const url = String(address?.url ?? address);
+    const plain = decodeURIComponent(url.replace(/\+/g, ' ')).toLowerCase();
+    asked.push(url);
+    const reply = setup.server.find((item) => plain.replace(/^\.?\//, '').startsWith(item.url.toLowerCase()) && plain.includes(item.has ?? ''));
+    await wait(setup.trouble === 'slow' ? 3000 : (reply?.wait ?? 400));
+    options?.signal?.throwIfAborted();
+    // An address nobody has heard of behaves like a broken connection.
+    if (setup.trouble === 'offline' || (!reply && /^https?:/.test(url))) throw new TypeError('Failed to fetch');
+    if (setup.trouble === 'error') return new Response('{"error":true}', { status: 500, statusText: 'Internal Server Error' });
+    if (!reply) return new Response('Not found', { status: 404, statusText: 'Not Found' });
+    return new Response(JSON.stringify(reply.body), { status: reply.status ?? 200, headers: { 'content-type': 'application/json' } });
+  };
+
+  // The memory of the browser. The real one is closed in a frame like this.
+  const stored = new Map(Object.entries(setup.stored));
+  const changed = () => post({ type: 'stored', stored: Object.fromEntries(stored) });
+  const storage = {
+    getItem: (key: string) => stored.get(String(key)) ?? null,
+    setItem: (key: string, value: unknown) => {
+      stored.set(String(key), String(value));
+      changed();
+    },
+    removeItem: (key: string) => {
+      stored.delete(String(key));
+      changed();
+    },
+    clear: () => {
+      stored.clear();
+      changed();
+    },
+    key: (i: number) => [...stored.keys()][i] ?? null,
+    get length() {
+      return stored.size;
+    },
+  };
+  for (const name of ['localStorage', 'sessionStorage']) Object.defineProperty(window, name, { value: storage });
+
+  // Sending a form loads the page again, unless the code prevents it.
+  let reloaded = false;
+  addEventListener('submit', (event) => {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    reloaded = true;
+    post({ type: 'reload' });
+  });
+  // Links would replace the page in the small frame.
+  addEventListener('click', (event) => {
+    const link = (event.target as Element).closest?.('a[href]');
+    if (link && !link.getAttribute('href')!.startsWith('#')) event.preventDefault();
+  });
+
+  const one = (selector: string) => document.querySelector<HTMLElement>(selector);
+  const must = (selector: string): any => {
+    const element = one(selector);
+    if (!element) throw new Error(`No ${selector}`);
+    return element;
+  };
+  const until = async (check: () => unknown, limit = 1500) => {
+    for (let spent = 0; ; spent += 25) {
+      try {
+        if (check()) return true;
+      } catch {
+        // Not there yet.
+      }
+      if (spent >= limit) return false;
+      await wait(25);
+    }
+  };
+  const page: LivePage = {
+    one: one as LivePage['one'],
+    all: ((selector: string) => [...document.querySelectorAll(selector)]) as LivePage['all'],
+    text: (selector) => one(selector)?.textContent?.trim() ?? '',
+    click: (selector) => must(selector).click(),
+    type: (selector, value) => {
+      const field = must(selector);
+      field.value = value;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+    send: (selector) => must(selector).requestSubmit(),
+    until,
+    wait,
+    lines,
+    asked,
+    reloaded: () => reloaded,
+    stored: () => Object.fromEntries(stored),
+    load: (name) => load(setup.files.find((file) => file.name === name)!.place),
+    code: setup.code,
+  };
+
+  addEventListener('DOMContentLoaded', () => {
+    let ready = false;
+    const main = document.createElement('script');
+    main.type = 'module';
+    main.src = imports[setup.files[0].place];
+    main.onload = main.onerror = () => (ready = true);
+    document.body.append(main);
+    if (!test) return;
+    // A page being checked must not take the cursor away from the editor.
+    HTMLElement.prototype.focus = () => {};
+    void (async () => {
+      await until(() => ready);
+      let passed = false;
+      try {
+        passed = (await test(page)) === true;
+      } catch {
+        // Something the check needs isn't there, so it has not passed.
+      }
+      post({ type: 'checked', passed: passed && !stopped, stored: Object.fromEntries(stored) });
+    })();
+  });
+}
+
+/** Code can't close its own script element early this way. */
+const safe = (text: string) => text.replace(/<(?=\/script|!--)/gi, '\\u003c');
+
+/** Nothing can be loaded or sent. The code may do what it likes with its own page. */
+const policy = "default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data:; form-action 'none'";
+
+const look =
+  "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#07313d;background:#fff}img{max-width:100%;height:auto}button,input,select,textarea{font:inherit}button{padding:8px 16px;border:0;border-radius:8px;background:#07313d;color:#fff;cursor:pointer}button:disabled{opacity:.5}input,select{max-width:100%;padding:8px 12px;border:2px solid #a9c6cb;border-radius:8px}[hidden]{display:none!important}";
+
+export interface LiveSource {
+  html: string;
+  css?: string;
+  files: SourceFile[];
+  lang: string;
+}
+
+function buildDocument({ html, css = '', lang }: LiveSource, first: string): Document {
+  const doc = parsePage(html);
+  doc.documentElement.lang = lang;
+  doc.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  placePictures(doc);
+  doc.head.innerHTML = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${first}<style>${look}${css}</style>`;
+  return doc;
+}
+
+const write = (doc: Document) => `<!DOCTYPE html>${doc.documentElement.outerHTML}`;
+
+/** A page with the student's files. With `test`, it checks itself and reports. */
+export function buildLive(source: LiveSource, options: { run: string; server?: Reply[]; trouble?: Trouble; stored?: Record<string, string>; test?: LiveTest }): string {
+  const names = source.files.map(({ name }) => name);
+  const setup: Setup = {
+    files: source.files.map(({ name, code }) => ({ name, place: placeOf(name), code: guardLoops(linkFiles(code, names)) })),
+    code: withoutComments(source.files.map(({ code }) => code).join('\n')),
+    maxLines: MAX_LINES,
+    server: options.server ?? [],
+    trouble: options.trouble ?? 'none',
+    stored: options.stored ?? {},
+    run: options.run,
+  };
+  const start = `(${boot})(${JSON.stringify(setup)}, ${show}, (place) => import(place)${options.test ? `, ${options.test}` : ''})`;
+  return write(buildDocument(source, `<meta http-equiv="Content-Security-Policy" content="${policy}"><script>${safe(start)}</script>`));
+}
+
+/** The finished page as one file that works on its own. */
+export function buildSaved(source: LiveSource): string {
+  const doc = buildDocument(source, '');
+  const script = doc.createElement('script');
+  script.type = 'module';
+  script.textContent = `\n${safe(source.files[0].code)}\n`;
+  doc.body.append(script);
+  return write(doc);
+}
+
+export interface LiveCheck {
+  test: LiveTest;
+  /** Runs after the page has been closed and opened again, with what the browser remembers. */
+  again?: LiveTest;
+  /** Other answers than those of the exercise. */
+  server?: Reply[];
+  trouble?: Trouble;
+}
+
+/** Longer than any check should need. */
+const TIME_LIMIT = 9000;
+
+/** Opens the page out of sight and lets one test use it. */
+function useOnce(source: LiveSource, options: Omit<Parameters<typeof buildLive>[1], 'run'>): Promise<{ passed: boolean; stored: Record<string, string> }> {
+  return new Promise((resolve) => {
+    const run = newNonce();
+    const holder = document.createElement('div');
+    holder.className = 'measure';
+    holder.setAttribute('aria-hidden', 'true');
+    const frame = document.createElement('iframe');
+    frame.tabIndex = -1;
+    frame.style.width = '700px';
+    frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+    frame.srcdoc = buildLive(source, { ...options, run });
+    const finish = (result: { passed: boolean; stored: Record<string, string> }) => {
+      clearTimeout(timer);
+      removeEventListener('message', receive);
+      holder.remove();
+      resolve(result);
+    };
+    const receive = ({ source: from, data }: MessageEvent) => {
+      if (from === frame.contentWindow && data?.codexLive === run && data.type === 'checked') finish({ passed: data.passed === true, stored: data.stored });
+    };
+    const timer = setTimeout(() => finish({ passed: false, stored: {} }), TIME_LIMIT);
+    addEventListener('message', receive);
+    holder.append(frame);
+    document.body.append(holder);
+  });
+}
+
+export async function checkLive(source: LiveSource, { test, again, server, trouble }: LiveCheck, usual?: Reply[]): Promise<boolean> {
+  const options = { server: server ?? usual, trouble };
+  const first = await useOnce(source, { ...options, test });
+  if (!first.passed || !again) return first.passed;
+  return (await useOnce(source, { ...options, test: again, stored: first.stored })).passed;
+}
