@@ -8,6 +8,7 @@ import { EditorFigure } from '../components/EditorFigure';
 import { OrderTask, QuizQuestion } from '../components/Exercises';
 import { BitsTask, ByteFigure } from '../components/Bits';
 import { PhotoFigure, RequestFigure, RobotFigure, TagFigure } from '../components/Figures';
+import { GitPlayground, GitTask } from '../components/GitPractice';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { ErrorFigure, MistakeTask } from '../components/Mistakes';
@@ -219,6 +220,8 @@ function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDo
       return <BitsTask exercise={exercise} onDone={onDone} />;
     case 'terminal':
       return <TerminalTask exercise={exercise} onDone={onDone} />;
+    case 'git':
+      return <GitTask exercise={exercise} onDone={onDone} />;
     case 'paths':
       return <PathsTask exercise={exercise} onDone={onDone} />;
     case 'mistake':
@@ -284,6 +287,10 @@ function BlockView({ block }: { block: Block }) {
     case 'live': {
       const { type, caption, ...rest } = block;
       return <LivePlayground {...rest} caption={caption && l(caption)} />;
+    }
+    case 'git': {
+      const { type, caption, ...setting } = block;
+      return <GitPlayground setting={setting} caption={caption && l(caption)} />;
     }
     case 'trace':
       return <Trace code={block.code} steps={block.steps} />;

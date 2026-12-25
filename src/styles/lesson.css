@@ -227,6 +227,54 @@ button.tree-row:hover { background: var(--raised); }
 .terminal:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .terminal form button { min-height: 44px; padding: 4px 14px; border: 0; border-radius: 10px; background: #143d4a; color: inherit; font: 600 0.95rem/1.4 var(--body); }
 
+/* Git */
+.git-practice { display: grid; gap: 18px; }
+.git-practice .terminal { height: 250px; }
+.git-split { display: grid; gap: 18px; align-items: start; }
+.git-split .code-editor { height: 230px; }
+.git-split .choices { margin-block-end: 10px; }
+.git-split .choices button { padding: 4px 12px; }
+.git-areas { display: grid; gap: 10px; margin-block-end: 14px; }
+.git-areas > div, .git-history, .hub { border: 2px solid var(--line); border-radius: 14px; background: var(--bg); }
+.git-areas > div { padding: 10px 14px; }
+.lesson .git-areas p, .lesson .git-history p { margin: 0; color: var(--muted); }
+.git-areas ul { margin: 0; padding: 0; list-style: none; }
+.git-areas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.git-areas code { overflow-wrap: anywhere; }
+.lesson .git-practice li code { padding: 0; background: none; }
+.git-areas .deleted, .git-areas .conflict { color: var(--bad); }
+.git-areas .staged { border-color: var(--good); }
+.git-history { max-height: 340px; padding: 10px 14px; overflow: auto; }
+.git-history > div { position: relative; }
+.git-history svg { position: absolute; inset-block-start: 0; left: 0; }
+.git-history ol { margin: 0; padding: 0; list-style: none; text-align: left; }
+.git-history li { display: grid; align-content: center; height: 62px; line-height: 1.4; }
+.git-history li > * { white-space: nowrap; }
+.git-history li > div { display: flex; align-items: center; gap: 6px; }
+.git-history li > div > * { flex: none; }
+.lesson .git-history code { color: var(--muted); font-size: 0.9rem; }
+.git-name { padding: 1px 8px; border: 2px solid var(--line); border-radius: 8px; font: 500 0.85rem/1.4 var(--mono); }
+.git-name.here { border-color: #ffd04d; background: #ffd04d; color: #2b1c00; }
+.git-name.far { border-style: dashed; }
+.lesson .hub { margin-block: 0; padding: 16px 18px; }
+.hub > * + * { margin-block-start: 14px; }
+.hub .git-history { max-height: 260px; }
+.lesson .hub-address { display: block; padding: 0; background: none; color: var(--muted); font: 500 0.95rem/1.5 var(--mono); overflow-wrap: anywhere; text-align: left; }
+.hub-files { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; list-style: none; }
+.pull { display: grid; gap: 10px; padding: 14px 16px; border: 2px solid var(--aqua); border-radius: 14px; }
+.lesson .pull p { margin: 0; }
+.pull blockquote { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface); }
+.pull .button { justify-self: start; }
+.changes { max-height: 260px; margin: 0; padding: 10px 0; border-radius: 12px; background: var(--code-bg); color: var(--code-dim); font: 500 0.95rem/1.6 var(--mono); font-variant-ligatures: none; text-align: left; overflow: auto; }
+.changes div { width: max-content; min-width: 100%; padding-inline: 14px; white-space: pre; }
+.changes .plus { background: #0c3b31; color: #a5f0d3; }
+.changes .minus { background: #43180f; color: #ffc3b3; }
+.changes .name { color: var(--code-ink); }
+.hub .browser { margin-block-start: 8px; }
+.task-way { display: grid; gap: 14px; margin-block-start: 18px; }
+.lesson .task-way > * { margin-block: 0; }
+@media (min-width: 700px) { .git-split { grid-template-columns: 1fr 1fr; } }
+
 /* Error messages */
 .message { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px; border-radius: 14px; background: var(--code-bg); }
 .message button { min-height: 44px; padding: 6px 12px; border: 2px solid #35525c; border-radius: 10px; background: none; color: var(--code-coral); font: 500 1rem/1.5 var(--mono); }
@@ -256,7 +304,7 @@ button.tree-row:hover { background: var(--raised); }
 .terminal-reset { min-height: 44px; margin-block-start: 8px; padding: 6px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 
 /* The code font joins some signs into one shape, such as "../". Beginners must see every character. */
-.lesson code, .code pre, .terminal, .tree, .path-form input, .message button, .mistake { font-variant-ligatures: none; }
+.lesson code, .code pre, .terminal, .tree, .git-practice code, .path-form input, .message button, .mistake { font-variant-ligatures: none; }
 
 /* Writing and running code */
 .code-editor { padding: 14px 0; border-radius: 14px; background: var(--code-bg); overflow-x: auto; }

@@ -1,4 +1,6 @@
 import type { Seen } from '../css/styled';
+import type { Act, GitScene } from '../git/scene';
+import type { Files } from '../git/repo';
 import type { Localized } from '../i18n';
 import type { SourceFile } from '../live/files';
 import type { LiveCheck, Reply } from '../live/page';
@@ -20,6 +22,8 @@ export type Block =
   | { type: 'style'; html: Localized; css: string; caption?: Localized; sizes?: true }
   /** JavaScript the student can change, for a page that is given. */
   | ({ type: 'live'; files: SourceFile[]; caption?: Localized } & LiveSetting)
+  /** A repository to try Git in, with a drawing of its history. */
+  | ({ type: 'git'; caption?: Localized } & GitSetting)
   | { type: 'note'; text: Localized }
   | { type: 'figure'; figure: 'robot' | 'request' | 'tag' | 'photo' | 'byte' | 'team' | 'editor' | 'tree' | 'terminal' | 'error' | 'ask' | 'regions' | 'selectors' | 'box' | 'contrast' | 'flex' | 'grid' | 'dom' | 'waiting' };
 
@@ -31,6 +35,11 @@ export interface LiveSetting {
   server?: Reply[];
   /** Show what the browser remembers, with a button that loads the page again. */
   storage?: true;
+}
+
+export interface GitSetting extends GitScene {
+  /** A colleague who reads the pull request and wants something changed. */
+  review?: { author: string; ask: Localized; thanks: Localized; passes: (files: Files) => boolean };
 }
 
 /** What is shown next to the page itself. */
@@ -91,6 +100,16 @@ export interface TerminalExercise {
   /** What is in the home folder at the start. */
   files: Folder;
   goals: { label: Localized; test: (shell: Shell, line: string) => boolean }[];
+}
+
+/** Use Git in the practice terminal until every goal has been met once. */
+export interface GitExercise extends GitSetting {
+  type: 'git';
+  task: Localized;
+  steps?: Localized<string[]>;
+  goals: { label: Localized; test: (shell: Shell, line: string) => boolean }[];
+  /** One way to get there, step by step. The tests make sure it works. */
+  solution: Act[];
 }
 
 /** Write the relative path between two files of the example website. */
@@ -184,7 +203,7 @@ export interface LiveExercise extends LiveSetting {
   save?: true;
 }
 
-export type Exercise = LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
+export type Exercise = GitExercise | LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
 
 export interface Lesson {
   minutes: number;

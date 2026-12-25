@@ -16,20 +16,37 @@ const Prompt = ({ path }: { path: string }) => (
 );
 
 /** A working terminal on a pretend computer, which can be put back as it was. */
-function Terminal(props: { files: Folder; onRun?: (shell: Shell, line: string) => void }) {
+function Terminal({ files, onRun }: { files: Folder; onRun?: (shell: Shell, line: string) => void }) {
   const { t } = useI18n();
   const [attempt, setAttempt] = useState(0);
+  const [shell, setShell] = useState(() => startShell(files));
   return (
     <>
-      <Screen key={attempt} {...props} />
-      <button type="button" className="terminal-reset" onClick={() => setAttempt(attempt + 1)}>{t('terminalReset')}</button>
+      <Screen
+        key={attempt}
+        shell={shell}
+        onRun={(next, line) => {
+          setShell(next);
+          onRun?.(next, line);
+        }}
+      />
+      <button
+        type="button"
+        className="terminal-reset"
+        onClick={() => {
+          setShell(startShell(files));
+          setAttempt(attempt + 1);
+        }}
+      >
+        {t('terminalReset')}
+      </button>
     </>
   );
 }
 
-function Screen({ files, onRun }: { files: Folder; onRun?: (shell: Shell, line: string) => void }) {
+/** What has been typed and answered. The computer itself belongs to whoever shows the screen. */
+export function Screen({ shell, onRun }: { shell: Shell; onRun: (shell: Shell, line: string) => void }) {
   const { t } = useI18n();
-  const [shell, setShell] = useState(() => startShell(files));
   const [entries, setEntries] = useState<Entry[]>([]);
   const [line, setLine] = useState('');
   // Every line typed so far, and how far back the up arrow has gone.
@@ -46,12 +63,11 @@ function Screen({ files, onRun }: { files: Folder; onRun?: (shell: Shell, line: 
 
   const enter = () => {
     const result = run(shell, line);
-    setShell(result.shell);
     setEntries(result.clear ? [] : [...entries, { path: promptPath(shell.cwd), line, output: result.output }]);
     if (line.trim()) setTyped([...typed, line]);
     setBack(0);
     setLine('');
-    onRun?.(result.shell, line.trim());
+    onRun(result.shell, line.trim());
     requestAnimationFrame(() => screen.current?.scrollTo({ top: screen.current.scrollHeight }));
   };
 
