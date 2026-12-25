@@ -2,23 +2,40 @@ import { Highlight } from 'prism-react-renderer';
 import type { KeyboardEvent } from 'react';
 import { codeTheme } from './CodeBlock';
 
-/** Keeps the new line as far in as the last one, and goes further in after "{" or "[". */
-function indentNewLine(event: KeyboardEvent<HTMLTextAreaElement>) {
+type Language = 'javascript' | 'markup';
+
+/** A line that ends like this has something inside it on the next line. */
+const opens: Record<Language, RegExp> = {
+  javascript: /[{[(]\s*$/,
+  markup: /<(?!br\b|hr\b|img\b|input\b|link\b|meta\b)[a-z][^<>]*>\s*$/i,
+};
+
+/** Keeps the new line as far in as the last one, and goes further in where something opens. */
+function indentNewLine(event: KeyboardEvent<HTMLTextAreaElement>, language: Language) {
   if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.ctrlKey || event.metaKey) return;
   const { value, selectionStart } = event.currentTarget;
   const line = value.slice(value.lastIndexOf('\n', selectionStart - 1) + 1, selectionStart);
-  const indent = /^ */.exec(line)![0] + (/[{[(]\s*$/.test(line) ? '  ' : '');
+  const indent = /^ */.exec(line)![0] + (opens[language].test(line) ? '  ' : '');
   // Unlike setting the value, this keeps the browser's undo history. It is
   // marked as outdated, but nothing has replaced it.
   if (indent && document.execCommand('insertText', false, `\n${indent}`)) event.preventDefault();
 }
 
 /** A text box with colored code drawn behind its transparent letters. */
-export function CodeEditor({ value, onChange, onRun, label, problemLine }: { value: string; onChange: (value: string) => void; onRun: () => void; label: string; problemLine?: number }) {
+export function CodeEditor({ value, onChange, onRun, label, language = 'javascript', problemLine }: {
+  value: string;
+  onChange: (value: string) => void;
+  /** Ctrl or Cmd with Enter. */
+  onRun?: () => void;
+  label: string;
+  /** Long lines of HTML wrap, because they often hold whole sentences. */
+  language?: Language;
+  problemLine?: number;
+}) {
   return (
-    <div className="code-editor" dir="ltr">
+    <div className={language === 'markup' ? 'code-editor wraps' : 'code-editor'} dir="ltr">
       <div>
-        <Highlight code={value} language="javascript" theme={codeTheme}>
+        <Highlight code={value} language={language} theme={codeTheme}>
           {({ tokens, getTokenProps }) => (
             <pre aria-hidden="true">
               {tokens.map((line, i) => (
@@ -39,13 +56,13 @@ export function CodeEditor({ value, onChange, onRun, label, problemLine }: { val
           autoCapitalize="off"
           autoComplete="off"
           autoCorrect="off"
-          wrap="off"
+          wrap={language === 'markup' ? 'soft' : 'off'}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
               event.preventDefault();
-              onRun();
-            } else indentNewLine(event);
+              onRun?.();
+            } else indentNewLine(event, language);
           }}
         />
       </div>

@@ -5,13 +5,15 @@ import { AskFigure, SortTask } from '../components/Asking';
 import { CodeTask, Playground } from '../components/Code';
 import { CodeBlock } from '../components/CodeBlock';
 import { EditorFigure } from '../components/EditorFigure';
-import { HtmlTask, OrderTask, QuizQuestion } from '../components/Exercises';
+import { OrderTask, QuizQuestion } from '../components/Exercises';
 import { BitsTask, ByteFigure } from '../components/Bits';
 import { PhotoFigure, RequestFigure, RobotFigure, TagFigure } from '../components/Figures';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { ErrorFigure, MistakeTask } from '../components/Mistakes';
+import { HtmlTask, PagePlayground } from '../components/PageEditor';
 import { PathsTask, TreeFigure } from '../components/Paths';
+import { RegionsFigure } from '../components/RegionsFigure';
 import { SaveNote } from '../components/SaveNote';
 import { TeamFigure } from '../components/TeamFigure';
 import { TerminalFigure, TerminalTask } from '../components/Terminal';
@@ -236,6 +238,7 @@ const figures = {
   terminal: TerminalFigure,
   error: ErrorFigure,
   ask: AskFigure,
+  regions: RegionsFigure,
 };
 
 function BlockView({ block }: { block: Block }) {
@@ -259,6 +262,8 @@ function BlockView({ block }: { block: Block }) {
       return <CodeBlock code={block.code} language={block.language} caption={block.caption && l(block.caption)} />;
     case 'play':
       return <Playground code={block.code} caption={block.caption && l(block.caption)} />;
+    case 'page':
+      return <PagePlayground code={l(block.code)} caption={block.caption && l(block.caption)} form={block.form} reader={block.reader} />;
     case 'trace':
       return <Trace code={block.code} steps={block.steps} />;
     case 'figure': {

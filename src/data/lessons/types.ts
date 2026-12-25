@@ -37,7 +37,7 @@ export default {
         ar: 'لصق النصوص الطويلة بـ `+` يصبح مربكًا. استخدم **الفاصلة العليا المائلة (backtick)** بدل علامتي التنصيص، واكتب كل قيمة داخل `${ }`. وتجدها عادة على لوحة المفاتيح الإنجليزية يسار الرقم 1.',
       },
     },
-    { type: 'play', code: 'const city = "Cairo";\nconst degrees = 31;\n\nconsole.log(`It is ${degrees} degrees in ${city}.`);\nconsole.log(`Tomorrow: ${degrees + 2}`);', caption: { en: 'Inside ${ } you can even do math.', ar: 'يمكنك حتى إجراء الحساب داخل ${ }.' } },
+    { type: 'play', code: 'const city = "Cairo";\nconst degrees = 31;\n\nconsole.log(`It is ${degrees} degrees in ${city}.`);\nconsole.log(`Tomorrow: ${degrees + 2}`);', caption: { en: 'Inside `${ }` you can even do math.', ar: 'يمكنك حتى إجراء الحساب داخل `${ }`.' } },
     { type: 'heading', text: { en: 'Questions with yes or no', ar: 'أسئلة بنعم أو لا' } },
     { type: 'text', text: { en: 'Compare two values, and the answer is a boolean:', ar: 'قارن بين قيمتين فتكون الإجابة قيمة منطقية:' } },
     {
@@ -47,7 +47,7 @@ export default {
         ar: ['`===` يساوي، **بثلاث** علامات، لأن العلامة الواحدة تعني «ضع في».', '`!==` لا يساوي.', '`>` أكبر من، و`<` أصغر من، و`>=` أكبر من أو يساوي، و`<=` أصغر من أو يساوي.'],
       },
     },
-    { type: 'play', code: 'const age = 17;\n\nconsole.log(age >= 18);\nconsole.log(age === 17);\nconsole.log("5" === 5);\nconsole.log(typeof age);', caption: { en: 'typeof tells you the type of a value. Use it whenever a result looks strange.', ar: 'تخبرك typeof بنوع القيمة. استخدمها كلما بدت النتيجة غريبة.' } },
+    { type: 'play', code: 'const age = 17;\n\nconsole.log(age >= 18);\nconsole.log(age === 17);\nconsole.log("5" === 5);\nconsole.log(typeof age);', caption: { en: '`typeof` tells you the type of a value. Use it whenever a result looks strange.', ar: 'تخبرك `typeof` بنوع القيمة. استخدمها كلما بدت النتيجة غريبة.' } },
     {
       type: 'note',
       text: {

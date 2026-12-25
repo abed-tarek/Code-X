@@ -13,6 +13,7 @@ const paths = {
   right: 'M15 20V10a5 5 0 0 0-5-5H6M11 14l4-4 4 4',
   folder: 'M3 6.500h6l2 2.500h10v10H3Z',
   file: 'M6 3h8l4 4v14H6ZM14 3v4h4',
+  sound: 'M4 9.500v5h4l5 4v-13l-5 4ZM16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11',
   external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
 } as const;
 

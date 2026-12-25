@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react';
-import type { HtmlExercise, OrderExercise, Question } from '../data/types';
+import { useState } from 'react';
+import type { OrderExercise, Question } from '../data/types';
 import { useI18n } from '../i18n';
-import { Goals } from './Goals';
 import { Icon } from './Icon';
 import { moved, OrderList } from './OrderList';
 import { RichText } from './RichText';
@@ -54,47 +53,6 @@ export function OrderTask({ exercise, onDone }: ExerciseProps<OrderExercise>) {
       <p role="status" className={solved ? 'good' : 'bad'}>
         {checked && (solved ? t('orderRight') : t('orderWrong', { n: right, total }))}
       </p>
-    </>
-  );
-}
-
-export function HtmlTask({ exercise, onDone }: ExerciseProps<HtmlExercise>) {
-  const { t, l, lang } = useI18n();
-  // Until the student types, the starter follows the interface language.
-  const [typed, setTyped] = useState<string | null>(null);
-  const code = typed ?? l(exercise.starter);
-
-  const run = (html: string) => {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    return exercise.checks.map((check) => check.test(doc));
-  };
-  const results = useMemo(() => run(code), [code, exercise]);
-  const solved = results.every(Boolean);
-
-  const page = `<!DOCTYPE html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><style>body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#07313d;background:#fff}</style>${code}`;
-
-  return (
-    <>
-      <div className="editor">
-        <label htmlFor="html-editor">{t('yourCode')}</label>
-        <textarea
-          id="html-editor"
-          dir="ltr"
-          spellCheck={false}
-          autoCapitalize="off"
-          autoComplete="off"
-          value={code}
-          onChange={(event) => {
-            setTyped(event.target.value);
-            if (run(event.target.value).every(Boolean)) onDone();
-          }}
-        />
-        <span className="editor-title">{t('yourPage')}</span>
-        {/* An empty sandbox: the student's page can't run scripts or reach the app. */}
-        <iframe title={t('yourPage')} sandbox="" srcDoc={page} />
-      </div>
-      <Goals goals={exercise.checks.map((check, i) => ({ label: l(check.label), done: results[i] }))} />
-      <p role="status" className="good">{solved && t('htmlRight')}</p>
     </>
   );
 }
