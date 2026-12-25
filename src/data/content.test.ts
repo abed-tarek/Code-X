@@ -63,9 +63,10 @@ describe('the videos', () => {
 
   it('have a possible YouTube id and are used once', () => {
     const all = Object.values(videos).flatMap(({ en, ar }) => [en, ar]);
-    for (const { id, title, channel } of all) {
+    for (const { id, title, channel, minutes } of all) {
       expect(id).toMatch(/^[\w-]{11}$/);
       expect(title && channel).toBeTruthy();
+      expect(minutes).toBeGreaterThan(0);
     }
     expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
   });

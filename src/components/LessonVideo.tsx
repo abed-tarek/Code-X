@@ -13,7 +13,7 @@ const focus = (frame: HTMLIFrameElement | null) => frame?.focus();
 
 /** The lesson's video. YouTube's player loads only after the student presses play. */
 export function LessonVideo({ lessonId }: { lessonId: string }) {
-  const { t, lang } = useI18n();
+  const { t, lang, count } = useI18n();
   const [swapped, setSwapped] = useState(false);
   const [playing, setPlaying] = useState('');
   const [noPicture, setNoPicture] = useState('');
@@ -70,6 +70,7 @@ export function LessonVideo({ lessonId }: { lessonId: string }) {
       <p className="video-name"><bdi>{video.title}</bdi></p>
       <p className="video-from">
         <span>{t('videoBy')} <bdi>{video.channel}</bdi></span>
+        <span className="with-icon"><Icon name="clock" size={18} /> {count(video.minutes, 'minute')}</span>
         <a href={address} target="_blank" rel="noreferrer">
           {t('videoOnYouTube')} <Icon name="external" size={16} />
         </a>
