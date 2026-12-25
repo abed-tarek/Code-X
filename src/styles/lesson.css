@@ -113,3 +113,90 @@
 .role svg { width: 180px; margin-inline: auto; }
 .role p { margin: 0 0 10px; }
 @media (min-width: 640px) { .role { grid-template-columns: 200px 1fr; align-items: center; min-height: 250px; } }
+
+/* Parts of something, explained one at a time */
+.explained { min-height: 9.500em; margin-block-start: 20px; }
+.explained p { margin: 0; }
+@media (min-width: 640px) { .explained { min-height: 7.5em; } }
+
+/* The drawing of an editor */
+.mock { display: grid; grid-template: auto minmax(130px, auto) auto auto / minmax(110px, 34%) 1fr; gap: 3px; padding: 3px; border-radius: 14px; background: var(--code-dim); font: 500 0.95rem/1.7 var(--mono); overflow: hidden; }
+.mock button { display: grid; align-content: start; justify-items: start; gap: 4px; min-width: 0; min-height: 44px; padding: 10px 12px; border: 0; background: var(--code-bg); color: var(--code-ink); text-align: left; overflow-wrap: anywhere; }
+.mock button:hover { background: #0b2a36; }
+.mock [aria-pressed='true'], .mock [aria-pressed='true']:hover { background: #ffd04d; color: #2b1c00; }
+.mock [aria-pressed='true'] :is(b, small) { color: inherit; }
+.mock span { display: inline-flex; align-items: center; gap: 6px; }
+.mock strong { font-size: 0.8rem; }
+.mock small { color: var(--code-dim); }
+.mock b { color: var(--code-coral); font-weight: 500; }
+@media (max-width: 520px) {
+  .mock { grid-template-columns: 40% 1fr; font-size: 0.8rem; }
+  .mock button { padding: 8px; }
+  .mock svg { display: none; }
+}
+.mock .mock-files { grid-row: span 3; }
+.mock .mock-code span { display: inline; }
+.mock .mock-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 0.86rem; }
+.mock i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.mock u { display: inline-block; width: 2px; height: 1.1em; background: currentColor; vertical-align: middle; }
+
+/* Folders and paths */
+.roles > span { align-self: center; font-weight: 600; }
+.tree { padding: 12px; border-radius: 14px; background: var(--bg); font: 500 1rem/1.5 var(--mono); }
+.tree ul { display: grid; padding-inline-start: 22px; }
+.tree-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 10px; border: 2px solid transparent; border-radius: 10px; background: none; text-align: start; }
+.tree-row small { font-family: var(--body); white-space: nowrap; }
+.tree-row.here { background: #ffd04d; color: #2b1c00; }
+button.tree-row { min-height: 44px; }
+button.tree-row:hover { background: var(--raised); }
+.tree-row.there, button.tree-row[aria-pressed='true'] { border-color: var(--accent); }
+.tree-split { display: grid; gap: 20px 28px; margin-block-start: 20px; }
+.tree-split ol { margin-block-end: 18px; padding-inline-start: 1.3em; list-style: decimal; }
+.lesson .figure .tree-split code { background: var(--bg); }
+@media (min-width: 640px) { .tree-split { grid-template-columns: 1fr 1fr; } }
+.path-goals { display: grid; gap: 8px; margin-block: 18px; }
+.path-goals li { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.path-form { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
+.path-form label { grid-column: 1 / -1; font-weight: 600; }
+.path-form input { min-width: 0; min-height: 50px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); font: 500 1rem/1.5 var(--mono); }
+
+/* Terminal */
+.terminal { height: 330px; padding: 16px 18px; border-radius: 14px; background: var(--code-bg); color: var(--code-ink); font: 500 1rem/1.7 var(--mono); text-align: left; overflow-y: auto; cursor: text; overflow-wrap: anywhere; }
+.terminal p { max-width: none; margin: 0; white-space: pre-wrap; }
+.terminal .prompt { color: var(--code-dim); }
+.terminal .prompt span { color: var(--code-aqua); }
+.terminal form { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.6em; }
+.terminal input { flex: 1 1 130px; min-width: 0; padding: 4px 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--code-sun); }
+.terminal:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.terminal form button { min-height: 44px; padding: 4px 14px; border: 0; border-radius: 10px; background: #143d4a; color: inherit; font: 600 0.95rem/1.4 var(--body); }
+
+/* Error messages */
+.message { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px; border-radius: 14px; background: var(--code-bg); }
+.message button { min-height: 44px; padding: 6px 12px; border: 2px solid #35525c; border-radius: 10px; background: none; color: var(--code-coral); font: 500 1rem/1.5 var(--mono); }
+.message button:hover { border-color: var(--code-dim); }
+.message [aria-pressed='true'] { border-color: #ffd04d; background: #ffd04d; color: #2b1c00; }
+.mistake { display: grid; gap: 4px; margin-block-start: 10px; padding: 14px; border-radius: 14px; background: var(--code-bg); color: var(--code-ink); font: 500 1rem/1.6 var(--mono); }
+.lesson .mistake .mistake-error { max-width: none; margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #43180f; color: #ffc3b3; overflow-wrap: anywhere; }
+.mistake button { display: flex; gap: 14px; min-height: 44px; padding: 8px 12px; border: 2px solid transparent; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; }
+.mistake button:hover:not(:disabled) { border-color: var(--code-dim); }
+.mistake button:disabled { opacity: 1; }
+.mistake button span { color: var(--code-dim); }
+.lesson .mistake code { padding: 0; background: none; white-space: pre-wrap; }
+.mistake .right { border-color: #6ee7b0; }
+.mistake .wrong { border-color: #ff9a7f; border-style: dashed; }
+
+/* Asking */
+.question-card { margin: 18px 0; padding: 18px 22px; border-radius: 14px; background: var(--bg); }
+.question-card p { margin: 0; }
+.question-card p + p { margin-block-start: 10px; }
+.sort { display: grid; gap: 14px; }
+.sort li { padding: 14px 18px; border-radius: 14px; background: var(--bg); }
+.sort li > p { margin: 0 0 10px; }
+.sort [role='status'] { margin: 8px 0 0; }
+.sort .roles button { border-color: var(--line); }
+.sort .roles .right { border-color: var(--good); color: var(--good); opacity: 1; }
+.sort .roles .wrong { border-color: var(--bad); border-style: dashed; color: var(--bad); }
+.terminal-reset { min-height: 44px; margin-block-start: 8px; padding: 6px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+
+/* The code font joins some signs into one shape, such as "../". Beginners must see every character. */
+.lesson code, .code pre, .editor textarea, .terminal, .tree, .path-form input, .message button, .mistake { font-variant-ligatures: none; }

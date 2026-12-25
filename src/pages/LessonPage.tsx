@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { IslandPicture } from '../art/Island';
+import { AskFigure, SortTask } from '../components/Asking';
 import { CodeBlock } from '../components/CodeBlock';
+import { EditorFigure } from '../components/EditorFigure';
 import { HtmlTask, OrderTask, QuizQuestion } from '../components/Exercises';
 import { BitsTask, ByteFigure } from '../components/Bits';
 import { PhotoFigure, RequestFigure, RobotFigure, TagFigure } from '../components/Figures';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
+import { ErrorFigure, MistakeTask } from '../components/Mistakes';
+import { PathsTask, TreeFigure } from '../components/Paths';
 import { SaveNote } from '../components/SaveNote';
 import { TeamFigure } from '../components/TeamFigure';
+import { TerminalFigure, TerminalTask } from '../components/Terminal';
 import { RichText } from '../components/RichText';
 import { findLesson, isWritten, type LessonPlace } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
@@ -126,7 +131,7 @@ function LessonBody({ id, lesson }: { id: string; lesson: Lesson }) {
 
       <section className="practice" aria-labelledby="exercise-title">
         <h2 id="exercise-title">{t('exercise')}</h2>
-        <p>{l(lesson.exercise.task)}</p>
+        <p><RichText text={l(lesson.exercise.task)} /></p>
         <ExerciseView exercise={lesson.exercise} onDone={() => setExerciseDone(true)} />
       </section>
 
@@ -204,10 +209,30 @@ function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDo
       return <HtmlTask exercise={exercise} onDone={onDone} />;
     case 'bits':
       return <BitsTask exercise={exercise} onDone={onDone} />;
+    case 'terminal':
+      return <TerminalTask exercise={exercise} onDone={onDone} />;
+    case 'paths':
+      return <PathsTask exercise={exercise} onDone={onDone} />;
+    case 'mistake':
+      return <MistakeTask exercise={exercise} onDone={onDone} />;
+    case 'sort':
+      return <SortTask exercise={exercise} onDone={onDone} />;
   }
 }
 
-const figures = { robot: RobotFigure, request: RequestFigure, tag: TagFigure, photo: PhotoFigure, byte: ByteFigure, team: TeamFigure };
+const figures = {
+  robot: RobotFigure,
+  request: RequestFigure,
+  tag: TagFigure,
+  photo: PhotoFigure,
+  byte: ByteFigure,
+  team: TeamFigure,
+  editor: EditorFigure,
+  tree: TreeFigure,
+  terminal: TerminalFigure,
+  error: ErrorFigure,
+  ask: AskFigure,
+};
 
 function BlockView({ block }: { block: Block }) {
   const { l } = useI18n();

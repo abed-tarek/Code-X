@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { HtmlExercise, OrderExercise, Question } from '../data/types';
 import { useI18n } from '../i18n';
+import { Goals } from './Goals';
 import { Icon } from './Icon';
 import { moved, OrderList } from './OrderList';
 import { RichText } from './RichText';
@@ -92,14 +93,7 @@ export function HtmlTask({ exercise, onDone }: ExerciseProps<HtmlExercise>) {
         {/* An empty sandbox: the student's page can't run scripts or reach the app. */}
         <iframe title={t('yourPage')} sandbox="" srcDoc={page} />
       </div>
-      <ul className="checks" aria-live="polite">
-        {exercise.checks.map((check, i) => (
-          <li key={i} className={results[i] ? 'done' : undefined}>
-            <span className="lesson-mark">{results[i] && <Icon name="check" size={16} />}</span>
-            {l(check.label)}
-          </li>
-        ))}
-      </ul>
+      <Goals goals={exercise.checks.map((check, i) => ({ label: l(check.label), done: results[i] }))} />
       <p role="status" className="good">{solved && t('htmlRight')}</p>
     </>
   );

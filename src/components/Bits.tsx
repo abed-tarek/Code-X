@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { BitsExercise } from '../data/types';
 import { useI18n } from '../i18n';
-import { Icon } from './Icon';
+import { Goals } from './Goals';
 
 const places = [128, 64, 32, 16, 8, 4, 2, 1];
 
@@ -58,17 +58,7 @@ export function BitsTask({ exercise, onDone }: { exercise: BitsExercise; onDone:
   return (
     <>
       <Switches value={value} onChange={change} />
-      <ul className="checks" aria-live="polite">
-        {exercise.goals.map((goal) => {
-          const done = reached.includes(goal.value);
-          return (
-            <li key={goal.value} className={done ? 'done' : undefined}>
-              <span className="lesson-mark">{done && <Icon name="check" size={16} />}</span>
-              {l(goal.label)}
-            </li>
-          );
-        })}
-      </ul>
+      <Goals goals={exercise.goals.map((goal) => ({ label: l(goal.label), done: reached.includes(goal.value) }))} />
       <p role="status" className="good">{solved && t('bitsRight')}</p>
     </>
   );

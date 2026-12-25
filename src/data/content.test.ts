@@ -3,6 +3,8 @@ import { careerIds, careers } from './careers';
 import { findLesson, foundationStages, frontendStages, openLessonIds } from './curriculum';
 import { loadLesson, writtenLessonIds } from './lessons';
 import { privacy, terms } from './policies';
+import { site } from './site';
+import { find, run, startShell } from '../terminal/shell';
 import { quizQuestions, scoreQuiz } from './quiz';
 
 /** Paths of every { en, ar } pair where one language is missing or empty. */
@@ -41,6 +43,33 @@ describe('content', () => {
     for (const question of lesson.quiz) {
       expect(question.options.filter((option) => option.correct)).toHaveLength(1);
     }
+    const { exercise } = lesson;
+    if (exercise.type === 'mistake') {
+      for (const { code, line } of exercise.rounds) expect(code[line - 1]).toBeDefined();
+    }
+    if (exercise.type === 'paths') {
+      for (const { from, to } of exercise.goals) {
+        for (const file of [from, to]) expect(find(site, file.split('/'))).toBeTypeOf('string');
+      }
+    }
+  });
+});
+
+describe('the terminal exercise', () => {
+  it('can be solved, and starts with nothing done', async () => {
+    const { exercise } = await loadLesson('terminal-basics');
+    if (exercise.type !== 'terminal') throw new Error('Expected a terminal exercise');
+    const { goals, files } = exercise;
+    let shell = startShell(files);
+    expect(goals.filter((goal) => goal.test(shell, ''))).toEqual([]);
+    const lines = ['cat ideas.txt', 'cd projects', 'cat ideas.txt', 'mkdir recipes', 'cd recipes', 'touch index.html', 'mv ../../photos/cake.jpg .'];
+    const done = lines.map((line) => {
+      ({ shell } = run(shell, line));
+      return goals.findIndex((goal) => goal.test(shell, line));
+    });
+    // Reading the file from the wrong folder doesn't count.
+    expect(done.slice(0, 4)).toEqual([-1, -1, 0, 1]);
+    expect(goals.slice(1).every((goal) => goal.test(shell, ''))).toBe(true);
   });
 });
 

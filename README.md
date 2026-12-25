@@ -24,6 +24,7 @@ host must serve `index.html` for paths it doesn't know.
 | Folder | What it holds |
 | --- | --- |
 | `src/data` | Careers, the path-finder quiz, the curriculum and the lessons |
+| `src/terminal` | The pretend computer behind the practice terminal and the path exercise |
 | `src/i18n` | Interface text in both languages, and plural rules |
 | `src/progress` | Progress, XP and streaks, and where they are saved |
 | `src/account` | Sign-up, sign-in and the link to Supabase |
