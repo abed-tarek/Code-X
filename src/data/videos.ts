@@ -295,4 +295,24 @@ export const videos: Record<string, Record<Lang, Video>> = {
     en: video('fnQdZdxYxrU', 26, 'Coding Garden', 'XSS Explained with React and Vanilla JS Examples | Cross Site Scripting | dangerouslySetInnerHTML'),
     ar: video('lBTVDSOsa7I', 10, 'خالد السعداني - Khalid ESSAADANI', '2. آليات الحماية في الويب - كل ما تحتاج معرفته عن ثغرة XSS'),
   },
+  portfolio: {
+    en: video('9eMp8l4WEpE', 23, 'Scrimba', 'How to Build a Junior Developer Portfolio That Will Get You Hired'),
+    ar: video('bMu1wCpnkNg', 17, 'CODE Leader', 'Part 7 | Build Your Portfolio – إزاي تبني Portfolio احترافي؟'),
+  },
+  'cv-and-profile': {
+    en: video('rEyHPpzpY2o', 21, 'Dev Leader: Path To Tech', 'NO Professional Experience: First Developer Job Resume Review'),
+    ar: video('QnvXMMbX6lE', 19, 'يوميات مطور مواقع', 'إحتراف إنشاء CV قوى للمبرمجين - اقوى نقاط تساعدك للقبول'),
+  },
+  'interview-questions': {
+    en: video('ls2rEfXzQTI', 45, 'Vishal Rajput', 'Mock Frontend Interview (Part 1): HTML, CSS, JavaScript, and ReactJS Questions'),
+    ar: video('X4qPstLLNOY', 49, 'Amr Mohamed', 'Frontend interview بالعربي - Like button and rendering questions'),
+  },
+  'code-challenge': {
+    en: video('0jBN-0WtMVQ', 14, 'Tom Baranowicz', 'Amazon Coding Interview - Two Sum in JavaScript'),
+    ar: video('oYF03dyqUl0', 15, 'Ahmed Fayez', 'Two Sum (Arabic) - LeetCode'),
+  },
+  'first-months': {
+    en: video('wYCORREQQDo', 6, 'Error ID-10T', 'Your first day as a Junior Software Developer'),
+    ar: video('mJF9pL4xoEU', 8, 'عبدالرحمن حاتم | Abdelrahman Hatem', 'أول يوم شغل، هتعمل ايه ؟ | نصائح للموظف الجديد في اول يوم في العمل'),
+  },
 };

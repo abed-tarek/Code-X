@@ -47,7 +47,8 @@ host must serve `index.html` for paths it doesn't know.
 3. Give it a YouTube video in each language in `src/data/videos.ts`.
 4. If it has a Code-X video, put the files in `public/videos` and list it under
    `originals` in the same file. `videos/` holds the scripts and drawings, and
-   the top of `voice.py` and `render.mjs` says how to make one.
+   the top of `voice.py`, `recording.py` (for a voice recorded elsewhere) and
+   `render.mjs` says how to make one.
 
 It opens on the map by itself. Every text needs `en` and `ar`; `npm test` checks.
 

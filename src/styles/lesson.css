@@ -308,6 +308,16 @@ button.tree-row:hover { background: var(--raised); }
 .question-card { margin: 18px 0; padding: 18px 22px; border-radius: 14px; background: var(--bg); }
 .question-card p { margin: 0; }
 .question-card p + p { margin-block-start: 10px; }
+.interview { display: grid; justify-items: start; gap: 12px; margin-block-start: 14px; }
+.interview h3 { margin: 0; font-size: 1.35rem; }
+.interview p { margin: 0; }
+.interview textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; resize: vertical; }
+.interview fieldset { display: grid; gap: 4px; margin: 6px 0; padding: 0; border: 0; }
+.interview legend { margin-block-end: 6px; font-weight: 600; }
+.interview fieldset label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.interview input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
+.interview .note { width: 100%; background: var(--bg); }
+.interview .note p { margin-block-start: 6px; }
 .sort { display: grid; gap: 14px; }
 .sort li { padding: 14px 18px; border-radius: 14px; background: var(--bg); }
 .sort li > p { margin: 0 0 10px; }

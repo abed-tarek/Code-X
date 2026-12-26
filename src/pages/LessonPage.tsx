@@ -13,6 +13,7 @@ import { GitPlayground, GitTask } from '../components/GitPractice';
 import { Icon } from '../components/Icon';
 import { usePageTitle } from '../components/Layout';
 import { ErrorFigure, MistakeTask } from '../components/Mistakes';
+import { InterviewTask } from '../components/Interview';
 import { LessonVideo } from '../components/LessonVideo';
 import { LessonViewPicker } from '../components/LessonViewPicker';
 import { LivePlayground, LiveTask } from '../components/LiveEditor';
@@ -262,6 +263,8 @@ function ExerciseView({ exercise, onDone }: { exercise: Lesson['exercise']; onDo
       return <StyleTask exercise={exercise} onDone={onDone} />;
     case 'live':
       return <LiveTask exercise={exercise} onDone={onDone} />;
+    case 'interview':
+      return <InterviewTask exercise={exercise} onDone={onDone} />;
     case 'sort':
       return <SortTask exercise={exercise} onDone={onDone} />;
   }

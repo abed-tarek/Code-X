@@ -44,7 +44,7 @@ export function AskFigure() {
 
 /** Put every item in the right one of two groups. A wrong pick explains itself. */
 export function SortTask({ exercise, onDone }: { exercise: SortExercise; onDone: () => void }) {
-  const { t, l } = useI18n();
+  const { l } = useI18n();
   const [picked, setPicked] = useState<Record<number, number>>({});
   const { items, groups } = exercise;
   const right = (choices: Record<number, number>) => items.every((item, i) => choices[i] === item.group);
@@ -80,7 +80,7 @@ export function SortTask({ exercise, onDone }: { exercise: SortExercise; onDone:
           );
         })}
       </ul>
-      <p role="status" className="good">{solved && t('sortRight')}</p>
+      <p role="status" className="good">{solved && l(exercise.right)}</p>
     </>
   );
 }
