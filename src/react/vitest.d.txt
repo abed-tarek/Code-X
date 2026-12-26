@@ -1,0 +1,108 @@
+export interface Mock<Args extends unknown[] = any[], Result = any> {
+  (...args: Args): Result;
+  mock: { calls: Args[] };
+  /** What it gives back from now on. */
+  mockReturnValue(value: Result): this;
+  /** What it promises from now on. */
+  mockResolvedValue(value: Awaited<Result>): this;
+  mockRejectedValue(error: unknown): this;
+  mockImplementation(run: (...args: Args) => Result): this;
+  mockClear(): this;
+}
+
+export interface Matchers {
+  /** The opposite. */
+  not: Matchers;
+  /** Waits for a promise and looks at what it gives. */
+  resolves: AsyncMatchers;
+  /** Waits for a promise that has to fail. */
+  rejects: AsyncMatchers;
+  /** Exactly the same value. For text, numbers and yes or no. */
+  toBe(expected: unknown): void;
+  /** The same content. For objects and lists. */
+  toEqual(expected: unknown): void;
+  toStrictEqual(expected: unknown): void;
+  toMatchObject(expected: object): void;
+  /** Nearly the same number. For money and measurements. */
+  toBeCloseTo(expected: number, digits?: number): void;
+  toBeGreaterThan(expected: number): void;
+  toBeGreaterThanOrEqual(expected: number): void;
+  toBeLessThan(expected: number): void;
+  toBeLessThanOrEqual(expected: number): void;
+  toBeTruthy(): void;
+  toBeFalsy(): void;
+  toBeNull(): void;
+  toBeUndefined(): void;
+  toBeDefined(): void;
+  /** Text that has a part, or a list that has an element. */
+  toContain(expected: unknown): void;
+  toContainEqual(expected: unknown): void;
+  toHaveLength(expected: number): void;
+  toHaveProperty(name: string, value?: unknown): void;
+  toMatch(expected: string | RegExp): void;
+  /** Wrap the call in a function: expect(() => run()).toThrow() */
+  toThrow(expected?: string | RegExp): void;
+  toHaveBeenCalled(): void;
+  toHaveBeenCalledTimes(count: number): void;
+  toHaveBeenCalledWith(...args: unknown[]): void;
+  toHaveBeenLastCalledWith(...args: unknown[]): void;
+  // From jest-dom
+  toBeInTheDocument(): void;
+  toBeVisible(): void;
+  toBeDisabled(): void;
+  toBeEnabled(): void;
+  toBeChecked(): void;
+  toBeRequired(): void;
+  toBeInvalid(): void;
+  toBeValid(): void;
+  toHaveFocus(): void;
+  toBeEmptyDOMElement(): void;
+  toContainElement(element: Element | null): void;
+  toHaveTextContent(expected: string | RegExp): void;
+  toHaveValue(expected?: string | number | string[] | null): void;
+  toHaveDisplayValue(expected: string | RegExp | (string | RegExp)[]): void;
+  toHaveAttribute(name: string, value?: unknown): void;
+  toHaveClass(...names: string[]): void;
+  toHaveAccessibleName(expected?: string | RegExp): void;
+  toHaveAccessibleDescription(expected?: string | RegExp): void;
+}
+
+export type AsyncMatchers = { [Name in keyof Matchers]: Matchers[Name] extends (...args: infer Args) => void ? (...args: Args) => Promise<void> : AsyncMatchers };
+
+/** Says what a value should be. The test fails if it isn’t. */
+export const expect: {
+  (actual: unknown): Matchers;
+  any(type: unknown): any;
+  anything(): any;
+  objectContaining(part: object): any;
+  arrayContaining(part: unknown[]): any;
+  stringContaining(part: string): any;
+};
+
+interface Test {
+  (name: string, run: () => unknown): void;
+  /** Leaves the test out. */
+  skip(name: string, run: () => unknown): void;
+  /** One test for each row. */
+  each<Row extends readonly unknown[]>(rows: readonly (readonly [...Row])[]): (name: string, run: (...values: Row) => unknown) => void;
+  each<Value>(rows: readonly Value[]): (name: string, run: (value: Value) => unknown) => void;
+}
+
+/** One test: a name that says what should happen, and a function that tries it. */
+export const it: Test;
+export const test: Test;
+
+/** Puts tests that belong together under a name. */
+export function describe(name: string, run: () => void): void;
+export function beforeEach(run: () => unknown): void;
+export function afterEach(run: () => unknown): void;
+
+export const vi: {
+  /** A function that remembers how it was called. */
+  fn(): Mock;
+  fn<Args extends unknown[], Result>(run: (...args: Args) => Result): Mock<Args, Result>;
+  spyOn(object: object, name: string): Mock;
+  clearAllMocks(): void;
+  resetAllMocks(): void;
+  restoreAllMocks(): void;
+};

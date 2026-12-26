@@ -275,4 +275,24 @@ export const videos: Record<string, Record<Lang, Video>> = {
     en: video('lATafp15HWA', 62, 'Web Dev Simplified', 'How To Create An Advanced Shopping Cart With React and TypeScript'),
     ar: video('e2cwbIn4R78', 36, 'Khalid Elshafie', '3- React + Strapi e-commerce - Shopping Cart [بالعربي]'),
   },
+  'unit-tests': {
+    en: video('XdDZKeM5_pQ', 11, 'Net Ninja', 'Unit Testing (Vitest) Tutorial #1 - What is Unit Testing?'),
+    ar: video('9sfo95rIfhM', 12, 'Tresmerge', 'Software Testing Course in Arabic | #05 - Jest and JavaScript | بالعربي software testing شرح'),
+  },
+  'browser-tests': {
+    en: video('KBhHFC-ZqEI', 18, 'Andrew', 'React Testing Library - Crash Course'),
+    ar: video('wCFdnYtZIm0', 5, 'Start Coding', 'React Unit Testing, What is React Testing Library? , What is Jest Test Runner? شرح عربي'),
+  },
+  performance: {
+    en: video('KY6Cr6t-cuA', 23, 'Syntax', 'Web Vitals Explained'),
+    ar: video('do9nra9qej8', 9, 'Bashir Shallah بشير شلّاح', 'React Hooks - useMemo شرح بالعربي'),
+  },
+  'accessibility-audit': {
+    en: video('3MK1_XXY6BA', 8, 'Udeme Emmanuel', 'Web Accessibility Audit: Testing with Lighthouse & axe DevTools'),
+    ar: elzero('UnTxFfbpqco', 9, 'Learn HTML In Arabic 2021 - #36 - ARIA And Screen Readers'),
+  },
+  'web-security': {
+    en: video('fnQdZdxYxrU', 26, 'Coding Garden', 'XSS Explained with React and Vanilla JS Examples | Cross Site Scripting | dangerouslySetInnerHTML'),
+    ar: video('lBTVDSOsa7I', 10, 'خالد السعداني - Khalid ESSAADANI', '2. آليات الحماية في الويب - كل ما تحتاج معرفته عن ثغرة XSS'),
+  },
 };

@@ -3,7 +3,7 @@ import type { LiveExercise, LiveSetting } from '../data/types';
 import { newNonce } from '../html/page';
 import { useI18n } from '../i18n';
 import { missingFile, type SourceFile } from '../live/files';
-import { buildLive, buildSaved, checkLive, type LiveMessage, type LiveProblem, type Trouble } from '../live/page';
+import { buildLive, buildSaved, checkLive, isTest, runTests, type LiveMessage, type LiveProblem, type LiveSource, type Reply, type Tested, type Trouble } from '../live/page';
 import { ask } from '../typed/client';
 import { isSilenced } from '../typed/tests';
 import { helpFor } from './Code';
@@ -12,6 +12,7 @@ import { CodeEditor } from './CodeEditor';
 import { Goals } from './Goals';
 import { savePage } from './PageEditor';
 import { RichText } from './RichText';
+import { AuditReport, TestReport } from './Reports';
 import { checkTypes, Complaints, TypedEditor, useTypes } from './Typed';
 
 const troubles: Trouble[] = ['none', 'slow', 'error', 'offline'];
@@ -22,6 +23,11 @@ interface Told {
 }
 
 const silent: Told = { lines: [] };
+
+function missingProblem(files: SourceFile[]): LiveProblem | undefined {
+  const missing = missingFile(files);
+  return missing && { kind: 'error', message: `Failed to resolve module specifier "${missing.path}"`, file: missing.file, line: missing.line };
+}
 
 /** The page with the files as they were when it was last started. */
 function LivePageView({ html, css, react, server, storage, files, round, stale, onTold }: Omit<LiveSetting, 'html' | 'react'> & {
@@ -55,7 +61,7 @@ function LivePageView({ html, css, react, server, storage, files, round, stale, 
 
   useEffect(() => {
     const missing = missingFile(files);
-    let told: Told = missing ? { lines: [], problem: { kind: 'error', message: `Failed to resolve module specifier "${missing.path}"`, file: missing.file, line: missing.line } } : silent;
+    let told: Told = missing ? { lines: [], problem: missingProblem(files) } : silent;
     tell.current(told);
     const receive = ({ source, data }: MessageEvent) => {
       if (source !== frame.current?.contentWindow || data?.codexLive !== run) return;
@@ -144,23 +150,40 @@ function Console({ told, several }: { told: Told; several: boolean }) {
 
 /** Files on one side and the page they move on the other. */
 function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: () => void) {
-  const { t, l } = useI18n();
+  const { t, l, lang } = useI18n();
   const [files, setFiles] = useState(original);
   // Files in TypeScript lose their types before the page can use them.
   const typed = original[0].name.match(/\.tsx?$/) !== null;
   const types = useTypes(files, typed);
   const [script, setScript] = useState<string>();
   useEffect(() => {
-    if (setting.react) void import('virtual:react-bundle').then((loaded) => setScript(loaded.default), () => {});
-  }, [setting.react]);
+    // The script for tests has React in it too.
+    const load = setting.tests ? import('virtual:tests-bundle') : setting.react && import('virtual:react-bundle');
+    if (load) void load.then((loaded) => setScript(loaded.default), () => {});
+  }, [setting.react, setting.tests]);
   const [started, setStarted] = useState<{ from: SourceFile[]; files: SourceFile[] } | null>(typed ? null : { from: original, files: original });
   const [round, setRound] = useState(0);
-  const [open, setOpen] = useState(0);
+  // With tests, those are what the student writes.
+  const [open, setOpen] = useState(() => Math.max(0, original.findIndex(({ name }) => isTest(name))));
   const [told, setTold] = useState(silent);
   const html = l(setting.html);
   const stale = started !== null && files !== started.from;
   const file = files[open];
-  const { problem } = told;
+  const hasPage = !setting.tests || setting.react;
+  const [tested, setTested] = useState<Tested | null>(null);
+  const said = hasPage ? told : tested ? { lines: tested.lines, problem: tested.problem } : silent;
+  const { problem } = said;
+
+  useEffect(() => {
+    if (!setting.tests || !started || !script) return;
+    let current = true;
+    setTested(null);
+    if (missingFile(started.files)) setTested({ results: [], lines: [], problem: missingProblem(started.files) });
+    else void runTests({ html, css: setting.css, files: started.files, lang, react: script }, setting.server).then((next) => current && setTested(next));
+    return () => {
+      current = false;
+    };
+  }, [setting.tests, started, script, html, lang]);
 
   // The page starts by itself as soon as the compiler is ready.
   useEffect(() => {
@@ -188,9 +211,9 @@ function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: 
       onChange: change,
     };
     return (
-      <div className={typed ? 'editor typed' : 'editor'}>
+      <div className={`editor${typed ? ' typed' : ''}${hasPage ? '' : ' alone'}`}>
         <div>
-          {!setting.react && (
+          {!setting.react && hasPage && (
             <details className="page-html">
               <summary>{t('styleHtml')}</summary>
               <CodeBlock code={html} language="markup" />
@@ -205,16 +228,18 @@ function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: 
           )}
           {typed ? <TypedEditor files={files} open={open} complaints={types.complaints} {...editor} /> : <CodeEditor value={file.code} {...editor} />}
         </div>
-        <div>
+        {hasPage && <div>
           {started && (!setting.react || script) ? <LivePageView {...setting} react={script} html={html} files={started.files} round={round} stale={stale} onTold={setTold} /> : <p role="status">{t(types.failed ? 'typedFailed' : 'typedLoading')}</p>}
-        </div>
+        </div>}
       </div>
     );
   };
   const output = (
     <>
       {typed && <Complaints checked={types.checked} failed={types.failed} several={files.length > 1} />}
-      <Console told={stale ? silent : told} several={files.length > 1} />
+      {setting.tests && <TestReport tested={tested} stale={stale} />}
+      {setting.audit && started && script && <AuditReport source={{ html, css: setting.css, files: started.files, lang, react: script }} server={setting.server} stale={stale} />}
+      {(!setting.tests || said.lines.length > 0 || said.problem) && <Console told={stale ? silent : said} several={files.length > 1} />}
     </>
   );
   return { files, start, view, html, output, typed, script };
@@ -237,6 +262,22 @@ export function LivePlayground({ files: original, caption, ...setting }: LiveSet
   );
 }
 
+/**
+ * Tests are good if they pass, accept other ways to do it right, and notice
+ * mistakes. So they also run with other versions of the files they test.
+ */
+async function judgeTests(source: LiveSource, files: SourceFile[], versions: NonNullable<LiveExercise['versions']>, least: number, server?: Reply[]): Promise<boolean[]> {
+  const good = ({ results, problem }: Tested) => !problem && results.length > 0 && results.every(({ passed }) => passed);
+  const now = await runTests(source, server);
+  if (!good(now)) return [false, ...versions.map(() => false)];
+  return [now.results.length >= least, ...(await Promise.all(versions.map(async (version) => {
+    // One test accepts nearly everything, which says nothing yet.
+    if (version.passes && now.results.length < least) return false;
+    const { js } = await ask('check', files.map((file) => version.files.find(({ name }) => name === file.name) ?? file));
+    return good(await runTests({ ...source, files: js }, server)) === version.passes;
+  })))];
+}
+
 /** Tries before the solution is offered. */
 const TRIES = 3;
 
@@ -248,8 +289,8 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
   const [shown, setShown] = useState(false);
   const [solved, setSolved] = useState(false);
   const newest = useRef(0);
-  const { css, server, storage, react, types = [] } = exercise;
-  const { files, start, view, html, output, typed, script } = useLiveEditor({ html: exercise.html, css, server, storage, react }, exercise.files, () => {
+  const { css, server, storage, react, tests, audit, types = [], versions = [], least = 1 } = exercise;
+  const { files, start, view, html, output, typed, script } = useLiveEditor({ html: exercise.html, css, server, storage, react, tests, audit }, exercise.files, () => {
     // Answers about older code no longer count.
     newest.current += 1;
     setChecking(false);
@@ -261,9 +302,11 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
     let now: boolean[] = [];
     try {
       const { js, complaints } = await start();
-      const source = { html, css, files: js, lang, react: script };
-      const works = missingFile(files) ? [] : await Promise.all(exercise.checks.map((item) => checkLive(source, item, server)));
-      now = typed ? [complaints.length === 0 && !files.some(({ code }) => isSilenced(code)), ...(await checkTypes(files, types)), ...works] : works;
+      const axe = audit && (await import('axe-core/axe.min.js?raw')).default;
+      const source = { html, css, files: js, lang, react: script, axe };
+      const works = missingFile(files) ? [] : await Promise.all(exercise.checks.map((item) => checkLive({ ...source, react: react && script }, item, server)));
+      const tested = tests && !missingFile(files) ? await judgeTests(source, files, versions, least, server) : versions.map(() => false).concat(tests ? false : []);
+      now = typed ? [complaints.length === 0 && !files.some(({ code }) => isSilenced(code)), ...(await checkTypes(files, types)), ...tested, ...works] : works;
     } catch {
       // The compiler stopped, and the box below the editor says so.
     }
@@ -277,7 +320,7 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
     }
   };
 
-  const goals = [...(typed ? [t('typedGoal')] : []), ...types.map(({ label }) => l(label)), ...exercise.checks.map(({ label }) => l(label))];
+  const goals = [...(typed ? [t('typedGoal')] : []), ...types.map(({ label }) => l(label)), ...(tests ? [t('testsGoal', { n: least }), ...versions.map(({ label }) => l(label))] : []), ...exercise.checks.map(({ label }) => l(label))];
 
   return (
     <>
@@ -288,7 +331,7 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
       )}
       {view(() => void check())}
       <div className="actions">
-        <button type="button" className="button" disabled={checking || (react && !script)} onClick={() => void check()}>{t('codeCheck')}</button>
+        <button type="button" className="button" disabled={checking || ((react || tests) && !script)} onClick={() => void check()}>{t('codeCheck')}</button>
         {files !== exercise.files && (
           <button
             type="button"

@@ -1,4 +1,7 @@
 import router from '../react/router.d.txt?raw';
+import testingLibrary from '../react/testing-library.d.txt?raw';
+import userEvent from '../react/user-event.d.txt?raw';
+import vitest from '../react/vitest.d.txt?raw';
 import { LIB, type Library } from './checker';
 
 const texts = import.meta.glob<string>(
@@ -13,4 +16,8 @@ export const library: Library = {
   ...Object.fromEntries(Object.entries(texts).map(([path, text]) => [`${LIB}${path.split('/').pop()}`, text])),
   ...Object.fromEntries(Object.entries(react).map(([path, text]) => [path.replace('@types/', ''), text])),
   '/node_modules/react-router/index.d.ts': router,
+  '/node_modules/vitest/index.d.ts': vitest,
+  '/node_modules/@testing-library/react/index.d.ts': testingLibrary,
+  '/node_modules/@testing-library/user-event/index.d.ts': userEvent,
+  '/node_modules/@testing-library/jest-dom/vitest.d.ts': 'export {};',
 };

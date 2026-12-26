@@ -29,7 +29,7 @@ host must serve `index.html` for paths it doesn't know.
 | `src/git` | The practice Git behind the terminal, with its pretend GitHub, and the drawing of the history |
 | `src/live` | Runs the student’s JavaScript in a page of its own, with a pretend server and memory, and lets the checks use that page |
 | `src/typed` | TypeScript’s own compiler, running in the background, for the lessons about it |
-| `src/react` | React and its router, bundled into the practice page for the lessons about React |
+| `src/react` | React and its router, bundled into the practice page for the lessons about React. A second bundle adds Vitest’s expectations and Testing Library, for students who write tests |
 | `src/runner` | Runs the student’s JavaScript in a separate worker, so an endless loop can’t freeze the page |
 | `src/terminal` | The pretend computer behind the practice terminal and the path exercise |
 | `src/i18n` | Interface text in both languages, and plural rules |
