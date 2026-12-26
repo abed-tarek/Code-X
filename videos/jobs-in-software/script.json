@@ -1,6 +1,6 @@
 {
   "voice": 8,
-  "speed": { "en": 1.0, "ar": 1.1 },
+  "speed": { "en": 1.0, "ar": 1.0 },
   "cues": [
     { "id": "button", "before": 0.8, "after": 0.4, "en": "Look at this small button. It saves a recipe for later.", "ar": "هذا زر صغير يحفظ الوصفة لوقت لاحق.", "sayAr": "هَذَا زِرٌّ صَغِيرٌ يَحْفَظُ الوَصْفَةَ لِوَقْتٍ لَاحِق." },
     { "id": "ten", "after": 0.6, "en": "It sounds like ten minutes of work. But many people help to make it.", "ar": "يبدو كأنه عمل عشر دقائق، لكن أشخاصًا كثيرين يشاركون في صنعه.", "sayAr": "يَبْدُو كَأَنَّهُ عَمَلُ عَشْرِ دَقَائِق، لَكِنَّ أَشْخَاصًا كَثِيرِينَ يُشَارِكُونَ فِي صُنْعِه." },

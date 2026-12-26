@@ -1,8 +1,8 @@
 {
   "voice": 8,
-  "speed": { "en": 1.0, "ar": 1.1 },
+  "speed": { "en": 1.0, "ar": 1.0 },
   "cues": [
-    { "id": "three", "before": 0.8, "after": 0.3, "en": "A phone, a laptop and a big server look very different.", "ar": "الهاتف والحاسوب المحمول والخادم الكبير تبدو مختلفة جدًا.", "sayAr": "الهَاتِفُ وَالحَاسُوبُ المَحْمُولُ وَالخَادِمُ الكَبِيرُ تَبْدُو مُخْتَلِفَةً جِدًّا." },
+    { "id": "three", "before": 0.8, "after": 0.3, "en": "A phone, a laptop and a big server look very different.", "ar": "الهاتف والحاسوب المحمول والخادم الكبير تبدو مختلفة جدًا.", "sayAr": "الهَاتِفُ وَالحَاسُوبُ المَحْمُولُ وَالخَادِمُ الكَبِيرُ تَبْدُو مُخْتَلِفَةً جِدًّا.", "takeAr": 3 },
     { "id": "same", "after": 0.5, "en": "But inside, they share the same three main parts.", "ar": "لكنها في الداخل تشترك في ثلاثة أجزاء رئيسية.", "sayAr": "لَكِنَّهَا فِي الدَّاخِلِ تَشْتَرِكُ فِي ثَلَاثَةِ أَجْزَاءٍ رَئِيسِيَّة." },
     { "id": "title", "before": 0.9, "after": 1.4, "en": "So, what is inside a computer?", "ar": "إذن، ماذا يوجد داخل الحاسوب؟", "sayAr": "إِذَنْ، مَاذَا يُوجَدُ دَاخِلَ الحَاسُوب؟" },
 
@@ -10,7 +10,7 @@
     { "id": "cupboard", "en": "There is a cupboard, full of food.", "ar": "فيه خزانة مليئة بالطعام.", "sayAr": "فِيهِ خِزَانَةٌ مَلِيئَةٌ بِالطَّعَام." },
     { "id": "table", "en": "There is a table to work on.", "ar": "وفيه طاولة للعمل.", "sayAr": "وَفِيهِ طَاوِلَةٌ لِلْعَمَل." },
     { "id": "cook", "after": 0.7, "en": "And there is a cook, who does the work.", "ar": "وفيه طباخ يقوم بالعمل.", "sayAr": "وَفِيهِ طَبَّاخٌ يَقُومُ بِالعَمَل." },
-    { "id": "storage", "after": 0.5, "en": "In a computer, the cupboard is the storage. Your photos, apps and files stay there for years.", "ar": "في الحاسوب، الخزانة هي التخزين. فيه تبقى صورك وتطبيقاتك وملفاتك سنوات.", "sayAr": "فِي الحَاسُوب، الخِزَانَةُ هِيَ التَّخْزِين. فِيهِ تَبْقَى صُوَرُكَ وَتَطْبِيقَاتُكَ وَمَلَفَّاتُكَ سَنَوَات." },
+    { "id": "storage", "after": 0.5, "en": "In a computer, the cupboard is the storage. Your photos, apps and files stay there for years.", "ar": "الخزانة في الحاسوب هي التخزين. فيه تبقى صورك وتطبيقاتك وملفاتك سنوات.", "sayAr": "الخِزَانَةُ فِي الحَاسُوبِ هِيَ التَّخْزِين. فِيهِ تَبْقَى صُوَرُكَ وَتَطْبِيقَاتُكَ وَمَلَفَّاتُكَ سَنَوَات." },
     { "id": "memory", "after": 0.5, "en": "The table is the memory. It’s much smaller, but everything on it is within reach.", "ar": "والطاولة هي الذاكرة. مساحتها أصغر بكثير، لكن كل ما عليها قريب من يدك.", "sayAr": "وَالطَّاوِلَةُ هِيَ الذَّاكِرَة. مِسَاحَتُهَا أَصْغَرُ بِكَثِير، لَكِنَّ كُلَّ مَا عَلَيْهَا قَرِيبٌ مِنْ يَدِك." },
     { "id": "processor", "after": 0.8, "en": "And the cook is the processor. It follows instructions, one small step after another, very quickly.", "ar": "والطباخ هو المعالج. ينفذ التعليمات خطوة بعد خطوة، وبسرعة كبيرة.", "sayAr": "وَالطَّبَّاخُ هُوَ المُعَالِج. يُنَفِّذُ التَّعْلِيمَاتِ خُطْوَةً بَعْدَ خُطْوَة، وَبِسُرْعَةٍ كَبِيرَة." },
 
@@ -22,7 +22,7 @@
 
     { "id": "why", "before": 0.9, "en": "But why do we need two places?", "ar": "لكن لماذا نحتاج إلى مكانين؟", "sayAr": "لَكِنْ لِمَاذَا نَحْتَاجُ إِلَى مَكَانَيْن؟" },
     { "id": "slow", "after": 0.4, "en": "Storage remembers everything, but it’s slow.", "ar": "التخزين يتذكر كل شيء، لكنه بطيء.", "sayAr": "التَّخْزِينُ يَتَذَكَّرُ كُلَّ شَيْء، لَكِنَّهُ بَطِيء." },
-    { "id": "quick", "after": 0.7, "en": "Memory is far faster, but it forgets everything when the power goes off.", "ar": "والذاكرة أسرع بكثير، لكنها تنسى كل شيء إذا انقطعت الكهرباء.", "sayAr": "وَالذَّاكِرَةُ أَسْرَعُ بِكَثِير، لَكِنَّهَا تَنْسَى كُلَّ شَيْءٍ إِذَا انْقَطَعَتِ الكَهْرَبَاء." },
+    { "id": "quick", "after": 0.7, "en": "Memory is far faster, but it forgets everything when the power goes off.", "ar": "والذاكرة أسرع بكثير، لكنها تنسى كل شيء إذا انقطعت الكهرباء.", "sayAr": "وَالذَّاكِرَةُ أَسْرَعُ بِكَثِير، لَكِنَّهَا تَنْسَى كُلَّ شَيْءٍ إِذَا انْقَطَعَتِ الكَهْرَبَاء.", "takeAr": 3 },
     { "id": "write", "after": 0.5, "en": "While you type, your words are only in memory.", "ar": "عندما تكتب، تكون كلماتك في الذاكرة فقط.", "sayAr": "عِنْدَمَا تَكْتُب، تَكُونُ كَلِمَاتُكَ فِي الذَّاكِرَةِ فَقَطْ." },
     { "id": "lost", "after": 1.2, "en": "If the power goes off now, they’re gone.", "ar": "وإذا انقطعت الكهرباء الآن، ضاعت كلماتك.", "sayAr": "وَإِذَا انْقَطَعَتِ الكَهْرَبَاءُ الآن، ضَاعَتْ كَلِمَاتُك." },
     { "id": "save", "after": 0.6, "en": "Saving copies them into storage.", "ar": "أما الحفظ، فينسخها إلى التخزين.", "sayAr": "أَمَّا الحِفْظ، فَيَنْسَخُهَا إِلَى التَّخْزِين." },

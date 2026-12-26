@@ -1,6 +1,6 @@
 {
   "voice": 8,
-  "speed": { "en": 1.0, "ar": 1.1 },
+  "speed": { "en": 1.0, "ar": 1.0 },
   "cues": [
     { "id": "type", "before": 0.8, "after": 0.3, "en": "You type an address, press Enter, and a page appears.", "ar": "تكتب عنوانًا، وتضغط زر الإدخال، فتظهر الصفحة.", "sayAr": "تَكْتُبُ عُنْوَانًا، وَتَضْغَطُ زِرَّ الإِدْخَال، فَتَظْهَرُ الصَّفْحَة." },
     { "id": "far", "after": 0.5, "en": "But that page was on another computer, maybe in another country.", "ar": "لكن هذه الصفحة كانت على حاسوب آخر، ربما في بلد آخر.", "sayAr": "لَكِنَّ هَذِهِ الصَّفْحَةَ كَانَتْ عَلَى حَاسُوبٍ آخَر، رُبَّمَا فِي بَلَدٍ آخَر." },
