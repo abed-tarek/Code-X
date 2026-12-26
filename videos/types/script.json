@@ -1,0 +1,29 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "ten", "before": 0.8, "after": 0.5, "en": "What is 5 plus 5? 10, of course.", "sayEn": "What is five plus five? Ten, of course." },
+    { "id": "wrong", "after": 0.5, "en": "But sometimes, a program says 55.", "sayEn": "But sometimes, a program says fifty five." },
+    { "id": "why", "after": 0.4, "en": "It is not broken. One of these fives is not a number." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Text, numbers, and true or false." },
+    { "id": "types", "before": 0.9, "after": 0.4, "en": "Every value has a type. Three of them are enough for a long time." },
+    { "id": "string", "after": 0.4, "en": "A string is text. It is always in quotes." },
+    { "id": "number", "after": 0.4, "en": "A number has no quotes." },
+    { "id": "bool", "after": 0.8, "en": "And a boolean is only true or false: the answer to a yes or no question." },
+    { "id": "form", "before": 0.9, "after": 0.5, "en": "What people type into a form always arrives as text." },
+    { "id": "extra", "after": 0.4, "en": "And this is a real number." },
+    { "id": "join", "after": 0.7, "en": "Between them, plus does not add. It joins them: 55.", "sayEn": "Between them, plus does not add. It joins them: fifty five." },
+    { "id": "convert", "after": 0.5, "en": "Number turns the text into a real number." },
+    { "id": "fixed", "after": 0.9, "en": "And now, plus adds, and we get 10.", "sayEn": "And now, plus adds, and we get ten." },
+    { "id": "inside", "before": 0.9, "after": 0.5, "en": "Often you want a value inside a text. Then use backticks instead of quotes." },
+    { "id": "dollar", "after": 0.9, "en": "Write a dollar sign and curly brackets, and the value goes right there." },
+    { "id": "ask", "before": 0.9, "after": 0.4, "en": "You can also ask questions, and the answer is a boolean." },
+    { "id": "same", "after": 0.5, "en": "Three equals signs ask: is this the same?" },
+    { "id": "not", "after": 0.9, "en": "And the text 5 is not the same as the number 5.", "sayEn": "And the text five is not the same as the number five." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "Every value has a type." },
+    { "id": "sum2", "after": 0.25, "en": "Plus adds numbers, but it joins text." },
+    { "id": "sum3", "after": 0.7, "en": "And Number turns text into a number." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and make a welcome card from a form." }
+  ]
+}

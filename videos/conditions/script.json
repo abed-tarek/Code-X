@@ -1,0 +1,28 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "rain", "before": 0.8, "after": 0.4, "en": "If it rains, you take an umbrella." },
+    { "id": "sun", "after": 0.5, "en": "Else, you leave it at home." },
+    { "id": "day", "after": 0.4, "en": "You make decisions like this all day. Now your program will do it too." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Making decisions with conditions." },
+    { "id": "start", "before": 0.9, "after": 0.5, "en": "It is 24 degrees. What should the program say?", "sayEn": "It is twenty four degrees. What should the program say?" },
+    { "id": "hot", "after": 0.6, "en": "Is 24 more than 30? No. So the computer skips this part.", "sayEn": "Is twenty four more than thirty? No. So the computer skips this part." },
+    { "id": "nice", "after": 0.5, "en": "Is it more than 20? Yes. So it goes in.", "sayEn": "Is it more than twenty? Yes. So it goes in." },
+    { "id": "print", "after": 0.5, "en": "And it prints: Nice." },
+    { "id": "skip", "after": 0.5, "en": "Now the rest is skipped. Only one way is taken." },
+    { "id": "always", "after": 0.9, "en": "And this line is outside the brackets, so it always runs." },
+    { "id": "order", "before": 0.9, "after": 0.5, "en": "The order matters. Let’s ask about 20 before 30, on a day with 35 degrees.", "sayEn": "The order matters. Let’s ask about twenty before thirty, on a day with thirty five degrees." },
+    { "id": "both", "after": 0.6, "en": "35 is more than 20, so it says Nice. And nobody ever sees Hot.", "sayEn": "Thirty five is more than twenty, so it says: Nice. And nobody ever sees: Hot." },
+    { "id": "first", "after": 0.9, "en": "The computer takes the first answer that is true, and then it stops asking." },
+    { "id": "combine", "before": 0.9, "after": 0.3, "en": "You can also combine questions." },
+    { "id": "and", "after": 0.4, "en": "And means: both must be true." },
+    { "id": "or", "after": 0.4, "en": "Or means: one is enough." },
+    { "id": "not", "after": 0.9, "en": "And not turns the answer around." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "If asks a question with a yes or no answer." },
+    { "id": "sum2", "after": 0.25, "en": "Only the first true way is taken." },
+    { "id": "sum3", "after": 0.7, "en": "So think about the order." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and print the right ticket for a museum." }
+  ]
+}

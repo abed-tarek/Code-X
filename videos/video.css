@@ -354,3 +354,64 @@ body { background: #04161d; font-size: 40px; overflow: hidden; }
 .ask-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px; height: 150px; padding: 0 44px; border-radius: 32px; background: var(--surface); border-inline-start: 16px solid var(--tint); font-size: 42px; }
 .ask-row b { color: var(--tint); font: 800 48px/1.3 var(--title); }
 .ask-row .mono { font: 600 38px/1.4 var(--mono); }
+
+/* Programs that run line by line (program.tsx) */
+.program-scene { position: absolute; inset: 130px 90px 190px; display: grid; grid-template-columns: 1.75fr 1fr; align-content: center; gap: 30px 60px; }
+.program-scene .panel { padding-block: 24px; }
+.program-scene .line { height: var(--line); padding-block: 0; font-size: min(44px, calc(var(--line) * 0.62)); line-height: var(--line); }
+.program-scene.alone { grid-template-columns: 1fr; padding-inline: 170px; }
+.program-scene .holders { grid-column: 2; grid-row: 1 / span 2; display: grid; align-content: center; gap: 34px; }
+.program-scene.alone .holders { display: none; }
+.printed { padding: 12px 46px; border-radius: 34px; background: var(--surface); overflow: hidden; }
+.printed span { display: block; color: var(--muted); font: 600 32px/46px var(--title); }
+.film .printed p { height: 62px; font: 700 46px/62px var(--mono); color: var(--good); white-space: pre; }
+.film .printed .bad { color: var(--bad); }
+.holder { display: grid; grid-template-rows: auto 1fr; height: 210px; border-radius: 34px; background: var(--surface); border: 10px solid var(--tint); overflow: hidden; }
+.holder b { justify-self: start; padding: 4px 30px 8px 22px; border-radius: 0 0 24px; background: var(--tint); color: var(--on); font: 700 42px/1.3 var(--mono); }
+.holder strong { justify-self: center; align-self: center; font: 800 84px/1.1 var(--mono); }
+.white { --tint: #e6f1f2; --on: #07313d; }
+.leaf { --tint: #6fd48c; --on: #0c3014; }
+.slate { --tint: #6d9bab; --on: #04161d; }
+.cards-scene { position: absolute; inset: 130px 110px 190px; display: grid; align-content: center; gap: 50px; }
+.cards-scene h2 { margin: 0; text-align: center; font-size: 72px; }
+.cards-scene > div { display: grid; gap: 46px; min-height: 480px; }
+.choice { display: grid; align-content: center; justify-items: center; gap: 24px; height: 480px; padding: 20px 34px; border-radius: 44px; background: var(--surface); border-block-start: 16px solid var(--tint); text-align: center; }
+.choice h3 { color: var(--tint); font: 800 60px/1.3 var(--title); }
+.choice pre { margin: 0; padding: 20px 30px; border: 0; border-radius: 24px; background: var(--code-bg); font: 600 42px/1.5 var(--mono); font-variant-ligatures: none; text-align: left; }
+.film .choice p { font-size: 42px; line-height: 1.4; }
+.choice strong { font: 800 68px/1.1 var(--mono); }
+.game-hud { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+.bignum { white-space: pre; font: 800 210px/1.1 var(--mono); color: #ffd873; }
+.hello { font: 800 120px/1.3 var(--title); }
+.chalk { position: absolute; inset: 140px 260px 190px; padding: 40px 70px; border: 22px solid #8a5a31; border-radius: 30px; background: #12382f; color: #e6f1f2; font: 500 48px/80px var(--body); overflow: hidden; }
+.film .chalk p { height: 80px; }
+.for-parts { display: flex; justify-content: center; padding: 44px 30px; border-radius: 40px; background: var(--code-bg); font: 700 66px/1.4 var(--mono); font-variant-ligatures: none; white-space: pre; }
+.for-parts span { padding: 4px 12px; border-radius: 16px; }
+.for-parts .lit { background: var(--tint); color: var(--on); }
+.crates { display: flex; justify-content: center; gap: 40px; }
+.crate { display: grid; justify-items: center; gap: 16px; }
+.crate div { display: grid; place-items: center; width: 300px; height: 220px; border-radius: 34px; background: var(--tint); color: var(--on); font: 800 52px/1 var(--mono); }
+.crate b { display: grid; place-items: center; width: 100px; height: 100px; border-radius: 50%; background: var(--code-bg); font: 800 56px/1 var(--mono); }
+.crate.on b { background: #ffd04d; color: #2b1c00; }
+.crate.empty div { border: 6px dashed #6d9bab; background: none; color: #a9c7cb; font-size: 44px; }
+.facts { display: grid; gap: 20px; width: 100%; padding: 40px 50px; border-radius: 40px; background: var(--surface); }
+.facts h3 { font: 800 60px/1.3 var(--title); color: #ffd873; }
+.film .facts p { display: grid; grid-template-columns: 200px 1fr; align-items: center; padding: 14px 26px; border-radius: 22px; background: var(--code-bg); font: 700 46px/1.5 var(--mono); }
+.facts b { color: var(--code-aqua); font-weight: 600; }
+.film .facts .on { background: #ffd04d; color: #2b1c00; }
+.facts .on b { color: inherit; }
+.table { display: grid; gap: 20px; width: 100%; }
+.film .table p { display: grid; grid-template-columns: 90px 1fr 1fr; align-items: center; padding: 28px 44px; border-radius: 28px; background: var(--surface); font: 700 46px/1.4 var(--mono); }
+.table b { color: #ffd873; }
+.guess { display: flex; align-items: center; justify-content: center; gap: 60px; height: 170px; font: 800 74px/1.3 var(--title); }
+.guess b { display: grid; place-items: center; width: 230px; height: 150px; border-radius: 40px; background: #fff; color: #07313d; font: 800 92px/1 var(--mono); }
+.guess span { width: 520px; }
+.guess-list { position: absolute; inset: 150px 200px 200px; display: grid; align-content: center; gap: 36px; }
+.numbers { display: grid; grid-template-columns: repeat(20, 1fr); gap: 8px; width: 1500px; margin-inline: auto; }
+.numbers i { display: grid; place-items: center; height: 84px; border-radius: 14px; background: #4cd9c5; color: #04302b; font: 700 32px/1 var(--mono); font-style: normal; }
+.numbers .out { background: #123c49; color: #2f5c6d; }
+.numbers .middle { background: #ffd04d; color: #2b1c00; }
+.film .count { text-align: center; font: 800 60px/1.4 var(--title); }
+.rule-scene { position: absolute; inset: 140px 110px 190px; display: grid; grid-template-rows: 300px 1fr; gap: 50px; }
+.rule-scene > .panel { align-self: center; justify-self: center; width: 1100px; }
+.uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px; }

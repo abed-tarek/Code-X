@@ -1,0 +1,28 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "many", "before": 0.8, "after": 0.4, "en": "A chat has thousands of messages." },
+    { "id": "nobody", "after": 0.5, "en": "Nobody writes message 1, message 2, message 3, and so on." },
+    { "id": "one", "after": 0.5, "en": "One name can hold them all." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Lists and objects." },
+    { "id": "list", "before": 0.9, "after": 0.6, "en": "A list keeps things in order, in square brackets." },
+    { "id": "zero", "after": 0.6, "en": "And it starts counting at zero. So the first item is number 0.", "sayEn": "And it starts counting at zero. So the first item is number zero." },
+    { "id": "last", "after": 0.6, "en": "With three items, the last one is number 2, not number 3.", "sayEn": "With three items, the last one is number two, not number three." },
+    { "id": "none", "after": 0.9, "en": "Ask for number 10, and you get undefined. Nothing is there.", "sayEn": "Ask for number ten, and you get undefined. Nothing is there." },
+    { "id": "each", "before": 0.9, "after": 0.5, "en": "What does all of this cost? This loop takes the prices one after another." },
+    { "id": "first", "after": 0.4, "en": "20.", "sayEn": "Twenty." },
+    { "id": "second", "after": 0.4, "en": "Plus 5 is 25.", "sayEn": "Plus five is twenty five." },
+    { "id": "third", "after": 0.5, "en": "Plus 10 is 35.", "sayEn": "Plus ten is thirty five." },
+    { "id": "print", "after": 0.9, "en": "No items are left, so we print the total." },
+    { "id": "object", "before": 0.9, "after": 0.5, "en": "An object is different. It describes one thing, with all its facts." },
+    { "id": "dot", "after": 1.0, "en": "Every fact has a name, and you reach it with a dot." },
+    { "id": "both", "before": 0.9, "after": 0.6, "en": "Now put them together: a list of objects." },
+    { "id": "world", "after": 1.0, "en": "Products, messages, songs. Nearly all the data you will meet looks like this." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "A list is for many things, and it starts at zero." },
+    { "id": "sum2", "after": 0.25, "en": "An object is for the facts about one thing." },
+    { "id": "sum3", "after": 0.7, "en": "And together, they describe the world." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and work out what a shopping cart costs." }
+  ]
+}

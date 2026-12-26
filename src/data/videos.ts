@@ -28,6 +28,14 @@ export const originals: Record<string, { en: number; ar?: number }> = {
   'terminal-basics': { en: 2 },
   'read-errors': { en: 1 },
   'search-and-ask': { en: 1 },
+  variables: { en: 1 },
+  types: { en: 1 },
+  conditions: { en: 1 },
+  loops: { en: 1 },
+  functions: { en: 1 },
+  'lists-and-objects': { en: 1 },
+  debugging: { en: 1 },
+  'project-guessing-game': { en: 1 },
 };
 
 /**
