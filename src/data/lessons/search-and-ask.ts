@@ -98,6 +98,7 @@ html img not showing relative path`,
   ],
   exercise: {
     type: 'sort',
+    right: { en: 'That question will get an answer.', ar: 'سؤال كهذا سيحصل على إجابة.' },
     task: { en: 'You are about to ask for help online with a page that shows an error. What belongs in your question?', ar: 'أنت على وشك طلب المساعدة على الإنترنت بشأن صفحة يظهر فيها خطأ. ما الذي يجب أن يكون في سؤالك؟' },
     groups: [
       { en: 'Put it in', ar: 'أضعه' },

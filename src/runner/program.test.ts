@@ -96,7 +96,8 @@ describe('code in lessons', () => {
       const pass = (code: string) => (exercise.type === 'code' ? passes(exercise, code) : passesTyped(exercise, code));
       expect(pass(exercise.solution)).not.toContain(false);
       const marks = exercise.starter.match(/\/\/ \d/g) ?? [];
-      expect(exercise.steps?.en.length ?? 0).toBe(marks.length);
+      // Steps without marks are the rules of the whole task.
+      if (marks.length > 0) expect(exercise.steps?.en.length ?? 0).toBe(marks.length);
       let done: boolean[] = [];
       try {
         done = pass(exercise.starter);

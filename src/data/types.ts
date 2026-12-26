@@ -147,6 +147,15 @@ export interface SortExercise {
   task: Localized;
   groups: [Localized, Localized];
   items: { text: Localized; group: 0 | 1; why: Localized }[];
+  /** Said when everything is in its place. */
+  right: Localized;
+}
+
+/** Answer questions out loud and compare with what a good answer has in it. */
+export interface InterviewExercise {
+  type: 'interview';
+  task: Localized;
+  questions: { ask: Localized; points: Localized<string[]>; answer: Localized }[];
 }
 
 export interface CheckedRun {
@@ -171,7 +180,7 @@ export interface CodeCheck {
 export interface CodeExercise {
   type: 'code';
   task: Localized;
-  /** What to do at the comments `// 1`, `// 2` and so on in the starter. */
+  /** What to do at the comments `// 1`, `// 2` and so on in the starter, or the rules if there are none. */
   steps?: Localized<string[]>;
   starter: string;
   /** Run the program again with other values for one name, to see if it always works. */
@@ -233,7 +242,7 @@ export interface LiveExercise extends LiveSetting {
   save?: true;
 }
 
-export type Exercise = TypedExercise | GitExercise | LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise;
+export type Exercise = TypedExercise | GitExercise | LiveExercise | StyleExercise | CodeExercise | OrderExercise | HtmlExercise | BitsExercise | TerminalExercise | PathsExercise | MistakeExercise | SortExercise | InterviewExercise;
 
 export interface Lesson {
   minutes: number;
