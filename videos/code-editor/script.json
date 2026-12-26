@@ -1,0 +1,31 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "page", "before": 0.8, "after": 0.5, "en": "This is one word in a Word document: Hello." },
+    { "id": "hidden", "after": 0.6, "en": "And this is what the file really holds: fonts, sizes, margins, and somewhere in there, your word." },
+    { "id": "plain", "after": 0.4, "en": "Code has to be plain text: only the characters you typed." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "So, let’s set up a code editor." },
+    { "id": "free", "before": 0.9, "after": 0.5, "en": "We will use Visual Studio Code. It is free, and it works on Windows, Mac and Linux." },
+    { "id": "files", "after": 0.4, "en": "On the left, you see the files of your project." },
+    { "id": "write", "after": 0.6, "en": "In the middle, you write." },
+    { "id": "color", "after": 0.5, "en": "The editor colors your code, so it is easier to read." },
+    { "id": "finish", "after": 1.2, "en": "It finishes long words for you." },
+    { "id": "mark", "after": 1.0, "en": "And it points at mistakes, before you even open the page." },
+    { "id": "one", "before": 0.9, "after": 0.4, "en": "Now, a project is never just one file." },
+    { "id": "parts", "after": 0.6, "en": "There are pages, there are styles, and there are images." },
+    { "id": "folder", "after": 0.5, "en": "So make one folder for each project." },
+    { "id": "open", "after": 0.9, "en": "And always open the whole folder. Then the editor sees everything." },
+    { "id": "change", "before": 0.9, "after": 1.0, "en": "Now look at this. We change Hello to Good morning." },
+    { "id": "old", "after": 0.7, "en": "But the browser still says Hello. Why?" },
+    { "id": "dot", "after": 0.6, "en": "See the dot on the tab? It means: not saved yet." },
+    { "id": "save", "after": 0.8, "en": "Press Control and S. On a Mac, it is Command and S." },
+    { "id": "refresh", "after": 0.8, "en": "Refresh the browser, and there it is." },
+    { "id": "loop", "after": 0.9, "en": "Write, save, refresh. You will do this thousands of times." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "Code is plain text." },
+    { "id": "sum2", "after": 0.25, "en": "Open the whole folder, not one file." },
+    { "id": "sum3", "after": 0.7, "en": "And save before you look." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Put the steps in order, and then do them on your own computer." }
+  ]
+}

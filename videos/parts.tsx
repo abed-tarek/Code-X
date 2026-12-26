@@ -47,7 +47,7 @@ export const summaryScene = (points: Localized[], landmark: LandmarkName, seed: 
 };
 
 /** A small person standing on (0,0). */
-export function Person({ tone, cook = false, skin = '#e8b48a', hair = '#4a2a24' }: { tone: ToneName; cook?: boolean; skin?: string; hair?: string }) {
+export function Person({ tone, cook = false, sad = false, skin = '#e8b48a', hair = '#4a2a24' }: { tone: ToneName; cook?: boolean; sad?: boolean; skin?: string; hair?: string }) {
   return (
     <g>
       <ellipse rx={24} ry={12} fill="#04161d" opacity={0.3} />
@@ -63,7 +63,7 @@ export function Person({ tone, cook = false, skin = '#e8b48a', hair = '#4a2a24' 
         <path d="M-14 -53C-16 -72 16 -72 14 -53C10 -62 -4 -62 -14 -53Z" fill={hair} />
       )}
       <circle cx={-5} cy={-52} r={1.9} fill="#0b2935" /><circle cx={5} cy={-52} r={1.9} fill="#0b2935" />
-      <path d="M-4 -46Q0 -43 4 -46" fill="none" stroke="#0b2935" strokeWidth={1.5} strokeLinecap="round" />
+      <path d={sad ? 'M-4 -44Q0 -48 4 -44' : 'M-4 -46Q0 -43 4 -46'} fill="none" stroke="#0b2935" strokeWidth={1.5} strokeLinecap="round" />
     </g>
   );
 }
