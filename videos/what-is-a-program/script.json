@@ -1,6 +1,6 @@
 {
   "voice": 8,
-  "speed": { "en": 1.0, "ar": 1.0 },
+  "speed": { "en": 1.0, "ar": 1.1 },
   "cues": [
     { "id": "apps", "before": 0.8, "after": 0.3, "en": "Every app on your phone is made from the same simple thing.", "ar": "كل تطبيق على هاتفك مصنوع من الشيء البسيط نفسه.", "sayAr": "كُلُّ تَطْبِيقٍ عَلَى هَاتِفِكَ مَصْنُوعٌ مِنَ الشَّيْءِ البَسِيطِ نَفْسِه." },
     { "id": "inside", "after": 0.5, "en": "Games, music, messages. Inside, they are all lists of instructions.", "ar": "الألعاب والموسيقى والرسائل، كلها في الداخل تعليمات.", "sayAr": "الأَلْعَابُ وَالمُوسِيقَى وَالرَّسَائِل، كُلُّهَا فِي الدَّاخِلِ تَعْلِيمَات." },

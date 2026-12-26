@@ -20,7 +20,7 @@ export const originals: Record<string, Record<Lang, number>> = {
   'what-is-a-program': { en: 2, ar: 3 },
   'how-the-web-works': { en: 2, ar: 3 },
   'inside-a-computer': { en: 2, ar: 3 },
-  'bits-and-files': { en: 2, ar: 3 },
+  'bits-and-files': { en: 2, ar: 2 },
   'jobs-in-software': { en: 2, ar: 3 },
 };
 

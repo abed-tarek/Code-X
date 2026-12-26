@@ -1,6 +1,6 @@
 {
   "voice": 8,
-  "speed": { "en": 1.0, "ar": 1.0 },
+  "speed": { "en": 1.0, "ar": 1.1 },
   "cues": [
     { "id": "keep", "before": 0.8, "after": 0.3, "en": "A computer can keep a poem, a song, and a photo of your cat.", "ar": "يستطيع الحاسوب أن يحفظ قصيدة، وأغنية، وصورة قطتك.", "sayAr": "يَسْتَطِيعُ الحَاسُوبُ أَنْ يَحْفَظَ قَصِيدَة، وَأُغْنِيَة، وَصُورَةَ قِطَّتِك." },
     { "id": "switches", "after": 0.6, "en": "But all it really has is a huge row of tiny switches.", "ar": "لكن كل ما لديه في الحقيقة صف طويل من المفاتيح الصغيرة.", "sayAr": "لَكِنَّ كُلَّ مَا لَدَيْهِ فِي الحَقِيقَةِ صَفٌّ طَوِيلٌ مِنَ المَفَاتِيحِ الصَّغِيرَة." },
@@ -14,7 +14,7 @@
     { "id": "sixty", "after": 0.5, "en": "64 plus 1 is 65.", "ar": "64 زائد 1 يساوي 65.", "sayEn": "Sixty four, plus one, is sixty five.", "sayAr": "أَرْبَعَةٌ وَسِتُّون، زَائِدْ وَاحِد، يُسَاوِي خَمْسَةً وَسِتِّين." },
     { "id": "binary", "after": 0.9, "en": "This way of writing numbers is called binary.", "ar": "هذه الطريقة في كتابة الأعداد اسمها النظام الثنائي.", "sayAr": "هَذِهِ الطَّرِيقَةُ فِي كِتَابَةِ الأَعْدَادِ اسْمُهَا النِّظَامُ الثُّنَائِيّ." },
 
-    { "id": "mean", "before": 0.9, "after": 0.3, "en": "But what does 65 mean? The switches don’t know.", "ar": "لكن ما معنى 65؟ المفاتيح لا تعرف ذلك.", "sayEn": "But what does sixty five mean? The switches don’t know.", "sayAr": "لَكِنْ مَا مَعْنَى خَمْسَةٍ وَسِتِّين؟ المَفَاتِيحُ لَا تَعْرِفُ ذَلِك." },
+    { "id": "mean", "before": 0.9, "after": 0.3, "en": "But what does 65 mean? The switches don’t know.", "ar": "لكن ما معنى 65؟ المفاتيح لا تعرف ذلك.", "sayEn": "But what does sixty five mean? The switches don’t know.", "sayAr": "لَكِنْ، مَا مَعْنَى خَمْسَةٍ وَسِتِّين؟ المَفَاتِيحُ لَا تَعْرِفُ ذَلِك." },
     { "id": "price", "en": "For one program, it’s a price.", "ar": "قد يكون سعرًا في برنامج.", "sayAr": "قَدْ يَكُونُ سِعْرًا فِي بَرْنَامَج." },
     { "id": "letter", "en": "For another, it’s the letter A.", "ar": "وفي برنامج آخر، هو الحرف A.", "sayAr": "وَفِي بَرْنَامَجٍ آخَر، هُوَ الحَرْفُ إِيهْ." },
     { "id": "gray", "after": 0.5, "en": "And for a third, it’s a dark gray dot.", "ar": "وفي برنامج ثالث، هو نقطة رمادية داكنة.", "sayAr": "وَفِي بَرْنَامَجٍ ثَالِث، هُوَ نُقْطَةٌ رَمَادِيَّةٌ دَاكِنَة." },
