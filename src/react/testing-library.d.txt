@@ -1,0 +1,70 @@
+import type { ReactNode } from "react";
+
+type Text = string | RegExp | ((content: string, element: Element | null) => boolean);
+
+export interface RoleOptions {
+  /** What a screen reader calls the element. */
+  name?: Text;
+  level?: number;
+  checked?: boolean;
+  pressed?: boolean;
+  expanded?: boolean;
+  selected?: boolean;
+  hidden?: boolean;
+}
+
+export type Role = "alert" | "article" | "button" | "cell" | "checkbox" | "combobox" | "dialog" | "form" | "heading" | "img" | "link" | "list" | "listitem" | "main" | "navigation" | "option" | "progressbar" | "radio" | "region" | "row" | "searchbox" | "spinbutton" | "status" | "tab" | "table" | "tabpanel" | "textbox" | (string & {});
+
+interface TextOptions { exact?: boolean; selector?: string }
+
+/** get… fails if there isn’t exactly one. query… gives null. find… waits up to a second. …All… gives a list. */
+export interface Queries {
+  getByRole(role: Role, options?: RoleOptions): HTMLElement;
+  getAllByRole(role: Role, options?: RoleOptions): HTMLElement[];
+  queryByRole(role: Role, options?: RoleOptions): HTMLElement | null;
+  queryAllByRole(role: Role, options?: RoleOptions): HTMLElement[];
+  findByRole(role: Role, options?: RoleOptions): Promise<HTMLElement>;
+  findAllByRole(role: Role, options?: RoleOptions): Promise<HTMLElement[]>;
+
+  getByLabelText(text: Text, options?: TextOptions): HTMLElement;
+  getAllByLabelText(text: Text, options?: TextOptions): HTMLElement[];
+  queryByLabelText(text: Text, options?: TextOptions): HTMLElement | null;
+  findByLabelText(text: Text, options?: TextOptions): Promise<HTMLElement>;
+
+  getByText(text: Text, options?: TextOptions): HTMLElement;
+  getAllByText(text: Text, options?: TextOptions): HTMLElement[];
+  queryByText(text: Text, options?: TextOptions): HTMLElement | null;
+  queryAllByText(text: Text, options?: TextOptions): HTMLElement[];
+  findByText(text: Text, options?: TextOptions): Promise<HTMLElement>;
+  findAllByText(text: Text, options?: TextOptions): Promise<HTMLElement[]>;
+
+  getByAltText(text: Text): HTMLElement;
+  queryByAltText(text: Text): HTMLElement | null;
+  getByPlaceholderText(text: Text): HTMLElement;
+  getByDisplayValue(text: Text): HTMLElement;
+  getByTestId(id: string): HTMLElement;
+  queryByTestId(id: string): HTMLElement | null;
+}
+
+/** Looks for things on the page, as a visitor would. */
+export const screen: Queries & {
+  /** Prints the page. */
+  debug(): void;
+};
+
+export interface Rendered extends Queries {
+  container: HTMLElement;
+  rerender(ui: ReactNode): void;
+  unmount(): void;
+}
+
+/** Puts a component on an empty page. */
+export function render(ui: ReactNode): Rendered;
+
+/** Looks only inside one element. */
+export function within(element: HTMLElement): Queries;
+
+/** Tries again until the expectation is met, or a second has passed. */
+export function waitFor<T>(check: () => T | Promise<T>, options?: { timeout?: number }): Promise<T>;
+export function waitForElementToBeRemoved(element: Element | null | (() => Element | null)): Promise<void>;
+export function cleanup(): void;

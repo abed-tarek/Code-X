@@ -1,0 +1,21 @@
+/** Does what a person does, with everything that belongs to it. Always wait for it. */
+export interface User {
+  click(element: Element): Promise<void>;
+  dblClick(element: Element): Promise<void>;
+  /** Clicks the field and presses one key after the other. */
+  type(element: Element, text: string): Promise<void>;
+  clear(element: Element): Promise<void>;
+  selectOptions(element: Element, values: string | string[]): Promise<void>;
+  /** Goes to the next element, like the Tab key. */
+  tab(options?: { shift?: boolean }): Promise<void>;
+  /** Such as "{Enter}" or "{Escape}". */
+  keyboard(keys: string): Promise<void>;
+  hover(element: Element): Promise<void>;
+  unhover(element: Element): Promise<void>;
+}
+
+declare const userEvent: User & {
+  /** A new visitor. */
+  setup(): User;
+};
+export default userEvent;

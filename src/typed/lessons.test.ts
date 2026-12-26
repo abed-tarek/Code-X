@@ -24,9 +24,16 @@ describe('TypeScript in lessons', () => {
     if (!task) return;
     expect(checker.check(task.solution).complaints).toEqual([]);
     expect(task.solution.some(({ code }) => isSilenced(code))).toBe(false);
-    // Starting code in React is a page that works but does too little.
-    const react = exercise.type === 'live' && exercise.react;
-    if (react) expect(checker.check(task.starter).complaints).toEqual([]);
+    if (exercise.type === 'live') {
+      for (const { label, files } of exercise.versions ?? []) {
+        expect(files.some(({ name, code }) => exercise.solution.some((file) => file.name === name && file.code !== code)), label.en).toBe(true);
+        expect(checker.check(exercise.solution.map((file) => files.find(({ name }) => name === file.name) ?? file)).complaints, label.en).toEqual([]);
+      }
+    }
+    // Starting code in React works but does too little. So do the first tests, and
+    // so does code with a mistake that types can't find.
+    const works = exercise.type === 'live' && (exercise.react || exercise.tests || !exercise.types);
+    if (works) expect(checker.check(task.starter).complaints).toEqual([]);
     else expect(checker.check(task.starter).complaints.length).toBeGreaterThan(0);
     for (const check of task.checks) {
       const { label, allows = [], refuses = [] } = check;

@@ -347,6 +347,10 @@ button.tree-row:hover { background: var(--raised); }
 .play figcaption { margin-block-start: 10px; color: var(--muted); font-size: 0.98rem; }
 .play .actions, .practice .code-editor + .actions { margin-block: 12px; }
 .output { padding: 14px 18px; border: 2px solid var(--line); border-radius: 14px; }
+.results { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; text-align: left; }
+.results li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; overflow-wrap: anywhere; }
+.results .passed > span { color: var(--good); }
+.results .failed > span { color: var(--bad); }
 .output > strong { font-size: 0.95rem; }
 .output p { margin: 4px 0 0; }
 .output pre { max-height: 260px; margin: 4px 0 0; font: 500 1rem/1.7 var(--mono); font-variant-ligatures: none; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; }

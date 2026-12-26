@@ -35,6 +35,10 @@ export interface LiveSetting {
   css?: string;
   /** The files are React components in TypeScript. The first one exports the app. */
   react?: true;
+  /** Files such as `price.test.ts` hold tests, which run next to the page. Without React there is no page. */
+  tests?: true;
+  /** Show what an accessibility checker finds on the page. */
+  audit?: true;
   /** A pretend server answers `fetch`, and the student can make it fail. */
   server?: Reply[];
   /** Show what the browser remembers, with a button that loads the page again. */
@@ -219,6 +223,10 @@ export interface LiveExercise extends LiveSetting {
   /** One right answer, with the same files. */
   solution: SourceFile[];
   checks: ({ label: Localized } & LiveCheck)[];
+  /** How many tests the student has to write at least. All of them have to pass. */
+  least?: number;
+  /** Other versions of the files, which the student's tests have to accept or notice. */
+  versions?: { label: Localized; files: SourceFile[]; passes: boolean }[];
   /** Only for TypeScript files. */
   types?: ({ label: Localized } & TypeCheck)[];
   /** Offer the finished page as a file. Only for a single JavaScript file. */
