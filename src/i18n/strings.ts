@@ -101,6 +101,7 @@ export const strings = {
   videoTitle: s('Watch the video', 'شاهد الفيديو'),
   videoSecondTitle: s('Another explanation, from YouTube', 'شرح آخر من YouTube'),
   codexTitle: s('Watch the Code-X video', 'شاهد فيديو Code-X'),
+  codexEnglish: s('In English', 'بالإنجليزية، مع نص مكتوب على الشاشة'),
   codexBy: s('Made for this lesson, with an AI voice', 'صُنع لهذا الدرس، بصوت مولَّد بالذكاء الاصطناعي'),
   viewLabel: s('Show in lessons', 'ما يظهر في الدروس'),
   viewAll: s('Everything', 'كل شيء'),

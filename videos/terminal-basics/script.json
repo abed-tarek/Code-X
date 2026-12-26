@@ -1,0 +1,31 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "movie", "before": 0.8, "after": 0.4, "en": "In films, hackers type green text on a black screen." },
+    { "id": "calm", "after": 0.5, "en": "That screen is called the terminal. And it is far less scary than it looks." },
+    { "id": "talk", "after": 0.5, "en": "You type one line, and the computer answers." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Your first terminal commands." },
+    { "id": "inside", "before": 0.9, "after": 0.6, "en": "The terminal is always standing inside one folder. That is the whole secret." },
+    { "id": "pwd", "after": 1.0, "en": "pwd asks: where am I?", "sayEn": "P, W, D asks: where am I?" },
+    { "id": "ls", "after": 1.0, "en": "ls asks: what is here?", "sayEn": "L S asks: what is here?" },
+    { "id": "cd", "after": 1.0, "en": "cd goes into a folder. Here, into projects.", "sayEn": "C D goes into a folder. Here, into projects." },
+    { "id": "look", "after": 0.8, "en": "Look around again. Now you see other things, because you are somewhere else." },
+    { "id": "up", "after": 1.2, "en": "And cd with two dots goes back up.", "sayEn": "And C D, with two dots, goes back up." },
+    { "id": "make", "before": 0.9, "after": 0.4, "en": "Now let’s make something." },
+    { "id": "mkdir", "after": 0.9, "en": "mkdir makes a new folder.", "sayEn": "Make dir makes a new folder." },
+    { "id": "touch", "after": 0.9, "en": "touch makes a new, empty file." },
+    { "id": "mv", "after": 1.1, "en": "mv moves it. Here, into the new folder.", "sayEn": "M V moves it. Here, into the new folder." },
+    { "id": "rm", "after": 0.9, "en": "And rm deletes. Be careful with this one.", "sayEn": "And R M deletes. Be careful with this one." },
+    { "id": "gone", "after": 0.9, "en": "There is no recycle bin. What it deletes is gone." },
+    { "id": "tab", "before": 0.9, "after": 1.0, "en": "Two keys save you a lot of typing. Write the first letters of a name, and press Tab." },
+    { "id": "done", "after": 0.5, "en": "The terminal finishes the word, without spelling mistakes." },
+    { "id": "arrow", "after": 1.1, "en": "And the up arrow brings back your last command." },
+    { "id": "lost", "after": 1.6, "en": "If you get lost, ask again: where am I, and what is here?" },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "You are always inside a folder." },
+    { "id": "sum2", "after": 0.25, "en": "ls looks around, and cd moves you.", "sayEn": "L S looks around, and C D moves you." },
+    { "id": "sum3", "after": 0.7, "en": "And read an rm line twice before you press Enter.", "sayEn": "And read an R M line twice, before you press Enter." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Start a new website in the practice terminal. You can’t break anything there." }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "runs", "before": 0.8, "after": 0.6, "en": "The program runs. There is no error. And the answer is wrong." },
+    { "id": "quiet", "after": 0.5, "en": "That is a quiet bug. To find it, you have to work like a detective." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Finding and fixing bugs." },
+    { "id": "method", "before": 0.9, "after": 0.3, "en": "Good detectives follow a method." },
+    { "id": "again", "after": 0.4, "en": "First, make it happen again, with an example that is as small as possible." },
+    { "id": "expect", "after": 0.4, "en": "Then, say what you expected." },
+    { "id": "look", "after": 0.8, "en": "And then, look inside." },
+    { "id": "case", "before": 0.9, "after": 0.5, "en": "Here is our case. We want the largest number in this list. That is minus 2.", "sayEn": "Here is our case. We want the largest number in this list. That is minus two." },
+    { "id": "got", "after": 0.5, "en": "But the program says 0.", "sayEn": "But the program says zero." },
+    { "id": "print", "after": 0.6, "en": "So we print what happens in every round." },
+    { "id": "one", "after": 0.5, "en": "Minus 5 is not more than 0. Nothing changes.", "sayEn": "Minus five is not more than zero. Nothing changes." },
+    { "id": "two", "after": 0.5, "en": "Minus 2 is not more than 0 either.", "sayEn": "Minus two is not more than zero either." },
+    { "id": "cause", "after": 0.6, "en": "So the loop is fine. The bug is up here: 0 is not even in the list.", "sayEn": "So the loop is fine. The bug is up here: zero is not even in the list." },
+    { "id": "fix", "after": 1.0, "en": "We start with the first number instead. And now, it says minus 2.", "sayEn": "We start with the first number instead. And now, it says minus two." },
+    { "id": "friends", "before": 0.9, "after": 0.3, "en": "You will meet the same bugs again and again." },
+    { "id": "off", "after": 0.3, "en": "Counting one too far, or one too few." },
+    { "id": "spell", "after": 0.3, "en": "A name with a spelling mistake." },
+    { "id": "text", "after": 0.3, "en": "Text, where a number should be." },
+    { "id": "return", "after": 0.9, "en": "And a missing return." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "Make the bug happen again." },
+    { "id": "sum2", "after": 0.25, "en": "Say what you expected, and look inside." },
+    { "id": "sum3", "after": 0.7, "en": "And change one thing at a time." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. The program in the exercise has three bugs. Find them all." }
+  ]
+}

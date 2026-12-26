@@ -1,0 +1,28 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "red", "before": 0.8, "after": 0.5, "en": "You run your program, and you see red text." },
+    { "id": "fail", "after": 0.5, "en": "A beginner thinks: I failed." },
+    { "id": "pro", "after": 0.5, "en": "A professional thinks: good, now I know where to look." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "How to read an error message." },
+    { "id": "apart", "before": 0.9, "after": 0.6, "en": "Here is a real one. Let’s take it apart." },
+    { "id": "kind", "after": 0.5, "en": "First comes the kind. A ReferenceError means: this name does not exist.", "sayEn": "First comes the kind. A reference error means: this name does not exist." },
+    { "id": "what", "after": 0.5, "en": "Then, what exactly. The name is t-o-t-l.", "sayEn": "Then, what exactly. The name is: T, O, T, L." },
+    { "id": "where", "after": 0.8, "en": "And at the end, the place: the file cart.js, line 12.", "sayEn": "And at the end, the place: the file cart dot J S, line twelve." },
+    { "id": "go", "before": 0.9, "after": 0.6, "en": "So we open the file, and go to line 12.", "sayEn": "So we open the file, and go to line twelve." },
+    { "id": "see", "after": 0.6, "en": "And there it is. One letter is missing." },
+    { "id": "fix", "after": 0.9, "en": "We write total, run it again, and it works." },
+    { "id": "but", "before": 0.9, "after": 0.5, "en": "Sometimes, the line in the message looks perfect." },
+    { "id": "two", "after": 0.5, "en": "This error points at line 2. And line 2 is fine.", "sayEn": "This error points at line two. And line two is fine." },
+    { "id": "above", "after": 0.6, "en": "So look above it. In line 1, the list opens, but it never closes.", "sayEn": "So look above it. In line one, the list opens, but it never closes." },
+    { "id": "stuck", "after": 0.9, "en": "The message says where the computer got stuck. The cause can be earlier." },
+    { "id": "many", "before": 0.9, "after": 0.5, "en": "And what if you get eight errors at once? Start with the first one." },
+    { "id": "fall", "after": 1.2, "en": "One mistake can cause all the others. Fix it, run again, and most of them disappear." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "Read the whole message, slowly." },
+    { "id": "sum2", "after": 0.25, "en": "Go to the line, and then look above it." },
+    { "id": "sum3", "after": 0.7, "en": "And change one thing at a time." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Read three real messages in the exercise, and find the line to fix." }
+  ]
+}

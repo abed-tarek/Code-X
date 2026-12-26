@@ -1,0 +1,29 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "board", "before": 0.8, "after": 0.4, "en": "Write one hundred times: I will not talk in class." },
+    { "id": "long", "after": 0.4, "en": "For you, that is a long afternoon." },
+    { "id": "three", "after": 0.5, "en": "For a computer, it is three short lines." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Repeating work with loops." },
+    { "id": "parts", "before": 0.9, "after": 0.4, "en": "A for loop has three parts." },
+    { "id": "from", "after": 0.4, "en": "Where do we start? At 1.", "sayEn": "Where do we start? At one." },
+    { "id": "until", "after": 0.4, "en": "How long do we go on? As long as i is 3 or less.", "sayEn": "How long do we go on? As long as I, is three or less." },
+    { "id": "step", "after": 0.8, "en": "And what happens after each round? i goes up by one.", "sayEn": "And what happens after each round? I, goes up by one." },
+    { "id": "zero", "before": 0.9, "after": 0.5, "en": "Let’s add some numbers. The sum starts at 0.", "sayEn": "Let’s add some numbers. The sum starts at zero." },
+    { "id": "one", "after": 0.6, "en": "First round. i is 1, so the sum is 1.", "sayEn": "First round. I is one, so the sum is one." },
+    { "id": "two", "after": 0.6, "en": "Second round. i is 2, so the sum is 3.", "sayEn": "Second round. I is two, so the sum is three." },
+    { "id": "third", "after": 0.6, "en": "Third round. i is 3, so the sum is 6.", "sayEn": "Third round. I is three, so the sum is six." },
+    { "id": "stop", "after": 0.5, "en": "Now i is 4. That is too much, so the loop ends.", "sayEn": "Now, I is four. That is too much, so the loop ends." },
+    { "id": "print", "after": 0.6, "en": "And we print 6.", "sayEn": "And we print six." },
+    { "id": "big", "after": 1.0, "en": "Change one number, and it does a thousand rounds. You don’t even have to wait." },
+    { "id": "endless", "before": 0.9, "after": 0.6, "en": "But be careful. What if nothing changes in the loop?" },
+    { "id": "forever", "after": 0.8, "en": "Then the answer is always yes, and the loop never ends." },
+    { "id": "fix", "after": 1.0, "en": "So something in every round must bring you closer to the end." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "A loop repeats your lines." },
+    { "id": "sum2", "after": 0.25, "en": "Start, how long, and what happens after each round." },
+    { "id": "sum3", "after": 0.7, "en": "And make sure that it ends." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and write the countdown for a rocket." }
+  ]
+}

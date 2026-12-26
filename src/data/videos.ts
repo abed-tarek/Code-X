@@ -15,14 +15,34 @@ const elzero = (id: string, minutes: number, title: string) => video(id, minutes
 /**
  * The videos made for Code-X, with their minutes in each language. The files are
  * public/videos/<lesson>-<language>.mp4 and .jpg, made by the tools in videos/.
+ * New ones start in English only.
  */
-export const originals: Record<string, Record<Lang, number>> = {
+export const originals: Record<string, { en: number; ar?: number }> = {
   'what-is-a-program': { en: 2, ar: 3 },
   'how-the-web-works': { en: 2, ar: 3 },
   'inside-a-computer': { en: 2, ar: 3 },
   'bits-and-files': { en: 2, ar: 2 },
   'jobs-in-software': { en: 2, ar: 3 },
+  'code-editor': { en: 2 },
+  'files-and-folders': { en: 2 },
+  'terminal-basics': { en: 2 },
+  'read-errors': { en: 1 },
+  'search-and-ask': { en: 1 },
+  variables: { en: 1 },
+  types: { en: 1 },
+  conditions: { en: 1 },
+  loops: { en: 1 },
+  functions: { en: 1 },
+  'lists-and-objects': { en: 1 },
+  debugging: { en: 1 },
+  'project-guessing-game': { en: 1 },
 };
+
+/**
+ * The Arabic voice comes from ElevenLabs. Its free plan asks for this name in the
+ * title of each video, and does not allow use in anything that earns money.
+ */
+export const arabicVoice = 'elevenlabs.io';
 
 /** One YouTube video for each written lesson, in each language. */
 export const videos: Record<string, Record<Lang, Video>> = {
