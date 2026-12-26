@@ -1,0 +1,38 @@
+import type { ReactNode, AnchorHTMLAttributes, CSSProperties } from "react";
+
+export interface Location { pathname: string; search: string; hash: string; state: unknown; key: string }
+
+/** Wraps the whole app, and keeps it in step with the address. */
+export function BrowserRouter(props: { children?: ReactNode }): ReactNode;
+
+/** Shows the first Route that fits the address. */
+export function Routes(props: { children?: ReactNode }): ReactNode;
+
+/** What to show at an address. A part such as `:id` fits anything. */
+export function Route(props: { path?: string; index?: boolean; element?: ReactNode; children?: ReactNode }): ReactNode;
+
+export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> { to: string; replace?: boolean; state?: unknown }
+
+/** A link inside the app, which doesn't load the page again. */
+export function Link(props: LinkProps): ReactNode;
+
+/** A Link that knows whether it leads to the page you are on. */
+export function NavLink(props: Omit<LinkProps, "className" | "style"> & {
+  end?: boolean;
+  className?: string | ((state: { isActive: boolean }) => string | undefined);
+  style?: CSSProperties | ((state: { isActive: boolean }) => CSSProperties | undefined);
+}): ReactNode;
+
+/** The place in a layout where the inner page appears. */
+export function Outlet(): ReactNode;
+
+/** The parts of the address that a path such as `/products/:id` names. */
+export function useParams<Key extends string = string>(): { readonly [name in Key]?: string };
+
+/** A function that goes to another address, or some steps back. */
+export function useNavigate(): { (to: string, options?: { replace?: boolean; state?: unknown }): void; (steps: number): void };
+
+export function useLocation(): Location;
+
+/** What stands after the question mark in the address, and a function to change it. */
+export function useSearchParams(): [URLSearchParams, (next: URLSearchParams | Record<string, string>) => void];

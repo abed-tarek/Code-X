@@ -108,7 +108,7 @@ export function TypedEditor({ files, open, complaints, label, problemLine, onRun
     <>
       <CodeEditor
         value={file.code}
-        language="typescript"
+        language={file.name.endsWith('x') ? 'tsx' : 'typescript'}
         label={label}
         problemLine={problemLine}
         marks={complaints.filter((item) => item.file === file.name).map((item) => {

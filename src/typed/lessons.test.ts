@@ -15,16 +15,19 @@ describe('TypeScript in lessons', () => {
     const { blocks, exercise } = await loadLesson(id);
     for (const block of blocks) {
       if (block.type === 'typed') expect(checker.check(app(block.code)).complaints.map(({ code }) => code), block.code).toEqual(block.complaints ?? []);
-      if (block.type === 'live' && block.files[0].name.endsWith('.ts')) expect(checker.check(block.files).complaints).toEqual([]);
+      if (block.type === 'live' && block.files[0].name.match(/\.tsx?$/)) expect(checker.check(block.files).complaints).toEqual([]);
     }
 
     const task = exercise.type === 'typed'
       ? { starter: app(exercise.starter), solution: app(exercise.solution), checks: exercise.checks }
-      : exercise.type === 'live' && exercise.files[0].name.endsWith('.ts') && { starter: exercise.files, solution: exercise.solution, checks: exercise.types ?? [] };
+      : exercise.type === 'live' && exercise.files[0].name.match(/\.tsx?$/) && { starter: exercise.files, solution: exercise.solution, checks: exercise.types ?? [] };
     if (!task) return;
     expect(checker.check(task.solution).complaints).toEqual([]);
     expect(task.solution.some(({ code }) => isSilenced(code))).toBe(false);
-    expect(checker.check(task.starter).complaints.length).toBeGreaterThan(0);
+    // Starting code in React is a page that works but does too little.
+    const react = exercise.type === 'live' && exercise.react;
+    if (react) expect(checker.check(task.starter).complaints).toEqual([]);
+    else expect(checker.check(task.starter).complaints.length).toBeGreaterThan(0);
     for (const check of task.checks) {
       const { label, allows = [], refuses = [] } = check;
       if (refuses.length > 0) expect(allows.length, label.en).toBeGreaterThan(0);

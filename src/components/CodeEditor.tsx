@@ -2,7 +2,7 @@ import { Highlight } from 'prism-react-renderer';
 import type { KeyboardEvent } from 'react';
 import { codeTheme } from './CodeBlock';
 
-type Language = 'javascript' | 'typescript' | 'markup' | 'css' | 'text';
+type Language = 'javascript' | 'typescript' | 'tsx' | 'markup' | 'css' | 'text';
 
 /** A piece of a line to underline. Lines count from 1, columns from 0. */
 export interface Mark {
@@ -15,6 +15,7 @@ export interface Mark {
 const opens: Record<Language, RegExp> = {
   javascript: /[{[(]\s*$/,
   typescript: /[{[(]\s*$/,
+  tsx: /([{[(]|<[A-Za-z][^<>]*[^/<>]>|<\w>|<>)\s*$/,
   css: /\{\s*$/,
   text: /(?!)/,
   markup: /<(?!br\b|hr\b|img\b|input\b|link\b|meta\b)[a-z][^<>]*>\s*$/i,
@@ -45,7 +46,7 @@ export function CodeEditor({ value, onChange, onRun, label, language = 'javascri
   /** Tells where in the text the student is. */
   onCaret?: (position: number) => void;
 }) {
-  const whole = language === 'javascript' || language === 'typescript';
+  const whole = ['javascript', 'typescript', 'tsx'].includes(language);
   return (
     <div className={whole ? 'code-editor' : 'code-editor wraps'} dir="ltr">
       <div>

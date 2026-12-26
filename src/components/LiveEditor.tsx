@@ -24,8 +24,9 @@ interface Told {
 const silent: Told = { lines: [] };
 
 /** The page with the files as they were when it was last started. */
-function LivePageView({ html, css, server, storage, files, round, stale, onTold }: Omit<LiveSetting, 'html'> & {
+function LivePageView({ html, css, react, server, storage, files, round, stale, onTold }: Omit<LiveSetting, 'html' | 'react'> & {
   html: string;
+  react?: string;
   files: SourceFile[];
   /** Goes up each time the student starts the page. */
   round: number;
@@ -45,7 +46,7 @@ function LivePageView({ html, css, server, storage, files, round, stale, onTold 
 
   const run = useMemo(newNonce, [html, css, files, round, trouble, reloads, lang]);
   const page = useMemo(
-    () => (missingFile(files) ? '' : buildLive({ html, css, files, lang }, { run, server, trouble, stored: memory.current })),
+    () => (missingFile(files) ? '' : buildLive({ html, css, files, lang, react }, { run, server, trouble, stored: memory.current })),
     // A new run stands for every change that matters.
     [run],
   );
@@ -146,8 +147,12 @@ function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: 
   const { t, l } = useI18n();
   const [files, setFiles] = useState(original);
   // Files in TypeScript lose their types before the page can use them.
-  const typed = original[0].name.endsWith('.ts');
+  const typed = original[0].name.match(/\.tsx?$/) !== null;
   const types = useTypes(files, typed);
+  const [script, setScript] = useState<string>();
+  useEffect(() => {
+    if (setting.react) void import('virtual:react-bundle').then((loaded) => setScript(loaded.default), () => {});
+  }, [setting.react]);
   const [started, setStarted] = useState<{ from: SourceFile[]; files: SourceFile[] } | null>(typed ? null : { from: original, files: original });
   const [round, setRound] = useState(0);
   const [open, setOpen] = useState(0);
@@ -185,10 +190,12 @@ function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: 
     return (
       <div className={typed ? 'editor typed' : 'editor'}>
         <div>
-          <details className="page-html">
-            <summary>{t('styleHtml')}</summary>
-            <CodeBlock code={html} language="markup" />
-          </details>
+          {!setting.react && (
+            <details className="page-html">
+              <summary>{t('styleHtml')}</summary>
+              <CodeBlock code={html} language="markup" />
+            </details>
+          )}
           {files.length > 1 && (
             <div className="choices files" role="group" aria-label={t('liveFiles')} dir="ltr">
               {files.map(({ name }, i) => (
@@ -199,7 +206,7 @@ function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: 
           {typed ? <TypedEditor files={files} open={open} complaints={types.complaints} {...editor} /> : <CodeEditor value={file.code} {...editor} />}
         </div>
         <div>
-          {started ? <LivePageView {...setting} html={html} files={started.files} round={round} stale={stale} onTold={setTold} /> : <p role="status">{t(types.failed ? 'typedFailed' : 'typedLoading')}</p>}
+          {started && (!setting.react || script) ? <LivePageView {...setting} react={script} html={html} files={started.files} round={round} stale={stale} onTold={setTold} /> : <p role="status">{t(types.failed ? 'typedFailed' : 'typedLoading')}</p>}
         </div>
       </div>
     );
@@ -210,7 +217,7 @@ function useLiveEditor(setting: LiveSetting, original: SourceFile[], onChange?: 
       <Console told={stale ? silent : told} several={files.length > 1} />
     </>
   );
-  return { files, start, view, html, output, typed };
+  return { files, start, view, html, output, typed, script };
 }
 
 /** An example page whose JavaScript can be changed. */
@@ -241,8 +248,8 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
   const [shown, setShown] = useState(false);
   const [solved, setSolved] = useState(false);
   const newest = useRef(0);
-  const { css, server, storage, types = [] } = exercise;
-  const { files, start, view, html, output, typed } = useLiveEditor({ html: exercise.html, css, server, storage }, exercise.files, () => {
+  const { css, server, storage, react, types = [] } = exercise;
+  const { files, start, view, html, output, typed, script } = useLiveEditor({ html: exercise.html, css, server, storage, react }, exercise.files, () => {
     // Answers about older code no longer count.
     newest.current += 1;
     setChecking(false);
@@ -254,7 +261,7 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
     let now: boolean[] = [];
     try {
       const { js, complaints } = await start();
-      const source = { html, css, files: js, lang };
+      const source = { html, css, files: js, lang, react: script };
       const works = missingFile(files) ? [] : await Promise.all(exercise.checks.map((item) => checkLive(source, item, server)));
       now = typed ? [complaints.length === 0 && !files.some(({ code }) => isSilenced(code)), ...(await checkTypes(files, types)), ...works] : works;
     } catch {
@@ -281,7 +288,7 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
       )}
       {view(() => void check())}
       <div className="actions">
-        <button type="button" className="button" disabled={checking} onClick={() => void check()}>{t('codeCheck')}</button>
+        <button type="button" className="button" disabled={checking || (react && !script)} onClick={() => void check()}>{t('codeCheck')}</button>
         {files !== exercise.files && (
           <button
             type="button"
@@ -305,7 +312,7 @@ export function LiveTask({ exercise, onDone }: { exercise: LiveExercise; onDone:
         {tries >= TRIES && !solved && <button type="button" className="button quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{t('codeShow')}</button>}
       </div>
       {shown && exercise.solution.map(({ name, code }, i) => (
-        <CodeBlock key={name} code={exercise.solution.length > 1 ? `// ${name}\n${code}` : code} language={typed ? 'typescript' : 'javascript'} caption={i === exercise.solution.length - 1 ? t('codeShown') : undefined} />
+        <CodeBlock key={name} code={exercise.solution.length > 1 ? `// ${name}\n${code}` : code} language={react ? 'tsx' : typed ? 'typescript' : 'javascript'} caption={i === exercise.solution.length - 1 ? t('codeShown') : undefined} />
       ))}
     </>
   );

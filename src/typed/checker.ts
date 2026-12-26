@@ -23,8 +23,11 @@ export interface Checked {
   js: SourceFile[];
 }
 
-/** The descriptions of what the browser and the language offer, by file name. */
+/** The descriptions of what the browser, the language and React offer, by path. */
 export type Library = Record<string, string>;
+
+/** Where the descriptions of the language itself are. */
+export const LIB = '/lib/';
 
 const options: ts.CompilerOptions = {
   strict: true,
@@ -33,13 +36,12 @@ const options: ts.CompilerOptions = {
   moduleResolution: ts.ModuleResolutionKind.Bundler,
   // Every file is a module, so that its names are its own.
   moduleDetection: ts.ModuleDetectionKind.Force,
+  jsx: ts.JsxEmit.ReactJSX,
   allowImportingTsExtensions: true,
   sourceMap: true,
   lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'],
   types: [],
 };
-
-const LIB = '/lib/';
 
 /** A longer message continues on lines of its own, from the general to the exact. */
 const textOf = (message: string | ts.DiagnosticMessageChain) => ts.flattenDiagnosticMessageText(message, '\n');
@@ -48,7 +50,7 @@ export function createChecker(library: Library) {
   let files = new Map<string, { version: number; code: string }>();
   let version = 0;
 
-  const read = (path: string) => (path.startsWith(LIB) ? library[path.slice(LIB.length)] : files.get(path.slice(1))?.code);
+  const read = (path: string) => library[path] ?? files.get(path.slice(1))?.code;
   const service = ts.createLanguageService({
     getCompilationSettings: () => options,
     getScriptFileNames: () => [...files.keys()].map((name) => `/${name}`),

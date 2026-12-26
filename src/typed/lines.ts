@@ -26,14 +26,21 @@ export function keepLines(js: string, mappings: string): string {
   const out: string[] = [];
   const maps = mappings.split(';');
   let source = 0;
+  // What the compiler adds at the top, such as an import, has no line of its own.
+  let added = '';
   js.replace(/^export \{\};$/m, '').replace(/\n?\/\/# sourceMappingURL=.*\s*$/, '').split('\n').forEach((line, i) => {
     let first: number | undefined;
     for (const piece of (maps[i] ?? '').split(',').filter(Boolean)) {
       source += numbers(piece)[2] ?? 0;
       first ??= source;
     }
+    if (first === undefined && out.length === 0) {
+      added += line && `${line} `;
+      return;
+    }
     while (first !== undefined && out.length < first) out.push('');
     out.push(line);
   });
+  out[0] = added + (out[0] ?? '');
   return out.join('\n');
 }
