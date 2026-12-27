@@ -1,0 +1,29 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "juice", "before": 0.8, "after": 0.5, "en": "Put oranges into a juicer, and juice comes out." },
+    { "id": "inside", "after": 0.4, "en": "You don’t have to think about what happens inside." },
+    { "id": "machine", "after": 0.4, "en": "In a program, you can build machines like this yourself." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Functions: steps you can use again." },
+    { "id": "write", "before": 0.9, "after": 0.5, "en": "This function is called add. It takes two values, a and b.", "sayEn": "This function is called: add. It takes two values: A, and B." },
+    { "id": "plan", "after": 0.5, "en": "Nothing has happened yet. This is only the plan of the machine." },
+    { "id": "call", "after": 0.5, "en": "Here, we call it, with 20 and 5.", "sayEn": "Here, we call it, with twenty and five." },
+    { "id": "into", "after": 0.5, "en": "So a is 20, and b is 5.", "sayEn": "So A is twenty, and B is five." },
+    { "id": "work", "after": 0.5, "en": "Inside, it works out the sum: 25.", "sayEn": "Inside, it works out the sum: twenty five." },
+    { "id": "out", "after": 0.7, "en": "Return sends the result out, and it lands in total." },
+    { "id": "print", "after": 0.8, "en": "And we print it." },
+    { "id": "mix", "before": 0.9, "after": 0.3, "en": "Many beginners mix up two things." },
+    { "id": "log", "after": 0.4, "en": "console.log shows a value to you.", "sayEn": "Console dot log shows a value to you." },
+    { "id": "return", "after": 0.6, "en": "Return gives a value to the program, so it can go on working with it." },
+    { "id": "without", "after": 0.9, "en": "Without return, the machine runs, but nothing comes out. You get undefined." },
+    { "id": "why", "before": 0.9, "after": 0.3, "en": "And why do we do all this?" },
+    { "id": "once", "after": 0.6, "en": "Because you write a rule once, and use it everywhere." },
+    { "id": "change", "after": 1.2, "en": "And when the rule changes, you change it in one place." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "A function is a set of steps with a name." },
+    { "id": "sum2", "after": 0.25, "en": "It only runs when you call it." },
+    { "id": "sum3", "after": 0.7, "en": "And return sends the result out." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and write three small functions for a shop." }
+  ]
+}

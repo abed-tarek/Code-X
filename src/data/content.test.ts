@@ -57,8 +57,8 @@ describe('content', () => {
 });
 
 describe('the videos', () => {
-  it('made for Code-X have a film and a picture in both languages', () => {
-    const files = Object.keys(originals).flatMap((id) => ['en', 'ar'].flatMap((lang) => [`${id}-${lang}.jpg`, `${id}-${lang}.mp4`]));
+  it('made for Code-X have a film and a picture in each of their languages', () => {
+    const files = Object.entries(originals).flatMap(([id, minutes]) => Object.keys(minutes).flatMap((lang) => [`${id}-${lang}.jpg`, `${id}-${lang}.mp4`]));
     expect(Object.keys(originals).filter((id) => !writtenLessonIds.has(id))).toEqual([]);
     expect(Object.keys(import.meta.glob('/public/videos/*')).map((path) => path.split('/').pop()).sort()).toEqual(files.sort());
   });

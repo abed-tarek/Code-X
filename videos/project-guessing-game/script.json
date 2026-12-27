@@ -1,0 +1,32 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "game", "before": 0.8, "after": 0.5, "en": "Let’s build a game. The computer thinks of a number from 1 to 100, and you have to find it.", "sayEn": "Let’s build a game. The computer thinks of a number from one to one hundred, and you have to find it." },
+    { "id": "try1", "after": 0.5, "en": "50? Too low.", "sayEn": "Fifty? Too low." },
+    { "id": "try2", "after": 0.5, "en": "75? Too high.", "sayEn": "Seventy five? Too high." },
+    { "id": "try3", "after": 0.7, "en": "63? That’s it!", "sayEn": "Sixty three? That’s it!" },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Project: a number guessing game." },
+    { "id": "plan", "before": 0.9, "after": 0.4, "en": "Professionals don’t start with code. They cut the problem into small pieces." },
+    { "id": "p1", "after": 0.3, "en": "First: choose a secret number." },
+    { "id": "p2", "after": 0.3, "en": "Second: compare a guess with it, and answer." },
+    { "id": "p3", "after": 0.8, "en": "Third: repeat, until the guess is right." },
+    { "id": "random", "before": 0.9, "after": 0.6, "en": "How does a computer choose? Math.random gives a number between 0 and 1.", "sayEn": "How does a computer choose? Math dot random gives a number between zero and one." },
+    { "id": "times", "after": 0.5, "en": "Times 100. Now it is between 0 and 100.", "sayEn": "Times one hundred. Now it is between zero and one hundred." },
+    { "id": "floor", "after": 0.5, "en": "Math.floor cuts off everything after the dot.", "sayEn": "Math dot floor cuts off everything after the dot." },
+    { "id": "plus", "after": 0.9, "en": "And plus 1, because we want 1 to 100, and not 0 to 99.", "sayEn": "And plus one, because we want one to one hundred, and not zero to ninety nine." },
+    { "id": "answer", "before": 0.9, "after": 0.4, "en": "The answer is a function. It gets the guess and the secret." },
+    { "id": "a1", "after": 0.4, "en": "First: is this guess allowed at all?" },
+    { "id": "a2", "after": 0.3, "en": "Then: is it too low?" },
+    { "id": "a3", "after": 0.3, "en": "Is it too high?" },
+    { "id": "a4", "after": 0.9, "en": "And if nothing else is true, only one thing is left. It is right." },
+    { "id": "tip", "before": 0.9, "after": 0.5, "en": "And here is a tip for playing. Always guess the middle." },
+    { "id": "half", "after": 0.8, "en": "Every answer throws away half of the numbers." },
+    { "id": "seven", "after": 0.9, "en": "So seven guesses are always enough." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "Cut the problem into small pieces." },
+    { "id": "sum2", "after": 0.25, "en": "Solve and test one piece at a time." },
+    { "id": "sum3", "after": 0.7, "en": "And guess the middle." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Write the answer function, and then play your own game." }
+  ]
+}

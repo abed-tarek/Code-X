@@ -1,0 +1,28 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "game", "before": 0.8, "after": 0.4, "en": "You play a game, and it knows your score." },
+    { "id": "shop", "after": 0.4, "en": "A shop knows the price, and a chat knows your name." },
+    { "id": "how", "after": 0.4, "en": "How does a program remember things?" },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "With variables." },
+    { "id": "box", "before": 0.9, "after": 0.4, "en": "A variable is a name for a value. Think of a box with a label on it." },
+    { "id": "in", "after": 0.8, "en": "You put a value in, and from then on, you use the label." },
+    { "id": "make", "before": 0.9, "after": 0.6, "en": "Let creates a new name, score, and puts 0 in it.", "sayEn": "Let, creates a new name, score, and puts zero in it." },
+    { "id": "replace", "after": 0.6, "en": "There is no let this time, because the name already exists. The 0 is replaced by 10.", "sayEn": "There is no \"let\" this time, because the name already exists. The zero is replaced by ten." },
+    { "id": "add", "after": 0.8, "en": "Here, the right side comes first: 10 plus 5. Then the result goes into the box.", "sayEn": "Here, the right side comes first: ten plus five. Then the result goes into the box." },
+    { "id": "print", "after": 0.6, "en": "And console.log prints what is in it: 15.", "sayEn": "And console dot log prints what is in it: fifteen." },
+    { "id": "equals", "after": 0.9, "en": "So in code, this sign does not mean equal. It means: put this into." },
+    { "id": "words", "before": 0.9, "after": 0.3, "en": "There are two ways to create a name." },
+    { "id": "let", "after": 0.4, "en": "Let is for a value that will change, like a score." },
+    { "id": "const", "after": 0.5, "en": "Const is for a value that stays. If you try to replace it, you get an error, and that protects you." },
+    { "id": "start", "after": 0.8, "en": "So start with const, and use let when you need to change something." },
+    { "id": "quotes", "before": 0.9, "after": 0.5, "en": "One more thing. With quotes, the computer prints the word." },
+    { "id": "without", "after": 0.9, "en": "Without quotes, it looks inside the box." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "A variable is a name for a value." },
+    { "id": "sum2", "after": 0.25, "en": "One equals sign means: put this into." },
+    { "id": "sum3", "after": 0.7, "en": "And start with const." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and write the end of a receipt." }
+  ]
+}

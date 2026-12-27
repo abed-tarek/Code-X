@@ -1,0 +1,32 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "stuck", "before": 0.8, "after": 0.6, "en": "You are stuck, so you search for: my button is weird, help." },
+    { "id": "nothing", "after": 0.5, "en": "And nothing useful comes back." },
+    { "id": "skill", "after": 0.4, "en": "Finding answers is a skill, and you can learn it." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Search well, and ask good questions." },
+    { "id": "page", "before": 0.9, "after": 0.5, "en": "Imagine the page that would help you. Which words are written on it?" },
+    { "id": "lang", "after": 0.4, "en": "First, the language. Here it is CSS.", "sayEn": "First, the language. Here, it is C S S." },
+    { "id": "want", "after": 0.4, "en": "Then, what you want to do: center a button." },
+    { "id": "in", "after": 0.6, "en": "And where it is: in a div.", "sayEn": "And where it is: in a div." },
+    { "id": "hit", "after": 0.9, "en": "Now the answer is right at the top." },
+    { "id": "ai", "before": 0.9, "after": 0.5, "en": "You can also ask an AI assistant. It explains things well.", "sayEn": "You can also ask an A I assistant. It explains things well." },
+    { "id": "sure", "after": 0.5, "en": "But it can be wrong, and it sounds just as sure when it is." },
+    { "id": "explain", "after": 0.6, "en": "So ask it to explain, not to do the work for you. Then test what it says." },
+    { "id": "secret", "after": 0.9, "en": "And never put a password into a question. Not for an AI, and not for a person.", "sayEn": "And never put a password into a question. Not for an A I, and not for a person." },
+    { "id": "person", "before": 0.9, "after": 0.4, "en": "Sometimes you need a person." },
+    { "id": "bad", "after": 0.7, "en": "It doesn’t work, please help. What could anybody answer?" },
+    { "id": "goal", "after": 0.4, "en": "A good question says what you want to do." },
+    { "id": "code", "after": 0.4, "en": "It shows the few lines of code where it happens." },
+    { "id": "error", "after": 0.4, "en": "It has the error message, copied as text." },
+    { "id": "tried", "after": 0.7, "en": "And it says what you have already tried." },
+    { "id": "answer", "after": 0.6, "en": "That question will get an answer." },
+    { "id": "self", "after": 0.9, "en": "And very often, you find the answer yourself, while you are still writing." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "Search with the words of the answer." },
+    { "id": "sum2", "after": 0.25, "en": "Test what you find." },
+    { "id": "sum3", "after": 0.7, "en": "And make your question easy to answer." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise, and decide what belongs in a good question." }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "voice": 8,
+  "speed": { "en": 1.0 },
+  "cues": [
+    { "id": "broken", "before": 0.8, "after": 0.6, "en": "You add a photo of a cake to your page. And this is what you get." },
+    { "id": "there", "after": 0.4, "en": "The photo is on your computer. The page just can’t find it." },
+    { "id": "path", "after": 0.4, "en": "The reason is nearly always the same: a wrong path." },
+    { "id": "title", "before": 0.9, "after": 1.4, "en": "Files, folders and paths." },
+    { "id": "tree", "before": 0.9, "after": 0.4, "en": "A folder holds files, and it can hold other folders too." },
+    { "id": "grow", "after": 0.6, "en": "So everything together grows like a tree." },
+    { "id": "ends", "after": 0.4, "en": "The end of a name tells you what is inside." },
+    { "id": "html", "after": 0.3, "en": ".html is a page.", "sayEn": "Dot, H T M L, is a page." },
+    { "id": "css", "after": 0.3, "en": ".css is its design.", "sayEn": "Dot, C S S, is its design." },
+    { "id": "jpg", "after": 0.7, "en": "And .jpg is a photo.", "sayEn": "And dot, jay peg, is a photo." },
+    { "id": "stand", "before": 0.9, "after": 0.5, "en": "Now, say we are in index.html, and we want the cake.", "sayEn": "Now, say we are in index dot H T M L, and we want the cake." },
+    { "id": "into", "after": 0.5, "en": "Go into images, and there it is: cake.jpg.", "sayEn": "Go into images, and there it is: cake dot jay peg." },
+    { "id": "read", "after": 0.8, "en": "That is a path. It is just directions to a file." },
+    { "id": "move", "after": 0.5, "en": "Now we stand somewhere else: in about.html, inside the folder pages.", "sayEn": "Now we stand somewhere else: in about dot H T M L, inside the folder pages." },
+    { "id": "up", "after": 0.5, "en": "First, we have to get out. Two dots mean: go up one folder." },
+    { "id": "then", "after": 0.6, "en": "Then go into images, and there is the cake again." },
+    { "id": "same", "after": 0.9, "en": "The cake never moved. But the directions changed, because we started somewhere else." },
+    { "id": "names", "before": 0.9, "after": 0.5, "en": "One more trap. Look at these two names." },
+    { "id": "win", "after": 0.5, "en": "On Windows, they are the same file. Everything works." },
+    { "id": "server", "after": 0.6, "en": "But most web servers see two different files. You publish your page, and the photo is gone." },
+    { "id": "small", "after": 0.9, "en": "So use small letters and no spaces, and this never happens to you." },
+    { "id": "sum", "before": 0.9, "after": 0.2, "en": "So, remember three things." },
+    { "id": "sum1", "after": 0.25, "en": "A path is directions, from where you are to the file." },
+    { "id": "sum2", "after": 0.25, "en": "Two dots go up one folder." },
+    { "id": "sum3", "after": 0.7, "en": "And use small letters, without spaces." },
+    { "id": "turn", "after": 2.6, "en": "Now it’s your turn. Open the exercise in this lesson, and find the way to four files." }
+  ]
+}
