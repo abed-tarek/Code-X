@@ -23,7 +23,7 @@ export const originals: Record<string, { en: number; ar?: number }> = {
   'inside-a-computer': { en: 2, ar: 3 },
   'bits-and-files': { en: 2, ar: 2 },
   'jobs-in-software': { en: 2, ar: 3 },
-  'code-editor': { en: 2 },
+  'code-editor': { en: 1 },
   'files-and-folders': { en: 2 },
   'terminal-basics': { en: 2 },
   'read-errors': { en: 1 },
